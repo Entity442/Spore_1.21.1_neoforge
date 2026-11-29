@@ -213,7 +213,7 @@ public class Naiad extends EvolvedInfected implements WaterInfected , VariantKee
         double health = SConfig.SERVER.naiad_hp.get() * val * SConfig.SERVER.global_health.get();
         double armor = SConfig.SERVER.naiad_armor.get() * val * SConfig.SERVER.global_armor.get();
         if (getVariant() == NaiadVariants.TURTLE){
-            armor = armor * 1.5f;
+            armor = armor * 2f;
         }
         AttributeInstance healthAttr = this.getAttribute(Attributes.MAX_HEALTH);
         AttributeInstance armorAttr = this.getAttribute(Attributes.ARMOR);
@@ -607,6 +607,7 @@ public class Naiad extends EvolvedInfected implements WaterInfected , VariantKee
         this.singTicks = 10;
         this.level().broadcastEntityEvent(this, (byte)4);
         target.addEffect(new MobEffectInstance(Seffects.MYCELIUM,100,1));
+        target.addEffect(new MobEffectInstance(MobEffects.CONFUSION,40,0));
         Vec3 end = target.position().add(0, target.getEyeHeight() * 0.5, 0);
         Vec3 vec3 = position();
         Vec3 direction = end.subtract(vec3);

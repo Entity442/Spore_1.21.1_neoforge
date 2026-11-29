@@ -12,13 +12,15 @@ import net.minecraft.world.item.JukeboxSongs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 public class Ssounds {
     public static final DeferredRegister<SoundEvent> SOUNDS =
             DeferredRegister.create(Registries.SOUND_EVENT, Spore.MODID);
     public static void register(IEventBus eventBus) {SOUNDS.register(eventBus);}
-
+    private static List<SoundEvent> defaultPlaylistCache;
+    private static List<SoundEvent> postPlaylistCache;
     public static final DeferredRegister<JukeboxSong> SONGS =
             DeferredRegister.create(Registries.JUKEBOX_SONG, Spore.MODID);
     public static void registerSong(IEventBus eventBus) {SONGS.register(eventBus);}
@@ -471,5 +473,50 @@ public class Ssounds {
 
     private Ssounds() {
     }
+    public static List<SoundEvent> getDefaultPlaylist() {
+        if (defaultPlaylistCache == null) {
+            defaultPlaylistCache = List.of(
+                    Ssounds.BICENTENNIAL.value(),
+                    Ssounds.CYCLE_OF_EVOLUTION.value(),
+                    Ssounds.DESOLATION.value(),
+                    Ssounds.FALL_OF_MAN.value(),
+                    Ssounds.MANMADE_HORRORS.value(),
+                    Ssounds.MYCONOCLAST.value(),
+                    Ssounds.NOURISHMENT.value(),
+                    Ssounds.PROJECT_REGENESIS.value(),
+                    Ssounds.RECLAIMATION.value(),
+                    Ssounds.RESTLESS_REACH.value(),
+                    Ssounds.ROADS_ONCE_TRAVELLED.value(),
+                    Ssounds.SLEEPLESS_DREAMING.value(),
+                    Ssounds.START_ANEW.value(),
+                    Ssounds.THE_SOIL_TALKS.value(),
+                    Ssounds.THEY_AWAKEN.value(),
+                    Ssounds.THEY_GROW_BELOW.value()
+            );
+        }
+        return defaultPlaylistCache;
+    }
 
+    public static List<SoundEvent> getPostPlaylist() {
+        if (defaultPlaylistCache == null) {
+            defaultPlaylistCache = List.of(
+                    Ssounds.BROKEN_REFLECTION.value(),
+                    Ssounds.DECAY.value(),
+                    Ssounds.ENDLESS_FEAST.value(),
+                    Ssounds.MYCONAUT.value(),
+                    Ssounds.NATURAL_OCCURANCE.value(),
+                    Ssounds.NEUROGENESIS.value(),
+                    Ssounds.PROTOTYPE.value(),
+                    Ssounds.REPURPOSED.value(),
+                    Ssounds.ROT.value(),
+                    Ssounds.SPORE_BURST_SONG.value(),
+                    Ssounds.SYNAPTIC_RELAPSE.value(),
+                    Ssounds.THEY_LISTEN.value(),
+                    Ssounds.WHAT_WE_BECOME.value(),
+                    Ssounds.WHISPERS.value(),
+                    Ssounds.MENTAL_MUTILATION.value()
+            );
+        }
+        return defaultPlaylistCache;
+    }
 }

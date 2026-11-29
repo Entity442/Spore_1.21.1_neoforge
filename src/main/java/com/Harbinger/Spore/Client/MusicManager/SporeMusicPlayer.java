@@ -27,45 +27,6 @@ public class SporeMusicPlayer {
     private static int battleMusicTicks;
     private static final RandomSource random = RandomSource.create();
 
-    // ===== AMBIENT PLAYLISTS =====
-    private static final List<SoundEvent> DEFAULT_PLAYLIST = List.of(
-            Ssounds.BICENTENNIAL.value(),
-            Ssounds.CYCLE_OF_EVOLUTION.value(),
-            Ssounds.DESOLATION.value(),
-            Ssounds.FALL_OF_MAN.value(),
-            Ssounds.MANMADE_HORRORS.value(),
-            Ssounds.MYCONOCLAST.value(),
-            Ssounds.NOURISHMENT.value(),
-            Ssounds.PROJECT_REGENESIS.value(),
-            Ssounds.RECLAIMATION.value(),
-            Ssounds.RESTLESS_REACH.value(),
-            Ssounds.ROADS_ONCE_TRAVELLED.value(),
-            Ssounds.SLEEPLESS_DREAMING.value(),
-            Ssounds.START_ANEW.value(),
-            Ssounds.THE_SOIL_TALKS.value(),
-            Ssounds.THEY_AWAKEN.value(),
-            Ssounds.THEY_GROW_BELOW.value(),
-            Ssounds.MYCONOCLAST.value()
-
-    );
-
-    private static final List<SoundEvent> POST_PLAYLIST = List.of(
-            Ssounds.BROKEN_REFLECTION.value(),
-            Ssounds.DECAY.value(),
-            Ssounds.ENDLESS_FEAST.value(),
-            Ssounds.MYCONAUT.value(),
-            Ssounds.NATURAL_OCCURANCE.value(),
-            Ssounds.NEUROGENESIS.value(),
-            Ssounds.PROTOTYPE.value(),
-            Ssounds.REPURPOSED.value(),
-            Ssounds.ROT.value(),
-            Ssounds.SPORE_BURST_SONG.value(),
-            Ssounds.SYNAPTIC_RELAPSE.value(),
-            Ssounds.THEY_LISTEN.value(),
-            Ssounds.WHAT_WE_BECOME.value(),
-            Ssounds.WHISPERS.value(),
-            Ssounds.MENTAL_MUTILATION.value()
-    );
 
     // =========================================================
     // ===================== TICK LOOP ==========================
@@ -94,7 +55,7 @@ public class SporeMusicPlayer {
     // =========================================================
 
     private static void playRandomDefault() {
-        List<SoundEvent> music = new java.util.ArrayList<>(DEFAULT_PLAYLIST);
+        List<SoundEvent> music = new java.util.ArrayList<>(Ssounds.getDefaultPlaylist());
         if (oldMusic != null){
             music.remove(oldMusic);
         }
@@ -103,7 +64,7 @@ public class SporeMusicPlayer {
     }
 
     private static void playRandomPost() {
-        List<SoundEvent> music = new java.util.ArrayList<>(POST_PLAYLIST);
+        List<SoundEvent> music = new java.util.ArrayList<>(Ssounds.getPostPlaylist());
         if (oldMusic != null){
             music.remove(oldMusic);
         }

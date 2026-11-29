@@ -1,15 +1,19 @@
 package com.Harbinger.Spore.Compat;
 
+import com.Harbinger.Spore.Screens.GraftingMenu;
 import com.Harbinger.Spore.Screens.GraftingScreen;
+import com.Harbinger.Spore.Screens.SurgeryMenu;
 import com.Harbinger.Spore.Screens.SurgeryScreen;
 import com.Harbinger.Spore.Spore;
 
+import com.Harbinger.Spore.core.SMenu;
 import com.Harbinger.Spore.core.Srecipes;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.registration.IRecipeTransferRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -56,5 +60,9 @@ public ResourceLocation getPluginUid() {
                 SurgeryCraftingCategory.SURGERY_TYPE);
         registration.addRecipeClickArea(GraftingScreen.class, 88, 62, 20, 20,
                 GraftingCraftingCategory.GRAFTING_TYPE);
+    }
+    public void registerRecipeTransferHandlers(IRecipeTransferRegistration registration) {
+        registration.addRecipeTransferHandler(SurgeryMenu.class, SMenu.SURGERY_MENU.get(), SurgeryCraftingCategory.SURGERY_TYPE, 0, 20, 21, 36);
+        registration.addRecipeTransferHandler(GraftingMenu.class,  SMenu.GRAFTING_MENU.get(), GraftingCraftingCategory.GRAFTING_TYPE, 21, 3, 0, 36);
     }
 }
