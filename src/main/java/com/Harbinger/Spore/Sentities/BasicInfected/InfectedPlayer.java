@@ -198,8 +198,7 @@ public class InfectedPlayer extends Infected implements RangedAttackMob , ArmedI
 
     @Override
     public void performRangedAttack(LivingEntity entity, float value) {
-        ItemStack itemstack = this.getProjectile(this.getItemInHand(ProjectileUtil.getWeaponHoldingHand(this, item -> item instanceof net.minecraft.world.item.BowItem)));
-        AbstractArrow abstractarrow = this.getArrow(itemstack, value);
+        AbstractArrow abstractarrow = this.getArrow( value);
         if (this.getMainHandItem().getItem() instanceof net.minecraft.world.item.BowItem)
             abstractarrow = ((net.minecraft.world.item.BowItem)this.getMainHandItem().getItem()).customArrow(abstractarrow,ItemStack.EMPTY,ItemStack.EMPTY);
         double d0 = entity.getX() - this.getX();
@@ -214,8 +213,8 @@ public class InfectedPlayer extends Infected implements RangedAttackMob , ArmedI
         this.level().addFreshEntity(abstractarrow);
     }
 
-    protected AbstractArrow getArrow(ItemStack p_32156_, float p_32157_) {
-        return ProjectileUtil.getMobArrow(this, p_32156_, p_32157_,null);
+    protected AbstractArrow getArrow(float p_32157_) {
+        return ProjectileUtil.getMobArrow(this, new ItemStack(Items.TIPPED_ARROW), p_32157_,null);
     }
 
     @Override

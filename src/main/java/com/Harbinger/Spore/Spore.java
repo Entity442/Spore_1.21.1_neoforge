@@ -45,6 +45,7 @@ public class Spore {
         Ssounds.registerSong(modEventBus);
         Sfluids.SPORE_FLUID.register(modEventBus);
         SticketType.init();
+        modContainer.registerConfig(ModConfig.Type.STARTUP, MatriarchConfig.SERVER_SPEC,"spore_matriarch_startup.toml");
         modContainer.registerConfig(ModConfig.Type.STARTUP, SConfig.SERVER_SPEC);
         modContainer.registerConfig(ModConfig.Type.COMMON, SConfig.DATAGEN_SPEC);
         final DeferredRegister<MapCodec<? extends BiomeModifier>> biomeModifiers =

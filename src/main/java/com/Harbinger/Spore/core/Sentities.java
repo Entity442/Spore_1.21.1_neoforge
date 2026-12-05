@@ -11,6 +11,7 @@ import com.Harbinger.Spore.Sentities.Experiments.Plagued;
 import com.Harbinger.Spore.Sentities.Experiments.Saugling;
 import com.Harbinger.Spore.Sentities.FallenMultipart.*;
 import com.Harbinger.Spore.Sentities.Hyper.*;
+import com.Harbinger.Spore.Sentities.Matriarch.Matriarch;
 import com.Harbinger.Spore.Sentities.Organoids.*;
 import com.Harbinger.Spore.Sentities.Projectile.*;
 import com.Harbinger.Spore.Sentities.Projectile.GunProjectiles.AssassinBullet;
@@ -386,6 +387,10 @@ public class Sentities {
             EntityType.Builder.of((EntityType<StingerProjectile> p_33002_, Level level) -> new StingerProjectile(level), MobCategory.MISC)
                     .setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(1).sized(0.4f, 0.4f));
 
+    public static final Supplier<EntityType<ProtectorEnderPearl>> PRO_PEARL = register("pro_pearl",
+            EntityType.Builder.of((EntityType<ProtectorEnderPearl> p_33002_, Level level) -> new ProtectorEnderPearl(level), MobCategory.MISC)
+                    .setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(1).sized(0.4f, 0.4f));
+
     public static final Supplier<EntityType<HarpoonProjectile>> HARPOON = register("harpoon",
             EntityType.Builder.of((EntityType<HarpoonProjectile> p_33002_, Level level) -> new HarpoonProjectile(level), MobCategory.MISC)
                     .setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(1).sized(0.4f, 0.4f));
@@ -518,4 +523,8 @@ public class Sentities {
     public static final Supplier<EntityType<LeviathanMultipart>> LEVIATHAN_SEG = SPORE_ENTITIES.register("leviathan_seg",
             () -> EntityType.Builder.of(LeviathanMultipart::new, INFECTED).sized(3.5f, 3.5f)
                     .build(ResourceLocation.fromNamespaceAndPath(Spore.MODID, "leviathan_seg").toString()));
+
+    public static final Supplier<EntityType<Matriarch>> MATRIARCH = SPORE_ENTITIES.register("matriarch",
+            () -> EntityType.Builder.of(Matriarch::new, ORGANOID).sized(9, 9).clientTrackingRange(64)
+                    .build(ResourceLocation.fromNamespaceAndPath(Spore.MODID, "matriarch").toString()));
 }

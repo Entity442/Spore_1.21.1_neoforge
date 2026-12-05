@@ -1,9 +1,11 @@
 package com.Harbinger.Spore.Sevents;
 
+import com.Harbinger.Spore.ExtremelySusThings.SporeSavedData;
 import com.Harbinger.Spore.Sentities.BaseEntities.EvolvedInfected;
 import com.Harbinger.Spore.Sentities.BaseEntities.Hyper;
 import com.Harbinger.Spore.Sentities.BaseEntities.Infected;
 import com.Harbinger.Spore.Sentities.BaseEntities.Organoid;
+import com.Harbinger.Spore.Sentities.Organoids.Proto;
 import com.Harbinger.Spore.Sentities.Projectile.*;
 import com.Harbinger.Spore.Sentities.Utility.ScentEntity;
 import com.Harbinger.Spore.core.SConfig;
@@ -93,6 +95,11 @@ public class DespawnSystem {
                 despawns++;
             }
         }
-        System.out.println("Despawned " + despawns + " mobs in level: " + level.dimension().location());
+        List<Proto> protos = SporeSavedData.getHiveminds(level);
+        for (Proto proto : protos){
+            if (proto.getDormant()){
+                proto.addBiomass(despawns);
+            }
+        }
     }
 }

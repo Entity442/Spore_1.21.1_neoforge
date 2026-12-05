@@ -12,9 +12,10 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ProtoMembraneLayer extends TranslucentLayer<Proto> {
-    private static final ResourceLocation SYRINGE = ResourceLocation.fromNamespaceAndPath(Spore.MODID,
+    private static final ResourceLocation MEMBRANE = ResourceLocation.fromNamespaceAndPath(Spore.MODID,
             "textures/entity/eyes/proto_membrane.png");
-
+    private static final ResourceLocation DORMANT = ResourceLocation.fromNamespaceAndPath(Spore.MODID,
+            "textures/entity/eyes/dormant_proto_membrane.png");
     public ProtoMembraneLayer(RenderLayerParent<Proto, EntityModel<Proto>> p_117346_) {
         super(p_117346_);
     }
@@ -22,7 +23,7 @@ public class ProtoMembraneLayer extends TranslucentLayer<Proto> {
 
     @Override
     public ResourceLocation getTexture(Proto type) {
-        return SYRINGE;
+        return type.getDormant() ? DORMANT : MEMBRANE;
     }
 
     @Override

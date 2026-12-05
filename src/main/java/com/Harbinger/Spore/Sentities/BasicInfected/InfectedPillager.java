@@ -124,10 +124,9 @@ public class InfectedPillager extends Infected implements CrossbowAttackMob , Ev
 
 
     public void performRangedAttack(LivingEntity target, float distanceFactor) {
-        ItemStack itemstack = this.getProjectile(this.getItemInHand(ProjectileUtil.getWeaponHoldingHand(this, item -> item instanceof CrossbowItem)));
-        AbstractArrow abstractarrow = this.getArrow(itemstack, distanceFactor);
+        AbstractArrow abstractarrow = this.getArrow(distanceFactor);
         if (this.getMainHandItem().getItem() instanceof CrossbowItem)
-            abstractarrow = ((CrossbowItem)this.getMainHandItem().getItem()).customArrow(abstractarrow,ItemStack.EMPTY,ItemStack.EMPTY);
+            abstractarrow = ((CrossbowItem)this.getMainHandItem().getItem()).customArrow(abstractarrow,new ItemStack(Items.TIPPED_ARROW),ItemStack.EMPTY);
         double d0 = target.getX() - this.getX();
         double d1 = target.getY(0.3333333333333333D) - abstractarrow.getY();
         double d2 = target.getZ() - this.getZ();
@@ -139,8 +138,8 @@ public class InfectedPillager extends Infected implements CrossbowAttackMob , Ev
         this.playSound(SoundEvents.CROSSBOW_SHOOT, 1.0F, 1.0F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
         this.level().addFreshEntity(abstractarrow);
     }
-    protected AbstractArrow getArrow(ItemStack p_32156_, float p_32157_) {
-        return ProjectileUtil.getMobArrow(this, p_32156_, p_32157_,null);
+    protected AbstractArrow getArrow(float p_32157_) {
+        return ProjectileUtil.getMobArrow(this, new ItemStack(Items.TIPPED_ARROW), p_32157_,null);
     }
 
     @Override

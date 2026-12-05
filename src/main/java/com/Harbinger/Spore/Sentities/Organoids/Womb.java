@@ -147,6 +147,9 @@ public class Womb extends Organoid implements MenuProvider {
         builder.define(STATE, 0);
         builder.define(LOCATION, BlockPos.ZERO);
     }
+    public void setState(int terrain){
+        entityData.set(STATE,terrain);
+    }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
@@ -178,6 +181,9 @@ public class Womb extends Organoid implements MenuProvider {
 
     public void addMutation(WombAssimilationRecipe.Recipe recipe){
         this.attributeIDs.add(recipe.attribute());
+    }
+    public void addMutation(String recipe){
+        this.attributeIDs.add(recipe);
     }
     private void AssimilateNearbyInfected(){
         if (!this.level().isClientSide) {

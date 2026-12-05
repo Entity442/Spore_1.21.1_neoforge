@@ -91,6 +91,12 @@ public class HandlerEvents {
         }
     }
     @SubscribeEvent
+    public static void onServerClosed(LevelEvent.Unload event) {
+        if (event.getLevel() instanceof ServerLevel level) {
+            SporeSavedData.resetHive(level);
+        }
+    }
+    @SubscribeEvent
     public static void TickEvents(PlayerTickEvent.Pre event){
         LivingTickEvent.TickEffects(event);
         Player player = event.getEntity();

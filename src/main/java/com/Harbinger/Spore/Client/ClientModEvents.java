@@ -16,6 +16,7 @@ import com.Harbinger.Spore.ExtremelySusThings.SporePacketHandler;
 import com.Harbinger.Spore.Particles.*;
 import com.Harbinger.Spore.Screens.*;
 import com.Harbinger.Spore.Sentities.Calamities.Hohlfresser;
+import com.Harbinger.Spore.Sentities.Matriarch.Matriarch;
 import com.Harbinger.Spore.Sentities.Utility.NukeEntity;
 import com.Harbinger.Spore.Sitems.Agents.AbstractSyringe;
 import com.Harbinger.Spore.Sitems.BaseWeapons.SporeArmorData;
@@ -45,6 +46,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -248,9 +250,11 @@ public class ClientModEvents {
         event.registerLayerDefinition(HippocampusNaiadModel.LAYER_LOCATION, HippocampusNaiadModel::createBodyLayer);
         event.registerLayerDefinition(TurtleNaiadModel.LAYER_LOCATION, TurtleNaiadModel::createBodyLayer);
         event.registerLayerDefinition(BlowingNaiadModel.LAYER_LOCATION, BlowingNaiadModel::createBodyLayer);
+
     }
     @SubscribeEvent
-    public static void registerRenderers(final EntityRenderersEvent.RegisterRenderers event) {
+    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(Sentities.MATRIARCH.get(), MatriarchRenderer::new);
         renderBlockEntities(event);
         renderUtilities(event);
         renderEntities(event);
@@ -570,19 +574,20 @@ public class ClientModEvents {
         if (player != null) {
             float maxShakeDistance = 25.0f; // Max distance for shake
             float maxShakeIntensity = 2.0f; // Max shake intensity
-
-            List<NukeEntity> nukes = player.level().getEntitiesOfClass(NukeEntity.class, player.getBoundingBox().inflate(maxShakeDistance));
-            List<Hohlfresser> worm = player.level().getEntitiesOfClass(Hohlfresser.class, player.getBoundingBox().inflate(maxShakeDistance));
-            for (NukeEntity nuke : nukes) {
-                double distance = player.distanceTo(nuke);
-                shakeCamera(distance,maxShakeDistance,maxShakeIntensity,event);
-            }
-            for (Hohlfresser worm1 : worm) {
-                if (worm1.isUnderground() && worm1.isMoving() && worm1.isInWall(worm1)){
-                    double distance = player.distanceTo(worm1);
+            List<Entity> entities = player.level().getEntities(player, player.getBoundingBox().inflate(maxShakeDistance));
+            for (Entity entity : entities) {
+                double distance = player.distanceTo(entity);
+                if (entity instanceof NukeEntity){
+                    shakeCamera(distance,maxShakeDistance,maxShakeIntensity,event);
+                }
+                if (entity instanceof Hohlfresser hohlfresser && hohlfresser.isUnderground() && hohlfresser.isMoving() && hohlfresser.isInWall(hohlfresser)){
                     shakeCamera(distance,maxShakeDistance,4,event);
                 }
+                if (entity instanceof Matriarch matriarch && matriarch.getSpawnTick() > 0){
+                    shakeCamera(distance,50,8,event);
+                }
             }
+
         }
     }
     private static void shakeCamera(double distance , float maxShakeDistance,float maxShakeIntensity,ViewportEvent.ComputeCameraAngles event){

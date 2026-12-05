@@ -262,6 +262,14 @@ public class Utilities {
                 .map(holderSet -> holderSet.stream().map(Holder::value).collect(Collectors.toList()))
                 .orElse(List.of());  // Return an empty list if no items are found
     }
+    public static Vec3 generatePositionAwayCY(Vec3 origin, double distance) {
+        Random random = new Random();
+        double theta = random.nextDouble() * 2 * Math.PI; // Random angle around the z-axis (0 to 2π)
+        double phi = Math.acos(2 * random.nextDouble() - 1); // Random angle from the z-axis (0 to π)
+        double offsetX = Math.sin(phi) * Math.cos(theta) * distance;
+        double offsetZ = Math.cos(phi) * distance;
+        return new Vec3(origin.x + offsetX, origin.y,origin.z + offsetZ);
+    }
 
     public static void doCustomModifiersAfterEffects(LivingEntity attacker, LivingEntity victim) {
         if (attacker == null || victim == null) return;

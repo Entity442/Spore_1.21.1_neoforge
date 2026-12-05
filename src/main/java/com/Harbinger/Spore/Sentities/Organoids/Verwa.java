@@ -6,6 +6,7 @@ import com.Harbinger.Spore.Sentities.BaseEntities.Infected;
 import com.Harbinger.Spore.Sentities.BaseEntities.Organoid;
 import com.Harbinger.Spore.Sentities.BaseEntities.UtilityEntity;
 import com.Harbinger.Spore.Sentities.EvolvedInfected.Knight;
+import com.Harbinger.Spore.Sentities.VariantKeeper;
 import com.Harbinger.Spore.core.SConfig;
 import com.Harbinger.Spore.core.Sentities;
 import com.Harbinger.Spore.core.Ssounds;
@@ -34,6 +35,7 @@ import java.util.List;
 public class Verwa extends Organoid {
     public static final EntityDataAccessor<String> STORED_MOB = SynchedEntityData.defineId(Verwa.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> TIMER = SynchedEntityData.defineId(Verwa.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> STORED_VAR = SynchedEntityData.defineId(Verwa.class, EntityDataSerializers.INT);
     public AnimationState burst = new AnimationState();
     private int burstTimeout = 0;
     public Verwa(EntityType<? extends PathfinderMob> type, Level level) {
@@ -45,6 +47,7 @@ public class Verwa extends Organoid {
         super.addAdditionalSaveData(tag);
         tag.putInt("timer",entityData.get(TIMER));
         tag.putString("stored_mob",entityData.get(STORED_MOB));
+        tag.putInt("stored_var",entityData.get(STORED_VAR));
     }
 
     @Override
@@ -52,6 +55,7 @@ public class Verwa extends Organoid {
         super.readAdditionalSaveData(tag);
         entityData.set(TIMER, tag.getInt("timer"));
         entityData.set(STORED_MOB, tag.getString("stored_mob"));
+        entityData.set(STORED_VAR, tag.getInt("stored_var"));
     }
 
     @Override
@@ -59,12 +63,17 @@ public class Verwa extends Organoid {
         super.defineSynchedData(builder);
         builder.define(TIMER,0);
         builder.define(STORED_MOB,"spore:knight");
+        builder.define(STORED_VAR,-1);
     }
 
     public Entity getStoredEntity(){
         ResourceLocation location = ResourceLocation.parse(this.entityData.get(STORED_MOB));
         EntityType<?> entityType = Utilities.tryToCreateEntity(location);
-        return entityType.create(this.level());
+        Entity entity = entityType.create(this.level());
+        if (entity instanceof VariantKeeper keeper){
+            keeper.setVariant(entityData.get(STORED_VAR));
+        }
+        return entity;
     }
     public void TickTimer(){
         this.entityData.set(TIMER,this.entityData.get(TIMER) +1);
@@ -188,5 +197,9 @@ public class Verwa extends Organoid {
         int i = SConfig.SERVER.verwa_summons.get().size();
         this.entityData.set(STORED_MOB,SConfig.SERVER.verwa_summons.get().get(this.random.nextInt(i)));
         return super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
+    }
+
+    public void setStoredVar(int variant) {
+        entityData.set(STORED_VAR,variant);
     }
 }

@@ -71,8 +71,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
-import static com.Harbinger.Spore.ExtremelySusThings.Utilities.biomass;
-
 public class Vanguard extends UtilityEntity implements CrossbowAttackMob, Enemy , ArmorPersentageBypass, ChunkLoaderMob, ColdWeakness {
     private static final EntityDataAccessor<Boolean> IS_CHARGING_CROSSBOW = SynchedEntityData.defineId(Vanguard.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> KILLS = SynchedEntityData.defineId(Vanguard.class, EntityDataSerializers.INT);

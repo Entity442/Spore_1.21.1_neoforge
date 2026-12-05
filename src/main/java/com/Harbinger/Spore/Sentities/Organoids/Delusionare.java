@@ -31,6 +31,7 @@ import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.entity.projectile.SmallFireball;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
@@ -47,7 +48,6 @@ public class Delusionare extends Organoid implements VariantKeeper {
     private static final EntityDataAccessor<Integer> SPELL_TIME = SynchedEntityData.defineId(Delusionare.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> SPELL_ID = SynchedEntityData.defineId(Delusionare.class, EntityDataSerializers.INT);
     private static final List<ResourceKey<Enchantment>> protectionEnchants = List.of(Enchantments.PROTECTION,Enchantments.PROJECTILE_PROTECTION,Enchantments.BLAST_PROTECTION,Enchantments.FIRE_PROTECTION);
-    private static final List<ResourceKey<Enchantment>> speed = List.of(Enchantments.SWIFT_SNEAK,Enchantments.FEATHER_FALLING,Enchantments.DEPTH_STRIDER);
 
     public Delusionare(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -276,9 +276,8 @@ public class Delusionare extends Organoid implements VariantKeeper {
             for (int i = 0;i<this.random.nextInt(3,7);i++){
                 int randomX = this.random.nextInt(-4,4);
                 int randomZ =this.random.nextInt(-4,4);
-                Arrow arrow = new Arrow(EntityType.ARROW,this.level());
+                Arrow arrow = new Arrow(this.level(),this,new ItemStack(Items.TIPPED_ARROW),null);
                 arrow.moveTo(entity.getX() + randomX,entity.getY()+3,entity.getZ()+randomZ);
-                arrow.setOwner(this);
                 if (Math.random() < 0.3){
                     arrow.setRemainingFireTicks(80);
                 }
