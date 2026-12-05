@@ -73,7 +73,7 @@ public class MatriarchRenderer<T extends Matriarch> extends MobRenderer<T, Matri
         handleOpening(type);
         Vec3 entityPos = type.getPosition(partial);
         stack.pushPose();
-        {
+        try {
             stack.translate(-entityPos.x, -entityPos.y + 2, -entityPos.z);
             if (!type.isInvisible()){
                 renderTentacle(stack,type,light, bufferSource, type.getMatriarchBody(),partial);
@@ -83,28 +83,25 @@ public class MatriarchRenderer<T extends Matriarch> extends MobRenderer<T, Matri
                 }
                 for (int slot : type.getOffensiveTentacleSlots()) {renderOffensiveTentacle(stack, type, light, bufferSource, type.getMatriarchOffensiveTentacles(slot), partial);}
 
-                for (AmbientSparks sparks : type.getSparks()){
-                    renderChain(sparks.getConnections(),stack,light,bufferSource,false);
-                }
             }
+        }finally {
             stack.popPose();
         }
     }
-    private void renderChain(List<Vec3> entities, PoseStack stack, int light, MultiBufferSource buffer,boolean extra) {
+    private void renderChain(List<Vec3> entities, PoseStack stack, int light, MultiBufferSource buffer) {
         if (entities == null || entities.size() < 2) return;
         Vec3 origin = null;
 
         for (Vec3 currentPos : entities) {
-            renderConnection(origin, currentPos, light, stack, buffer,extra);
+            renderConnection(origin, currentPos, light, stack, buffer);
             origin = currentPos;
         }
     }
-    private void renderConnection(Vec3 from, Vec3 to,int light, PoseStack stack, MultiBufferSource buffer,boolean extra) {
+    private void renderConnection(Vec3 from, Vec3 to,int light, PoseStack stack, MultiBufferSource buffer) {
         if (from == null || to == null) return;
         Vec3 direction = to.subtract(from);
         float length = (float) direction.length();
         if (length < 0.0001f) return;
-        float thickness = extra ? 2 : 1;
         direction = direction.normalize();
 
         float yaw = (float) Math.atan2(direction.x, direction.z);
@@ -118,7 +115,7 @@ public class MatriarchRenderer<T extends Matriarch> extends MobRenderer<T, Matri
             {
                 stack.mulPose(Axis.XP.rotationDegrees(90));
                 stack.translate(0,-length/2,0);
-                stack.scale(thickness,length*1.05f,thickness);
+                stack.scale(1,length,1);
                 VertexConsumer consumer = buffer.getBuffer(RenderType.lightning());
                 renderBit(stack,light,consumer);
             }
@@ -220,7 +217,7 @@ public class MatriarchRenderer<T extends Matriarch> extends MobRenderer<T, Matri
         return Mth.lerp(progress, 0.5f, 4f);
     }
     private void renderOffensiveTentacle(PoseStack stack, T type, int light, MultiBufferSource buffer, List<TentacleVectorHelper> tendrils, float partial) {
-        if (tendrils.size() < 2) return;
+        if (tendrils == null || tendrils.size() < 2) return;
         float hurtTime = type.hurtTime - partial;
         float flashIntensity = 0.0F;
         Vec3 origin = null;

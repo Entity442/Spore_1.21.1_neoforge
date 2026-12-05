@@ -476,7 +476,7 @@ public class MatriarchMobPartsMap {
         int r = (TINT >> 16) & 0xFF;
         int g = (TINT >> 8) & 0xFF;
         int b = TINT & 0xFF;
-        int halfColor = (0x80 << 24) | (r << 16) | (0) | b;
+        int halfColor = (0x80 << 24) | (r << 16) | (g << 8) | b;
         public BodyBit(EntityModel<LivingEntity> model, ResourceLocation textureLocation) {
             this.model = model;
             this.renderType = RenderType.entityCutoutNoCull(textureLocation);

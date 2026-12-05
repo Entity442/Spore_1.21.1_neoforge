@@ -389,7 +389,7 @@ public class Sentities {
 
     public static final Supplier<EntityType<ProtectorEnderPearl>> PRO_PEARL = register("pro_pearl",
             EntityType.Builder.of((EntityType<ProtectorEnderPearl> p_33002_, Level level) -> new ProtectorEnderPearl(level), MobCategory.MISC)
-                    .setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(1).sized(0.4f, 0.4f));
+                    .setShouldReceiveVelocityUpdates(true).setTrackingRange(32).setUpdateInterval(1).sized(0.4f, 0.4f));
 
     public static final Supplier<EntityType<HarpoonProjectile>> HARPOON = register("harpoon",
             EntityType.Builder.of((EntityType<HarpoonProjectile> p_33002_, Level level) -> new HarpoonProjectile(level), MobCategory.MISC)
