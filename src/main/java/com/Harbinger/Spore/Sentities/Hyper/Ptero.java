@@ -106,11 +106,22 @@ public class Ptero extends Hyper implements FlyingInfected, RangedAttackMob {
             public boolean canUse() {
                 return getCharge() >= 20 && super.canUse();
             }
+
+            @Override
+            public void start() {
+                super.start();
+                Ptero.this.addDeltaMovement(new Vec3(0,0.1,0));
+            }
         });
         this.goalSelector.addGoal(2, new CustomMeleeAttackGoal(this, 1.25, false) {
             @Override
             protected double getAttackReachSqr(LivingEntity entity) {
                 return 4.0 + entity.getBbWidth() * entity.getBbWidth();
+            }
+            @Override
+            public void start() {
+                super.start();
+                Ptero.this.addDeltaMovement(new Vec3(0,0.1,0));
             }
         });
         this.goalSelector.addGoal(3, new RandomStrollGoal(this, 1));

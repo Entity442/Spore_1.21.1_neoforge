@@ -514,10 +514,10 @@ public class pteravoreModel<T extends Ptero> extends HierarchicalModel<T> implem
 			animateTentacleX(leftLeg1,idleMovementValue);
 			animateTentacleX(rightLeg1,-idleMovementValue);
 		}else{
-			animateTentacleX(leftLeg1,movementValue);
-			animateTentacleX(rightLeg1,-movementValue);
-			animateTentacleZ(leftArm, -movementValue);
-			animateTentacleZ(rightArm, movementValue);
+			animateTentacleZ(leftArm2, movementValue);
+			animateTentacleZ(rightArm2, movementValue);
+			animateTentacleX(leftArm3,leftArm2.xRot < 0 ? -leftArm2.xRot : 0);
+			animateTentacleX(rightArm3,rightArm2.xRot < 0 ? -rightArm2.xRot : 0);
 			animateTentacleY(neck1,headSpin);
 			animateTentacleY(neck2,headSpin);
 			animateTentacleY(neck3,headSpin);
