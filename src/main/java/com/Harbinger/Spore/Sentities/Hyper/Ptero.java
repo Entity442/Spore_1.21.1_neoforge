@@ -42,7 +42,7 @@ public class Ptero extends Hyper implements FlyingInfected, RangedAttackMob {
                 .add(Attributes.FOLLOW_RANGE, 48)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1)
                 .add(Attributes.ATTACK_KNOCKBACK, 1)
-                .add(Attributes.FLYING_SPEED, 0.4);
+                .add(Attributes.FLYING_SPEED, 0.6);
     }
     @Override
     public List<? extends String> getDropList() {
@@ -110,7 +110,7 @@ public class Ptero extends Hyper implements FlyingInfected, RangedAttackMob {
         this.goalSelector.addGoal(2, new CustomMeleeAttackGoal(this, 1.25, false) {
             @Override
             protected double getAttackReachSqr(LivingEntity entity) {
-                return 2.0 + entity.getBbWidth() * entity.getBbWidth();
+                return 4.0 + entity.getBbWidth() * entity.getBbWidth();
             }
         });
         this.goalSelector.addGoal(3, new RandomStrollGoal(this, 1));
@@ -120,5 +120,6 @@ public class Ptero extends Hyper implements FlyingInfected, RangedAttackMob {
     @Override
     public void performRangedAttack(LivingEntity livingEntity, float v) {
         VomitPteroBall.shoot(this,livingEntity,(float) (SConfig.SERVER.ptero_ranged_damage.get() * SConfig.SERVER.global_damage.get()));
+        setCharge(0);
     }
 }
