@@ -377,6 +377,11 @@ public class SConfig {
         public final ModConfigSpec.ConfigValue<Double> scavenger_damage;
         public final ModConfigSpec.ConfigValue<Double> scavenger_armor;
 
+        public final ModConfigSpec.ConfigValue<Double> ptero_hp;
+        public final ModConfigSpec.ConfigValue<Double> ptero_damage;
+        public final ModConfigSpec.ConfigValue<Double> ptero_ranged_damage;
+        public final ModConfigSpec.ConfigValue<Double> ptero_armor;
+
         public final ModConfigSpec.ConfigValue<Double> gargoyle_health;
         public final ModConfigSpec.ConfigValue<Double> gargoyle_damage;
         public final ModConfigSpec.ConfigValue<Double> gargoyle_armor;
@@ -1494,9 +1499,16 @@ public class SConfig {
             builder.pop();
 
             builder.push("Hexenmeister");
-            this.hevoker_hp = builder.comment("Default 80").defineInRange("Infected Hexenmeister Max health", 80, 1, Double.MAX_VALUE);
-            this.hevoker_damage = builder.comment("Default 15").defineInRange("Infected Hexenmeister Damage", 15, 1, Double.MAX_VALUE);
-            this.hevoker_armor = builder.comment("Default 10").defineInRange("Infected Hexenmeister Armor", 10, 1, Double.MAX_VALUE);
+            this.hevoker_hp = builder.comment("Default 80").defineInRange("Hexenmeister Max health", 80, 1, Double.MAX_VALUE);
+            this.hevoker_damage = builder.comment("Default 15").defineInRange("Hexenmeister Damage", 15, 1, Double.MAX_VALUE);
+            this.hevoker_armor = builder.comment("Default 10").defineInRange("Hexenmeister Armor", 10, 1, Double.MAX_VALUE);
+            builder.pop();
+
+            builder.push("Pterovore");
+            this.ptero_hp = builder.comment("Default 75").defineInRange("Pterovore Max health", 75, 1, Double.MAX_VALUE);
+            this.ptero_damage = builder.comment("Default 10").defineInRange("Pterovore Damage", 10, 1, Double.MAX_VALUE);
+            this.ptero_ranged_damage = builder.comment("Default 5").defineInRange("Pterovore Ranged Damage", 5, 1, Double.MAX_VALUE);
+            this.ptero_armor = builder.comment("Default 5").defineInRange("Pterovore Armor", 5, 1, Double.MAX_VALUE);
             builder.pop();
 
             builder.push("Tendril");
@@ -1848,6 +1860,7 @@ public class SConfig {
         public final ModConfigSpec.ConfigValue<List<? extends String>> bloater_loot;
         public final ModConfigSpec.ConfigValue<List<? extends String>> berserker_loot;
         public final ModConfigSpec.ConfigValue<List<? extends String>> scavenger_loot;
+        public final ModConfigSpec.ConfigValue<List<? extends String>> ptero_loot;
         public final ModConfigSpec.ConfigValue<List<? extends String>> gargoyle_loot;
         public final ModConfigSpec.ConfigValue<List<? extends String>> nucke_loot;
         public final ModConfigSpec.ConfigValue<List<? extends String>> bairn_loot;
@@ -2094,6 +2107,9 @@ public class SConfig {
 
             this.berserker_loot = builder.defineList("Berserker",
                     Lists.newArrayList("spore:mutated_fiber|70|5|16","spore:armor_fragment|80|6|12","spore:mutated_heart|50|1|1","spore:claw_fragment|80|5|15","spore:spine_fragment|15|1|3") , o -> o instanceof String);
+
+            this.ptero_loot = builder.defineList("Pterovore",
+                    Lists.newArrayList("spore:mutated_fiber|80|3|12","minecraft:bone|70|3|13","spore:armor_fragment|50|2|5","spore:claw_fragment|80|2|7","spore:mutated_heart|10|1|1","spore:wing_membrane|60|4|12") , o -> o instanceof String);
 
 
             this.ogre_loot = builder.defineList("Ogre",

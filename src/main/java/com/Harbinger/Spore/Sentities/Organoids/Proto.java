@@ -771,7 +771,8 @@ public class Proto extends Organoid implements CasingGenerator, FoliageSpread, C
     }
 
     @Nullable
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor serverLevelAccessor, DifficultyInstance p_33283_, MobSpawnType p_33284_, @Nullable SpawnGroupData p_33285_, @Nullable CompoundTag p_33286_) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor serverLevelAccessor, DifficultyInstance difficultyInstance, MobSpawnType type, @Nullable SpawnGroupData spawnGroupData) {
+        this.entityData.set(NODE,this.getOnPos());
         if (serverLevelAccessor instanceof ServerLevel serverLevel) {
             SporeSavedData data = SporeSavedData.getDataLocation(serverLevel);
             if (SConfig.SERVER.teleport_hive.get()){
@@ -779,7 +780,7 @@ public class Proto extends Organoid implements CasingGenerator, FoliageSpread, C
             }
             boolean worldMod = data.getAmountOfHiveminds() >= SConfig.SERVER.proto_spawn_world_mod.get();
             if (!MatriarchDataStorage.MATRIARCH_LIST.isEmpty()){
-                return super.finalizeSpawn(serverLevelAccessor, p_33283_, p_33284_, p_33285_);
+                return super.finalizeSpawn(serverLevelAccessor, difficultyInstance, type, spawnGroupData);
             }
             List<Proto> protos = SporeSavedData.getHiveminds(serverLevel);
             boolean isNoDormant = true;
@@ -793,9 +794,9 @@ public class Proto extends Organoid implements CasingGenerator, FoliageSpread, C
                 setDormant(true);
             }
         }
-        this.entityData.set(NODE,this.getOnPos());
-        return super.finalizeSpawn(serverLevelAccessor, p_33283_, p_33284_, p_33285_);
+        return super.finalizeSpawn(serverLevelAccessor, difficultyInstance, type, spawnGroupData);
     }
+
 
     public void loadChunks(){
         if (SConfig.SERVER.proto_chunk.get() && this.level() instanceof ServerLevel serverLevel) {

@@ -250,7 +250,7 @@ public class ClientModEvents {
         event.registerLayerDefinition(HippocampusNaiadModel.LAYER_LOCATION, HippocampusNaiadModel::createBodyLayer);
         event.registerLayerDefinition(TurtleNaiadModel.LAYER_LOCATION, TurtleNaiadModel::createBodyLayer);
         event.registerLayerDefinition(BlowingNaiadModel.LAYER_LOCATION, BlowingNaiadModel::createBodyLayer);
-
+        event.registerLayerDefinition(pteravoreModel.LAYER_LOCATION, pteravoreModel::createBodyLayer);
     }
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
@@ -350,6 +350,7 @@ public class ClientModEvents {
         event.registerEntityRenderer(Sentities.HOLLEN.get(), HollenhundRenderer::new);
         event.registerEntityRenderer(Sentities.CHARGER.get(), ChargerRenderer::new);
         event.registerEntityRenderer(Sentities.BERSERKER.get(), BerserkerRenderer::new);
+        event.registerEntityRenderer(Sentities.PTERO.get(), PteroRenderer::new);
     }
     public static void renderBlockEntities(EntityRenderersEvent.RegisterRenderers event){
         event.registerBlockEntityRenderer(SblockEntities.OVERGROWN_SPAWNER.get(), new OvergrownSpawnerRenderer());
@@ -397,6 +398,7 @@ public class ClientModEvents {
         event.registerEntityRenderer(Sentities.TAR_BALL.get(), TarRenderer::new);
         event.registerEntityRenderer(Sentities.ECHO.get(), EchoRender::new);
         event.registerEntityRenderer(Sentities.CHAIN_PROJECTILE.get(), ChainRenderer::new);
+        event.registerEntityRenderer(Sentities.PTERO_VOMIT_BALL.get(), PteroBallRender::new);
     }
 
 

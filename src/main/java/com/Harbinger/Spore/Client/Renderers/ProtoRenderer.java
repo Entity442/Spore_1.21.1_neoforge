@@ -50,7 +50,7 @@ public class ProtoRenderer extends OrganoidMobRenderer<Proto , EntityModel<Proto
 
     @Override
     public ResourceLocation getTextureLocation(Proto proto) {
-        return proto.isNunny() ? OLD_PROTO : TEXTURE;
+        return proto.getDormant() ? DORMANT : proto.isNunny() ? OLD_PROTO : TEXTURE;
     }
 
 }

@@ -379,6 +379,10 @@ public class Sitems {
     public  static final DeferredItem<Item> BERSERKER_SPAWNEGG = ITEMS.register("berserker_spawnegg",
             () -> new SporeSpawnEgg(Sentities.BERSERKER,-765355,SpawnEggType.HYPER));
 
+    public  static final DeferredItem<Item> PTERO_SPAWNEGG = ITEMS.register("ptero_spawnegg",
+            () -> new SporeSpawnEgg(Sentities.PTERO,-1243123,SpawnEggType.HYPER));
+
+
     public  static final DeferredItem<Item> SIEGER_SPAWNEGG = ITEMS.register("sieger_spawnegg",
             () -> new SporeSpawnEgg(Sentities.SIEGER,244208,SpawnEggType.CALAMITY));
 

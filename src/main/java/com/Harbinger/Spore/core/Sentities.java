@@ -146,6 +146,10 @@ public class Sentities {
             () -> EntityType.Builder.of(Scavenger::new, INFECTED).sized(1.3f, 1.1f)
                     .build(ResourceLocation.fromNamespaceAndPath(Spore.MODID, "scavenger").toString()));
 
+    public static final Supplier<EntityType<Ptero>> PTERO = SPORE_ENTITIES.register("ptero",
+            () -> EntityType.Builder.of(Ptero::new, INFECTED).sized(0.9f, 1.9f)
+                    .build(ResourceLocation.fromNamespaceAndPath(Spore.MODID, "ptero").toString()));
+
     public static final Supplier<EntityType<Bloater>> BLOATER = SPORE_ENTITIES.register("bloater",
             () -> EntityType.Builder.of(Bloater::new, INFECTED).sized(0.8f, 1.9f)
                     .build(ResourceLocation.fromNamespaceAndPath(Spore.MODID, "bloater").toString()));
@@ -317,6 +321,10 @@ public class Sentities {
 
     public static final Supplier<EntityType<VomitUsurperBall>> USURPER_VOMIT_BALL = register("usurper_vomit_ball",
             EntityType.Builder.<VomitUsurperBall>of(VomitUsurperBall::new, MobCategory.MISC)
+                    .setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(1).sized(0.5f, 0.5f));
+
+    public static final Supplier<EntityType<VomitPteroBall>> PTERO_VOMIT_BALL = register("ptero_vomit_ball",
+            EntityType.Builder.<VomitPteroBall>of(VomitPteroBall::new, MobCategory.MISC)
                     .setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(1).sized(0.5f, 0.5f));
 
     public static final Supplier<EntityType<AssassinBullet>> ASSASSIN_BULLET = register("assassin_bullet",
