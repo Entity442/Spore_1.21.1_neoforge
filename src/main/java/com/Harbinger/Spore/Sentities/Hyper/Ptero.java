@@ -194,7 +194,4 @@ public class Ptero extends Hyper implements FlyingInfected, RangedAttackMob {
         setCharge(0);
     }
 
-    public boolean hurt(PteroMultipart pteroMultipart, DamageSource source, float amount) {
-        return hurt(source,amount);
-    }
 }

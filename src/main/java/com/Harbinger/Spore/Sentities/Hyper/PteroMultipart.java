@@ -36,6 +36,9 @@ public class PteroMultipart  extends PartEntity<Ptero> {
     protected void addAdditionalSaveData(CompoundTag compoundTag) {
 
     }
+    public boolean isPickable() {
+        return true;
+    }
     public boolean is(Entity entity) {
         return this == entity || this.parentMob == entity;
     }
@@ -55,9 +58,6 @@ public class PteroMultipart  extends PartEntity<Ptero> {
 
 
     public boolean hurt(DamageSource source, float amount) {
-        if (source.getEntity() == this.parentMob){
-            return false;
-        }
-        return !this.isInvulnerableTo(source) && parentMob.hurt(this,source, amount);
+        return parentMob.hurt(source, amount);
     }
 }

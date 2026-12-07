@@ -1402,7 +1402,7 @@ public class SConfig {
             this.uber_effects = builder.defineList("Buffs the Uberdosis might give to its patient",
                     Lists.newArrayList("minecraft:regeneration|300|1","minecraft:resistance|400|1","minecraft:speed|200|1") , o -> o instanceof String);
             this.uber_blacklist = builder.defineList("Effects the Uberdosis cannot steal",
-                    Lists.newArrayList("spore:symbiosis") , o -> o instanceof String);
+                    Lists.newArrayList("spore:symbiosis","spore:frostbite") , o -> o instanceof String);
             builder.pop();
 
             builder.push("Nuckelave");
