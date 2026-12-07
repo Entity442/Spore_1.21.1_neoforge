@@ -150,7 +150,10 @@ public class Uber extends Hyper {
         List<Holder<MobEffect>> effects = new ArrayList<>();
         for (MobEffectInstance instance : livingEntity.getActiveEffects()){
             Holder<MobEffect> effect = instance.getEffect();
-            if (effect.value().isBeneficial() && !SConfig.SERVER.uber_blacklist.get().contains(effect.value().getDescriptionId())){
+            String id = effect.unwrapKey()
+                    .map(key -> key.location().toString())
+                    .orElse("");
+            if (effect.value().isBeneficial() && !SConfig.SERVER.uber_blacklist.get().contains(id)){
                 effects.add(effect);
                 this.addEffect(instance);
             }
