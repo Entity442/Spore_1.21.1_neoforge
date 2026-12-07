@@ -13,6 +13,7 @@ import com.Harbinger.Spore.Sentities.Projectile.StingerProjectile;
 import com.Harbinger.Spore.Sentities.Projectile.ThrownBlockProjectile;
 import com.Harbinger.Spore.Sentities.VariantKeeper;
 import com.Harbinger.Spore.Sentities.Variants.BusserVariants;
+import com.Harbinger.Spore.core.MatriarchConfig;
 import com.Harbinger.Spore.core.SConfig;
 import com.Harbinger.Spore.core.Seffects;
 import com.Harbinger.Spore.core.Ssounds;
@@ -102,8 +103,7 @@ public class Busser extends EvolvedInfected implements Carrier, FlyingInfected, 
                 return getTypeVariant() == 0 && super.canUse();
             }
         });
-        this.goalSelector.addGoal(6, new TransportInfected<>(this, Mob.class, 0.8 ,
-                e -> { return SConfig.SERVER.can_be_carried.get().contains(e.getEncodeId()) || SConfig.SERVER.ranged.get().contains(e.getEncodeId());}){
+        this.goalSelector.addGoal(6, new TransportInfected<>(this, Mob.class, 0.8 , List.of(MatriarchConfig.SERVER.basic.get(),MatriarchConfig.SERVER.advanced.get(),MatriarchConfig.SERVER.ranged_users.get())){
             @Override
             public boolean canUse() {
                 return getTypeVariant() == 0 && super.canUse();

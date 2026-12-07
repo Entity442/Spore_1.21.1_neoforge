@@ -1,7 +1,6 @@
 package com.Harbinger.Spore.Sentities.AI;
 
 import com.Harbinger.Spore.Sentities.EvolvedInfected.Busser;
-import com.Harbinger.Spore.core.SConfig;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -46,7 +45,7 @@ public class BusserFlyAndDrop extends Goal {
             }
             if (Math.abs(Math.abs(this.busser.getX()) - Math.abs(this.busser.getTarget().getX())) < 3 && Math.abs(Math.abs(this.busser.getZ()) - Math.abs(this.busser.getTarget().getZ())) < 3) {
                 LivingEntity entity = (LivingEntity) this.busser.getFirstPassenger();
-                if (entity != null && SConfig.SERVER.can_be_carried.get().contains(entity.getEncodeId())){
+                if (entity != null){
                     entity.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING ,200,1));
                     entity.stopRiding();
                 }

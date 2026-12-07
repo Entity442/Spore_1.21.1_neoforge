@@ -11,10 +11,7 @@ import com.Harbinger.Spore.Sentities.EvolvingInfected;
 import com.Harbinger.Spore.Sentities.Hyper.Grober;
 import com.Harbinger.Spore.Sentities.Hyper.Inquisitor;
 import com.Harbinger.Spore.Sentities.MovementControls.InfectedWallMovementControl;
-import com.Harbinger.Spore.core.SConfig;
-import com.Harbinger.Spore.core.SdamageTypes;
-import com.Harbinger.Spore.core.Sentities;
-import com.Harbinger.Spore.core.Ssounds;
+import com.Harbinger.Spore.core.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -62,9 +59,7 @@ public class Leaper extends EvolvedInfected implements Carrier , EvolvingInfecte
             public boolean canContinueToUse() {
                 return (onGround());}
         });
-        this.goalSelector.addGoal(3, new TransportInfected<>(this,Mob.class, 0.8 ,
-                entity -> SConfig.SERVER.ranged.get().contains(entity.getEncodeId()) || SConfig.SERVER.support.get().contains(entity.getEncodeId())
-                        && !(entity instanceof Carrier)));
+        this.goalSelector.addGoal(3, new TransportInfected<>(this,Mob.class, 0.8 ,List.of(MatriarchConfig.SERVER.ranged_users.get(),MatriarchConfig.SERVER.advanced.get())));
         this.goalSelector.addGoal(4, new RandomStrollGoal(this, 0.8));
         this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
 

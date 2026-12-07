@@ -697,11 +697,6 @@ public class SConfig {
         public final ModConfigSpec.ConfigValue<List<? extends String>> scent_effects_buff;
         public final ModConfigSpec.ConfigValue<List<? extends String>> inf_human_conv;
         public final ModConfigSpec.ConfigValue<List<? extends String>> braio_effects;
-        public final ModConfigSpec.ConfigValue<List<? extends String>> support;
-        public final ModConfigSpec.ConfigValue<List<? extends String>> ranged;
-        public final ModConfigSpec.ConfigValue<List<? extends String>> can_be_carried;
-        public final ModConfigSpec.ConfigValue<List<? extends String>> basic;
-        public final ModConfigSpec.ConfigValue<List<? extends String>> evolved;
 
         public final ModConfigSpec.ConfigValue<Integer> calamity_bd;
         public final ModConfigSpec.ConfigValue<Integer> hyper_bd;
@@ -778,25 +773,6 @@ public class SConfig {
                             "minecraft:wandering_trader" , "roamers:bandit") , o -> o instanceof String);
 
             builder.pop();
-
-            builder.push("Mob Roles, decides some of the interactions between the infected mobs");
-            this.basic = builder.defineList("Basic Infecteds",
-                    Lists.newArrayList("spore:inf_human","spore:inf_villager","spore:inf_wanderer","spore:inf_witch","spore:inf_pillager","spore:inf_player") , o -> o instanceof String);
-
-            this.evolved = builder.defineList("Evolved Infecteds",
-                    Lists.newArrayList("spore:braiomil","spore:knight","spore:griefer","spore:busser","spore:spitter","spore:leaper","spore:slasher",
-                            "spore:howler","spore:stalker","spore:brute" , "spore:inf_evoker", "spore:inf_vindicator") , o -> o instanceof String);
-
-            this.support = builder.defineList("Support",
-                    Lists.newArrayList("spore:inf_witch","spore:braiomil","spore:howler","spore:busser") , o -> o instanceof String);
-
-            this.can_be_carried = builder.defineList("Disposable",
-                    Lists.newArrayList("spore:inf_human","spore:inf_villager","spore:inf_wanderer","spore:knight","spore:griefer","spore:slasher","spore:volatile","spore:inf_vindicator","minecraft:creeper") , o -> o instanceof String);
-
-            this.ranged = builder.defineList("Ranged",
-                    Lists.newArrayList("spore:spitter","spore:inf_pillager","spore:braiomil","spore:inf_evoker") , o -> o instanceof String);
-            builder.pop();
-
 
 
             builder.push("Mob Evolutions and Infection System");
