@@ -36,7 +36,7 @@ public class Ptero extends Hyper implements FlyingInfected, RangedAttackMob {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, SConfig.SERVER.ptero_armor.get() * SConfig.SERVER.global_health.get())
+                .add(Attributes.MAX_HEALTH, SConfig.SERVER.ptero_hp.get() * SConfig.SERVER.global_health.get())
                 .add(Attributes.MOVEMENT_SPEED, 0.2)
                 .add(Attributes.ATTACK_DAMAGE, SConfig.SERVER.ptero_damage.get() * SConfig.SERVER.global_damage.get())
                 .add(Attributes.ARMOR,  SConfig.SERVER.ptero_armor.get() * SConfig.SERVER.global_armor.get())
@@ -102,20 +102,21 @@ public class Ptero extends Hyper implements FlyingInfected, RangedAttackMob {
     @Override
     protected void registerGoals() {
         super.registerGoals();
-        this.goalSelector.addGoal(3, new AOEMeleeAttackGoal(this ,1.2,true, 1.2 ,3, livingEntity -> {return TARGET_SELECTOR.test(livingEntity);}){
+        this.goalSelector.addGoal(1,new RangedAttackGoal(this,1.5,40,8){
+            @Override
+            public boolean canUse() {
+                return getCharge() >= 20 && super.canUse();
+            }
 
-        @Override
+            @Override
             public void start() {
                 super.start();
-                Ptero.this.addDeltaMovement(new Vec3(0,0.2,0));
+                Ptero.this.addDeltaMovement(new Vec3(0,0.3,0));
             }
         });
-        this.goalSelector.addGoal(2, new CustomMeleeAttackGoal(this, 1.25, false) {
-            @Override
-            protected double getAttackReachSqr(LivingEntity entity) {
-                return 4.0 + entity.getBbWidth() * entity.getBbWidth();
-            }
-            @Override
+        this.goalSelector.addGoal(2, new AOEMeleeAttackGoal(this ,1.2,true, 1.2 ,3, livingEntity -> {return TARGET_SELECTOR.test(livingEntity);}){
+
+        @Override
             public void start() {
                 super.start();
                 Ptero.this.addDeltaMovement(new Vec3(0,0.2,0));
