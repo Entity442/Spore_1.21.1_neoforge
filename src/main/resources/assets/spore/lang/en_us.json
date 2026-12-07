@@ -375,7 +375,7 @@
   "item.spore.charger_spawnegg": "Charger",
   "item.spore.berserker_spawnegg": "Berserker",
   "item.spore.ptero_spawnegg": "Pterovore",
-
+  "item.spore.uber_spawnegg": "Uberdosis",
 
   "item.spore.matriarch_spawnegg": "Matriarch",
 
@@ -473,7 +473,7 @@
   "entity.spore.echo": "Echo",
   "entity.spore.berserker": "Berserker",
   "entity.spore.ptero": "Pterovore",
-
+  "entity.spore.uber": "Uberdosis",
 
   "entity.spore.matriarch": "Matriarch",
 

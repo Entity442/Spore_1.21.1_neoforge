@@ -242,6 +242,12 @@ public class SConfig {
         public final ModConfigSpec.ConfigValue<Double> ineb_armor;
         public final ModConfigSpec.ConfigValue<List<? extends String>> ineb_buffs;
 
+        public final ModConfigSpec.ConfigValue<Double> uber_hp;
+        public final ModConfigSpec.ConfigValue<Double> uber_damage;
+        public final ModConfigSpec.ConfigValue<Double> uber_armor;
+        public final ModConfigSpec.ConfigValue<List<? extends String>> uber_effects;
+        public final ModConfigSpec.ConfigValue<List<? extends String>> uber_blacklist;
+
         public final ModConfigSpec.ConfigValue<Double> protector_hp;
         public final ModConfigSpec.ConfigValue<Double> protector_damage;
         public final ModConfigSpec.ConfigValue<Double> protector_armor;
@@ -1413,6 +1419,16 @@ public class SConfig {
                     Lists.newArrayList("minecraft:regeneration|300|1","minecraft:resistance|400|0","minecraft:speed|200|1") , o -> o instanceof String);
             builder.pop();
 
+            builder.push("Uberdosis");
+            this.uber_hp = builder.comment("Default 80").defineInRange("Sets Uberdosis Max health", 30, 1, Double.MAX_VALUE);
+            this.uber_damage = builder.comment("Default 10").defineInRange("Sets Uberdosis Damage", 7, 1, Double.MAX_VALUE);
+            this.uber_armor = builder.comment("Default 3").defineInRange("Sets Uberdosis Armor", 3, 1, Double.MAX_VALUE);
+            this.uber_effects = builder.defineList("Buffs the Uberdosis might give to its patient",
+                    Lists.newArrayList("minecraft:regeneration|300|1","minecraft:resistance|400|1","minecraft:speed|200|1") , o -> o instanceof String);
+            this.uber_blacklist = builder.defineList("Effects the Uberdosis cannot steal",
+                    Lists.newArrayList("spore:symbiosis") , o -> o instanceof String);
+            builder.pop();
+
             builder.push("Nuckelave");
             this.nuckelave_hp = builder.comment("Default 45").defineInRange("Sets Nuckelave Max health", 45, 1, Double.MAX_VALUE);
             this.nuckelave_damage = builder.comment("Default 8").defineInRange("Sets Nuckelave Damage", 8, 1, Double.MAX_VALUE);
@@ -1871,6 +1887,7 @@ public class SConfig {
         public final ModConfigSpec.ConfigValue<List<? extends String>> hindicator_loot;
         public final ModConfigSpec.ConfigValue<List<? extends String>> inf_protector_loot;
         public final ModConfigSpec.ConfigValue<List<? extends String>> inebriater_loot;
+        public final ModConfigSpec.ConfigValue<List<? extends String>> uber_loot;
         public final ModConfigSpec.ConfigValue<List<? extends String>> chemist_loot;
         public final ModConfigSpec.ConfigValue<List<? extends String>> conductor_loot;
         public final ModConfigSpec.ConfigValue<List<? extends String>> saugling_loot;
@@ -2005,7 +2022,7 @@ public class SConfig {
             this.construct_loot = builder.defineList("Construct",
                     Lists.newArrayList("spore:mutated_fiber|80|5|17","spore:mutated_heart|10|1|3","spore:innards|50|1|2","spore:tumor|100|4|8","spore:tendons|60|3|7") , o -> o instanceof String);
             this.inebriater_loot = builder.defineList("Inebriater",
-                    Lists.newArrayList("spore:mutated_fiber|800|1|3","spore:mutated_heart|10|1|1","spore:tumor|100|4|8") , o -> o instanceof String);
+                    Lists.newArrayList("spore:mutated_fiber|80|1|3","spore:mutated_heart|10|1|1","spore:tumor|100|4|8") , o -> o instanceof String);
             this.chemist_loot = builder.defineList("Chemist",
                     Lists.newArrayList("spore:mutated_fiber|800|1|3","spore:mutated_heart|10|1|1","spore:tumor|100|4|8") , o -> o instanceof String);
             this.conductor_loot = builder.defineList("Conductor",
@@ -2110,6 +2127,9 @@ public class SConfig {
 
             this.ptero_loot = builder.defineList("Pterovore",
                     Lists.newArrayList("spore:mutated_fiber|80|3|12","minecraft:bone|70|3|13","spore:armor_fragment|50|2|5","spore:claw_fragment|80|2|7","spore:mutated_heart|10|1|1","spore:wing_membrane|60|4|12") , o -> o instanceof String);
+
+            this.uber_loot = builder.defineList("Uberdosis",
+                    Lists.newArrayList("spore:mutated_fiber|80|3|6","spore:mutated_heart|10|1|1","spore:tumor|100|4|16") , o -> o instanceof String);
 
 
             this.ogre_loot = builder.defineList("Ogre",

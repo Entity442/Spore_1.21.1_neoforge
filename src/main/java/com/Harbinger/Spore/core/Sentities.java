@@ -150,6 +150,10 @@ public class Sentities {
             () -> EntityType.Builder.of(Ptero::new, INFECTED).sized(0.9f, 1.9f)
                     .build(ResourceLocation.fromNamespaceAndPath(Spore.MODID, "ptero").toString()));
 
+    public static final Supplier<EntityType<Uber>> UBER = SPORE_ENTITIES.register("uber",
+            () -> EntityType.Builder.of(Uber::new, INFECTED).sized(0.9f, 2.9f)
+                    .build(ResourceLocation.fromNamespaceAndPath(Spore.MODID, "uber").toString()));
+
     public static final Supplier<EntityType<Bloater>> BLOATER = SPORE_ENTITIES.register("bloater",
             () -> EntityType.Builder.of(Bloater::new, INFECTED).sized(0.8f, 1.9f)
                     .build(ResourceLocation.fromNamespaceAndPath(Spore.MODID, "bloater").toString()));

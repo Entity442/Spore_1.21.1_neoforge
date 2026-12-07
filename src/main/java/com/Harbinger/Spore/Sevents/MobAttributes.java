@@ -111,5 +111,6 @@ public class MobAttributes {
         event.put(Sentities.BERSERKER.get(), Berserker.createAttributes().build());
         event.put(Sentities.MATRIARCH.get(), Matriarch.createAttributes().build());
         event.put(Sentities.PTERO.get(), Ptero.createAttributes().build());
+        event.put(Sentities.UBER.get(), Uber.createAttributes().build());
     }
 }

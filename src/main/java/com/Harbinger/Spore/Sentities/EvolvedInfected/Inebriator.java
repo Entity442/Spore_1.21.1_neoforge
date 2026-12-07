@@ -5,19 +5,21 @@ import com.Harbinger.Spore.Sentities.AI.CustomMeleeAttackGoal;
 import com.Harbinger.Spore.Sentities.BaseEntities.EvolvedInfected;
 import com.Harbinger.Spore.Sentities.BaseEntities.Infected;
 import com.Harbinger.Spore.Sentities.BaseEntities.UtilityEntity;
+import com.Harbinger.Spore.Sentities.EvolvingInfected;
+import com.Harbinger.Spore.Sentities.Hyper.Ptero;
+import com.Harbinger.Spore.Sentities.Hyper.Uber;
 import com.Harbinger.Spore.core.SConfig;
+import com.Harbinger.Spore.core.Sentities;
 import com.Harbinger.Spore.core.Ssounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -28,10 +30,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.EnumSet;
 import java.util.List;
 
-public class Inebriator extends EvolvedInfected {
+public class Inebriator extends EvolvedInfected implements EvolvingInfected {
     private int attackAnimationTick;
     private LivingEntity patient;
     public Inebriator(EntityType<? extends Infected> type, Level level) {
@@ -57,16 +60,13 @@ public class Inebriator extends EvolvedInfected {
     }
 
     public void checkForPatients(){
-        Level level = this.level();
-        if (!level.isClientSide()){
-            AABB aabb = this.getBoundingBox().inflate(4,1,4);
-            List<Entity> entities = level.getEntities(this,aabb, entity -> {return entity instanceof LivingEntity livingEntity
-             && (livingEntity instanceof UtilityEntity);});
-            if (entities.isEmpty()){return;}
-            Entity entity = entities.get(random.nextInt(entities.size()));
-            if (entity instanceof LivingEntity livingEntity && !(livingEntity instanceof Inebriator) && this.hasLineOfSight(livingEntity) && !livingEntity.isInvulnerable())
-            {setPatient(livingEntity);}
-        }
+        AABB aabb = this.getBoundingBox().inflate(4,1,4);
+        List<Entity> entities = level().getEntities(this,aabb, entity -> {return entity instanceof LivingEntity livingEntity
+                && (livingEntity instanceof UtilityEntity);});
+        if (entities.isEmpty()){return;}
+        Entity entity = entities.get(random.nextInt(entities.size()));
+        if (entity instanceof LivingEntity livingEntity && !(livingEntity instanceof Inebriator) && this.hasLineOfSight(livingEntity) && !livingEntity.isInvulnerable())
+        {setPatient(livingEntity);}
     }
 
     public void InjectMedicine(List<MobEffectInstance> effects){
@@ -95,12 +95,18 @@ public class Inebriator extends EvolvedInfected {
     }
 
     @Override
+    public void tick() {
+        super.tick();
+        tickHyperEvolution(this);
+    }
+
+    @Override
     public void aiStep() {
         super.aiStep();
         if (this.attackAnimationTick > 0) {
             --this.attackAnimationTick;
         }
-        if (tickCount % 40 == 0){
+        if (tickCount % 40 == 0 && level().isClientSide){
             checkForPatients();
             LivingEntity livingEntity = getPatient();
             if (getPatient() != null && (!getPatient().isAlive())) {
@@ -146,7 +152,7 @@ public class Inebriator extends EvolvedInfected {
             public boolean canUse() {
                 AABB aabb = mob.getBoundingBox().inflate(4, 1, 4);
                 List<Entity> allies = mob.level().getEntities(mob, aabb, entity ->
-                        (entity instanceof Infected || entity instanceof UtilityEntity) && !(entity instanceof Inebriator));
+                        (entity instanceof UtilityEntity) && !(entity instanceof Inebriator));
                 return allies.isEmpty() && super.canUse();
             }});
 
@@ -212,5 +218,23 @@ public class Inebriator extends EvolvedInfected {
 
     protected void playStepSound(BlockPos p_34316_, BlockState p_34317_) {
         this.playSound(this.getStepSound(), 0.15F, 1.0F);
+    }
+
+    @Override
+    public void HyperEvolve(LivingEntity living) {
+        Uber uber = new Uber(Sentities.UBER.get(),this.level());
+        Collection<MobEffectInstance> collection = this.getActiveEffects();
+        for(MobEffectInstance mobeffectinstance : collection) {
+            uber.addEffect(new MobEffectInstance(mobeffectinstance));
+        }
+        uber.setKills(this.getKills());
+        uber.setEvoPoints(this.getEvoPoints()-SConfig.SERVER.min_kills_hyper.get());
+        uber.setCustomName(this.getCustomName());
+        uber.setPos(this.getX(),this.getY(),this.getZ());
+        if (this.level() instanceof ServerLevel serverLevel)
+            uber.finalizeSpawn(serverLevel,serverLevel.getCurrentDifficultyAt(this.getOnPos()), MobSpawnType.CONVERSION,null);
+        this.level().addFreshEntity(uber);
+        this.discard();
+        EvolvingInfected.super.HyperEvolve(living);
     }
 }

@@ -1,5 +1,6 @@
 package com.Harbinger.Spore.Sentities.Hyper;
 
+import com.Harbinger.Spore.Sentities.AI.AOEMeleeAttackGoal;
 import com.Harbinger.Spore.Sentities.AI.CustomMeleeAttackGoal;
 import com.Harbinger.Spore.Sentities.AI.NeuralProcessing.Experimental.ExpAirPathNavigation;
 import com.Harbinger.Spore.Sentities.BaseEntities.Hyper;
@@ -101,16 +102,12 @@ public class Ptero extends Hyper implements FlyingInfected, RangedAttackMob {
     @Override
     protected void registerGoals() {
         super.registerGoals();
-        this.goalSelector.addGoal(1,new RangedAttackGoal(this,1,40,16){
-            @Override
-            public boolean canUse() {
-                return getCharge() >= 20 && super.canUse();
-            }
+        this.goalSelector.addGoal(3, new AOEMeleeAttackGoal(this ,1.2,true, 1.2 ,3, livingEntity -> {return TARGET_SELECTOR.test(livingEntity);}){
 
-            @Override
+        @Override
             public void start() {
                 super.start();
-                Ptero.this.addDeltaMovement(new Vec3(0,0.1,0));
+                Ptero.this.addDeltaMovement(new Vec3(0,0.2,0));
             }
         });
         this.goalSelector.addGoal(2, new CustomMeleeAttackGoal(this, 1.25, false) {
@@ -121,7 +118,7 @@ public class Ptero extends Hyper implements FlyingInfected, RangedAttackMob {
             @Override
             public void start() {
                 super.start();
-                Ptero.this.addDeltaMovement(new Vec3(0,0.1,0));
+                Ptero.this.addDeltaMovement(new Vec3(0,0.2,0));
             }
         });
         this.goalSelector.addGoal(3, new RandomStrollGoal(this, 1));
