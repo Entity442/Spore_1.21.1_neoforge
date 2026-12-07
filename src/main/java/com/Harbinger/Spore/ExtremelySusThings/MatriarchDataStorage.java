@@ -38,6 +38,13 @@ public class MatriarchDataStorage extends SavedData {
         interestAreas.clear();
         MATRIARCH_LIST.clear();
     }
+    public static void clearData(ServerLevel serverLevel){
+        MatriarchDataStorage data = serverLevel.getDataStorage().computeIfAbsent(
+                new Factory<>(MatriarchDataStorage::new, MatriarchDataStorage::load),
+                NAME);
+        data.clearData();
+        data.setDirty();
+    }
     public static void startData(ServerLevel serverLevel){
         MatriarchDataStorage data = serverLevel.getDataStorage().computeIfAbsent(
                 new Factory<>(MatriarchDataStorage::new, MatriarchDataStorage::load),

@@ -134,8 +134,7 @@ public class MatriarchEventsReader {
         if (!(event.getLevel() instanceof ServerLevel serverLevel)){
             return;
         }
-        MatriarchDataStorage storage = MatriarchDataStorage.getDataLocation(serverLevel);
-        storage.clearData();
+        MatriarchDataStorage.clearData(serverLevel);
     }
     @SubscribeEvent
     public static void startData(LevelEvent.Load event){
