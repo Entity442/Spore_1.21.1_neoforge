@@ -464,6 +464,8 @@ public class MatriarchMobPartsMap {
         put(100,new BodyBit(new ReaperMTPart<>(),ResourceLocation.fromNamespaceAndPath(Spore.MODID, "textures/entity/reaper.png")));
         put(101,new BodyBit(new ScamperMTPart<>(),ResourceLocation.fromNamespaceAndPath(Spore.MODID, "textures/entity/scamper.png")));
         put(102,new BodyBit(new GastgaberMTPart<>(),ResourceLocation.fromNamespaceAndPath(Spore.MODID, "textures/entity/gast.png")));
+        put(103,new BodyBit(new UberMTPart<>(),ResourceLocation.fromNamespaceAndPath(Spore.MODID, "textures/entity/uberdosis.png")));
+        put(104,new BodyBit(new PteroMTPart<>(),ResourceLocation.fromNamespaceAndPath(Spore.MODID, "textures/entity/pteravore.png")));
     }};
 
 
