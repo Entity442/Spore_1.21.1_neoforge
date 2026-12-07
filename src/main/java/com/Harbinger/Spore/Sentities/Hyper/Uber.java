@@ -237,7 +237,7 @@ public class Uber extends Hyper {
     }
 
     protected SoundEvent getAmbientSound() {
-        return Ssounds.SCIENTIST_AMBIENT.value();
+        return Ssounds.UBER_AMBIENT.value();
     }
 
     protected SoundEvent getDeathSound() {

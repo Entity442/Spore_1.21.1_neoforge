@@ -429,6 +429,8 @@ public class Ssounds {
     public static final Holder<SoundEvent> CHARGER_EARS = soundRegistry("charger_ears");
 
     public static final Holder<SoundEvent> CHARGER_ECO = soundRegistry("charger_eco");
+
+    public static final Holder<SoundEvent> UBER_AMBIENT = soundRegistry("charger_eco");
     ///SONGS///
 
     public static final Holder<SoundEvent> BANE_OF_SETTLEMENT = soundRegistry("bane_of_settlement");
@@ -498,8 +500,8 @@ public class Ssounds {
     }
 
     public static List<SoundEvent> getPostPlaylist() {
-        if (defaultPlaylistCache == null) {
-            defaultPlaylistCache = List.of(
+        if (postPlaylistCache == null) {
+            postPlaylistCache = List.of(
                     Ssounds.BROKEN_REFLECTION.value(),
                     Ssounds.DECAY.value(),
                     Ssounds.ENDLESS_FEAST.value(),
@@ -517,6 +519,6 @@ public class Ssounds {
                     Ssounds.MENTAL_MUTILATION.value()
             );
         }
-        return defaultPlaylistCache;
+        return postPlaylistCache;
     }
 }
