@@ -430,7 +430,7 @@ public class Ssounds {
 
     public static final Holder<SoundEvent> CHARGER_ECO = soundRegistry("charger_eco");
 
-    public static final Holder<SoundEvent> UBER_AMBIENT = soundRegistry("charger_eco");
+    public static final Holder<SoundEvent> UBER_AMBIENT = soundRegistry("uber_ambient");
     ///SONGS///
 
     public static final Holder<SoundEvent> BANE_OF_SETTLEMENT = soundRegistry("bane_of_settlement");
