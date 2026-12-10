@@ -258,7 +258,7 @@ public class SinkerModel<T extends Sinker> extends EntityModel<T> implements Ten
 	}
 
 	@Override
-	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-		body.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int alpha) {
+		body.render(poseStack, vertexConsumer, packedLight, packedOverlay, alpha);
 	}
 }
