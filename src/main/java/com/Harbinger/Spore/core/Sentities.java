@@ -10,8 +10,11 @@ import com.Harbinger.Spore.Sentities.Experiments.Lacerator;
 import com.Harbinger.Spore.Sentities.Experiments.Plagued;
 import com.Harbinger.Spore.Sentities.Experiments.Saugling;
 import com.Harbinger.Spore.Sentities.FallenMultipart.*;
+import com.Harbinger.Spore.Sentities.Fungoid.FungoidBlob;
 import com.Harbinger.Spore.Sentities.Hyper.*;
 import com.Harbinger.Spore.Sentities.Matriarch.Matriarch;
+import com.Harbinger.Spore.Sentities.Matriarch.Others.Cradle;
+import com.Harbinger.Spore.Sentities.Matriarch.Others.Sinker;
 import com.Harbinger.Spore.Sentities.Organoids.*;
 import com.Harbinger.Spore.Sentities.Projectile.*;
 import com.Harbinger.Spore.Sentities.Projectile.GunProjectiles.AssassinBullet;
@@ -466,6 +469,18 @@ public class Sentities {
     public static final Supplier<EntityType<HiveTumor>> HIVETUMOR = SPORE_ENTITIES.register("hivetumor",
             () -> EntityType.Builder.of(HiveTumor::new, ORGANOID).sized(1.2f, 3f)
                     .build(ResourceLocation.fromNamespaceAndPath(Spore.MODID, "hivetumor").toString()));
+
+    public static final Supplier<EntityType<Sinker>> SINKER = SPORE_ENTITIES.register("sinker",
+            () -> EntityType.Builder.of(Sinker::new, MobCategory.MISC).sized(1f, 3f)
+                    .build(ResourceLocation.fromNamespaceAndPath(Spore.MODID, "sinker").toString()));
+
+    public static final Supplier<EntityType<Cradle>> CRADLE = SPORE_ENTITIES.register("cradle",
+            () -> EntityType.Builder.of(Cradle::new, MobCategory.MISC).sized(1.2f, 4f)
+                    .build(ResourceLocation.fromNamespaceAndPath(Spore.MODID, "cradle").toString()));
+
+    public static final Supplier<EntityType<FungoidBlob>> FUNGOID_BLOB = SPORE_ENTITIES.register("fungoid_blob",
+            () -> EntityType.Builder.of(FungoidBlob::new, MobCategory.MISC).sized(0.9f, 0.9f)
+                    .build(ResourceLocation.fromNamespaceAndPath(Spore.MODID, "fungoid_blob").toString()));
 
     public static final Supplier<EntityType<InfectionTendril>> TENDRIL = SPORE_ENTITIES.register("tendril",
             () -> EntityType.Builder.of(InfectionTendril::new, MobCategory.MISC).sized(0.8f, 0.1f)

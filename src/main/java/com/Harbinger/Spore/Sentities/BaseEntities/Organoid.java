@@ -2,6 +2,7 @@ package com.Harbinger.Spore.Sentities.BaseEntities;
 
 import com.Harbinger.Spore.Sentities.ColdEndurance;
 import com.Harbinger.Spore.Sentities.ColdWeakness;
+import com.Harbinger.Spore.Sentities.Matriarch.Others.Cradle;
 import com.Harbinger.Spore.Sentities.Organoids.HiveTumor;
 import com.Harbinger.Spore.Sentities.Organoids.Mound;
 import com.Harbinger.Spore.Sentities.Organoids.Proto;
@@ -229,7 +230,7 @@ public class Organoid extends UtilityEntity implements Enemy, ColdWeakness {
     }
     public void regulateSpawns(){
         AABB aabb = this.getBoundingBox().inflate(6);
-        List<Entity> entityList = level().getEntities(this,aabb, entity -> {return entity instanceof Organoid && !(entity instanceof Proto || entity instanceof Mound || entity instanceof HiveTumor);});
+        List<Entity> entityList = level().getEntities(this,aabb, entity -> {return entity instanceof Organoid && !(entity instanceof Proto || entity instanceof Mound || entity instanceof HiveTumor || entity instanceof Cradle || entity instanceof Womb);});
         if (entityList.size() > 4){
             tickBurrowing();
         }

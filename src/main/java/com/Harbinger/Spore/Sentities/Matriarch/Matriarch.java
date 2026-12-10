@@ -27,6 +27,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.Mth;
@@ -74,6 +75,7 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
     public static final EntityDataAccessor<Float> HEAT = SynchedEntityData.defineId(Matriarch.class, EntityDataSerializers.FLOAT);
     public static final EntityDataAccessor<Integer> SCREAM = SynchedEntityData.defineId(Matriarch.class, EntityDataSerializers.INT);
     public static final EntityDataAccessor<Integer> SPAWN_TICKS = SynchedEntityData.defineId(Matriarch.class, EntityDataSerializers.INT);
+    public static final EntityDataAccessor<Integer> DOME_DELAY = SynchedEntityData.defineId(Matriarch.class, EntityDataSerializers.INT);
     protected final IkMatriarchBody matriarchBody;
     private final IkMatriarchCoolingTendrils Tentacle1;
     private final IkMatriarchCoolingTendrils Tentacle2;
@@ -174,7 +176,47 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
     public @Nullable PartEntity<?>[] getParts() {
         return parts;
     }
+    @Override
+    public void playAmbientSound() {
+        SoundEvent soundevent = this.getAmbientSound();
+        if (soundevent != null) {
+            playSoundsForPlayersInRange(soundevent);
+        }
 
+    }
+
+    public void playSoundsForPlayersInRange(SoundEvent event) {
+        AABB aabb = getBoundingBox().inflate(128);
+        List<Player> players = level().getEntitiesOfClass(Player.class, aabb);
+        for (Player player : players) {
+            Vec3 playerPos = player.position();
+            Vec3 toMob = this.position().subtract(playerPos);
+            Vec3 dir = toMob.lengthSqr() > 1.0E-6 ? toMob.normalize() : new Vec3(0, 0, 1);
+            double px = playerPos.x + dir.x * 5.0;
+            double py = playerPos.y + dir.y * 5.0;
+            double pz = playerPos.z + dir.z * 5.0;
+            float pitch = (this.random.nextFloat() - this.random.nextFloat()) * 0.2F + 1.0F;
+            this.level().playSound(player, px, py, pz, event, this.getSoundSource(), 1f, pitch);
+        }
+    }
+    public void playSoundsTowardsLocationForPlayersInRange(SoundEvent event,Vec3 vec3) {
+        AABB aabb = getBoundingBox().inflate(128);
+        List<Player> players = level().getEntitiesOfClass(Player.class, aabb);
+        for (Player player : players) {
+            Vec3 playerPos = player.position();
+            Vec3 toMob = vec3.subtract(playerPos);
+            Vec3 dir = toMob.lengthSqr() > 1.0E-6 ? toMob.normalize() : new Vec3(0, 0, 1);
+            double px = playerPos.x + dir.x * 7.5;
+            double py = playerPos.y + dir.y * 7.5;
+            double pz = playerPos.z + dir.z * 7.5;
+            float pitch = (this.random.nextFloat() - this.random.nextFloat()) * 0.2F + 1.0F;
+            this.level().playSound(player, px, py, pz, event, this.getSoundSource(), 1f, pitch);
+        }
+    }
+
+    protected SoundEvent getAmbientSound() {
+        return Ssounds.PROTO_AMBIENT.value();
+    }
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> dataAccessor) {
         super.onSyncedDataUpdated(dataAccessor);
@@ -202,6 +244,7 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
         builder.define(HEAT, 0f);
         builder.define(SCREAM, 0);
         builder.define(SPAWN_TICKS, 0);
+        builder.define(DOME_DELAY, 0);
     }
 
     public int getSpawnTick(){
@@ -614,6 +657,7 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
             if (checkBodyPart(Tentacle1.hitboxes,multipart) || checkBodyPart(Tentacle2.hitboxes,multipart) || checkBodyPart(Tentacle3.hitboxes,multipart)){
                 segment1 = -20f;
                 this.level().broadcastEntityEvent(this, (byte)4);
+                playSoundsTowardsLocationForPlayersInRange(Ssounds.ORGANOID_DAMAGE.value(),Tentacle2.getBodyOffset());
                 return hurt(SdamageTypes.organ_damage(this,source.getEntity()),val * 0.1f);
             }
         }
@@ -621,6 +665,7 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
             if (checkBodyPart(Tentacle4.hitboxes,multipart) || checkBodyPart(Tentacle5.hitboxes,multipart) || checkBodyPart(Tentacle6.hitboxes,multipart)){
                 segment2 = -20f;
                 this.level().broadcastEntityEvent(this, (byte)5);
+                playSoundsTowardsLocationForPlayersInRange(Ssounds.ORGANOID_DAMAGE.value(),Tentacle5.getBodyOffset());
                 return hurt(SdamageTypes.organ_damage(this,source.getEntity()),val * 0.1f);
             }
         }
@@ -628,6 +673,7 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
             if (checkBodyPart(Tentacle7.hitboxes,multipart) || checkBodyPart(Tentacle8.hitboxes,multipart) || checkBodyPart(Tentacle9.hitboxes,multipart)){
                 segment3 = -20f;
                 this.level().broadcastEntityEvent(this, (byte)6);
+                playSoundsTowardsLocationForPlayersInRange(Ssounds.ORGANOID_DAMAGE.value(),Tentacle8.getBodyOffset());
                 return hurt(SdamageTypes.organ_damage(this,source.getEntity()),val * 0.1f);
             }
         }
@@ -635,19 +681,24 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
             if (checkBodyPart(Tentacle10.hitboxes,multipart) || checkBodyPart(Tentacle11.hitboxes,multipart) || checkBodyPart(Tentacle12.hitboxes,multipart)){
                 segment4 = -20f;
                 this.level().broadcastEntityEvent(this, (byte)7);
+                playSoundsTowardsLocationForPlayersInRange(Ssounds.ORGANOID_DAMAGE.value(),Tentacle11.getBodyOffset());
                 return hurt(SdamageTypes.organ_damage(this,source.getEntity()),val * 0.1f);
             }
         }
         if (getSegment1HPR() && multipart == matriarchBody.hitboxes[0] && heat){
+            playSoundsTowardsLocationForPlayersInRange(Ssounds.HYPER_DAMAGE.value(),matriarchBody.getEntities()[0]);
             return hurt(SdamageTypes.organ_damage(this,source.getEntity()),val);
         }
         if (getSegment2HPR() && multipart == matriarchBody.hitboxes[1] && heat){
+            playSoundsTowardsLocationForPlayersInRange(Ssounds.HYPER_DAMAGE.value(),matriarchBody.getEntities()[1]);
             return hurt(SdamageTypes.organ_damage(this,source.getEntity()),val);
         }
         if (getSegment3HPR() && multipart == matriarchBody.hitboxes[2] && heat){
+            playSoundsTowardsLocationForPlayersInRange(Ssounds.HYPER_DAMAGE.value(),matriarchBody.getEntities()[2]);
             return hurt(SdamageTypes.organ_damage(this,source.getEntity()),val);
         }
         if (getSegment4HPR() && multipart == matriarchBody.hitboxes[3] && heat){
+            playSoundsTowardsLocationForPlayersInRange(Ssounds.HYPER_DAMAGE.value(),matriarchBody.getEntities()[3]);
             return hurt(SdamageTypes.organ_damage(this,source.getEntity()),val);
         }
         return true;
@@ -701,6 +752,10 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
         }
     }
     public void summonWombs(ServerLevel serverLevel){
+        List<Womb> wombs = level().getEntitiesOfClass(Womb.class,getBoundingBox().inflate(128));
+        if (wombs.size() > 24){
+            return;
+        }
         MatriarchDataStorage dataStorage = MatriarchDataStorage.getDataLocation(serverLevel);
         Collection<AreaOfInterest> areas = MatriarchDataStorage.getAreas();
         if (areas.isEmpty()){
@@ -708,9 +763,12 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
         }
         AreaOfInterest area = null;
         for (AreaOfInterest areaOfInterest : areas){
-            if (areaOfInterest.getPositionsOfInterest().size() > 8){
+            if (area == null && areaOfInterest.getPositionsOfInterest().size() > 8){
                 area = areaOfInterest;
-                break;
+            }else {
+                if (area != null && area.getPositionsOfInterest().size() < areaOfInterest.getPositionsOfInterest().size()){
+                    area = areaOfInterest;
+                }
             }
         }
         if (area == null){
@@ -737,8 +795,10 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
         }
         BlockPos position = getRandomPositionAround(getOnPos().above());
         generateProtectiveWomb(position);
-        for (BlockPos pos : area.getPositionsOfInterest()){
-            summonWomb(values,pos,position.above());
+        int size = area.getPositionsOfInterest().size();
+        int randomized = random.nextInt(size/2 ,size+1);
+        for (int i = 0;i<randomized;i++){
+            summonWomb(values,area.getPositionsOfInterest().get(random.nextInt(size)),position.above());
         }
         dataStorage.removeArea(area);
     }
@@ -751,9 +811,10 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
                             + (j - radius) * (j - radius)
                             + (k - radius) * (k - radius));
                     if (Math.abs(i) != 2 || Math.abs(j) != 2 || Math.abs(k) != 2) {
-                        if (distance > radius) continue;
-                        BlockPos blockpos = pos.offset(i - radius, j - radius, k - radius);
-                        level().setBlock(blockpos,Sblocks.MEMBRANE_BLOCK.get().defaultBlockState(),3);
+                        if (distance > radius - 1.5 && distance<radius+ 1.5){
+                            BlockPos blockpos = pos.offset(i - radius, j - radius, k - radius);
+                            level().setBlock(blockpos,Sblocks.MEMBRANE_BLOCK.get().defaultBlockState(),3);
+                        }
                     }
                 }
             }
@@ -809,7 +870,8 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
         }
         super.setHealth(val);
     }
-
+    public int getDomeDelay(){return entityData.get(DOME_DELAY);}
+    public void setDomeDelay(int val){entityData.set(DOME_DELAY,val);}
     @Override
     public void tick() {
         super.tick();
@@ -863,8 +925,14 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
         if (!level().isClientSide){
             if (tickCount % 40 == 0){
                 allocateTargetsForTentacles();
+                if (getTarget() instanceof Player){
+                    setDomeDelay(30);
+                }
             }
-            if (tickCount % 100 == 0 && MatriarchConfig.SERVER.matriarch_casing.get()){
+            if (tickCount % 20 == 0 && getDomeDelay() > 0){
+                setDomeDelay(getDomeDelay()-1);
+            }
+            if (tickCount % 100 == 0 && MatriarchConfig.SERVER.matriarch_casing.get() && getDomeDelay() <= 0){
                 BlockPos pos = entityData.get(DOME_SPOT);
                 if (pos.distSqr(getOnPos()) > 225){
                     BlockPos position = getOnPos().above();
@@ -934,6 +1002,9 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
             return;
         }
         for(LivingEntity living : targets){
+            if (noInfected(living)){
+                continue;
+            }
             if (Utilities.TARGET_SELECTOR.Test(living)){
                 spawnAndLearnStuff(living);
             } else if (living instanceof ServerPlayer serverPlayer && !serverPlayer.getAbilities().instabuild) {
@@ -1075,16 +1146,13 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
         setRotation(getRotation() + step);
     }
     public boolean noInfected(LivingEntity living){
-        AABB aabb1 = living.getBoundingBox().inflate(8,6,8);
+        AABB aabb1 = living.getBoundingBox().inflate(12,12,12);
         List<Entity> entities = level().getEntities(living,aabb1,entity -> {return entity.getType().is(MatriarchEventsReader.INFECTED);});
-        return entities.size() > 3;
+        return !entities.isEmpty();
     }
     protected void spawnAndLearnStuff(LivingEntity living){
         String entityId = living.getEncodeId();
         if (entityId == null || entityId.isEmpty()) {
-            return;
-        }
-        if (noInfected(living)){
             return;
         }
         if (!(level() instanceof ServerLevel serverLevel)){
@@ -1150,9 +1218,6 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
         }
     }
     protected void spawnAndLearnStuff(ServerPlayer living){
-        if (noInfected(living)){
-            return;
-        }
         BlockPos basePos = living.blockPosition();
         if (basePos.equals(BlockPos.ZERO)) {
             return;

@@ -36,7 +36,22 @@ public class MatriarchMultipart extends PartEntity<Matriarch> {
 
     }
 
+    boolean canBeHit(){
+        boolean value = false;
+        com.Harbinger.Spore.Sentities.Matriarch.MatriarchMultipart[] multiparts = parentMob.getMatriarchBody().getHitboxes();
+        for(com.Harbinger.Spore.Sentities.Matriarch.MatriarchMultipart multipart : multiparts){
+            if (multipart.equals(this)){
+                value = true;
+                break;
+            }
+        }
+        return value;
+    }
+
     public boolean isPickable() {
+        if (canBeHit()){
+            return parentMob.getHeatOpening();
+        }
         return true;
     }
 

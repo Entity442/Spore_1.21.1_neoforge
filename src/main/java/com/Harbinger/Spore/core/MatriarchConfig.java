@@ -35,6 +35,18 @@ public class MatriarchConfig {
         public final ModConfigSpec.ConfigValue<Double> ProtoAreChance;
         public final ModConfigSpec.ConfigValue<Double> SpecialsAreChance;
         public final ModConfigSpec.ConfigValue<Integer> protoGrow;
+        public final ModConfigSpec.ConfigValue<Double> sinkerHp;
+        public final ModConfigSpec.ConfigValue<Double> sinkerArmor;
+        public final ModConfigSpec.ConfigValue<Double> sinkerDamage;
+        public final ModConfigSpec.ConfigValue<Integer> sinkerExplosion;
+        public final ModConfigSpec.ConfigValue<Double> blobHp;
+        public final ModConfigSpec.ConfigValue<Double> blobArmor;
+        public final ModConfigSpec.ConfigValue<Double> cradle_armor;
+        public final ModConfigSpec.ConfigValue<Double> cradle_hp;
+        public final ModConfigSpec.ConfigValue<Integer> cradleDefBiomass;
+        public final ModConfigSpec.ConfigValue<Integer> cradleEvoBiomass;
+        public final ModConfigSpec.ConfigValue<Integer> cradleHyperBiomass;
+        public final ModConfigSpec.ConfigValue<Integer> cradleBiomassCost;
         public Server(ModConfigSpec.Builder builder) {
             builder.push("The Lists for Mobs and their variants that the Matriarch will use").comment("mob:id|variant|biomass_cost");
             this.basic = builder.defineList("Basic units",
@@ -106,7 +118,24 @@ public class MatriarchConfig {
             this.CalamityAreChance = builder.comment("Default 100%").defineInRange("The Chance for a Calamity to send a signal to the Matriarch", 100, 0, Double.MAX_VALUE);
             this.ProtoAreChance = builder.comment("Default 100%").defineInRange("The Chance for a Proto to send a signal to the Matriarch", 100, 0, Double.MAX_VALUE);
             this.protoGrow = builder.comment("Default 1000").defineInRange("The amount of biomass a proto needs to evolve into a Matriarch", 1000, 0, Integer.MAX_VALUE);
-
+            builder.pop();
+            builder.push("Sinker");
+            this.sinkerHp = builder.comment("Default 15").defineInRange("The Health Value of the Sinker", 15, 1, Double.MAX_VALUE);
+            this.sinkerArmor = builder.comment("Default 5").defineInRange("The Armor Value of the Sinker", 5, 1, Double.MAX_VALUE);
+            this.sinkerDamage = builder.comment("Default 10").defineInRange("The Damage Value of the Sinker", 10, 1, Double.MAX_VALUE);
+            this.sinkerExplosion = builder.comment("Default 5").defineInRange("The Explosion Value of the Sinker", 5, 0, Integer.MAX_VALUE);
+            builder.pop();
+            builder.push("Placenta");
+            this.blobHp = builder.comment("Default 10").defineInRange("The Health Value of the Placenta", 10, 1, Double.MAX_VALUE);
+            this.blobArmor = builder.comment("Default 1").defineInRange("The Armor Value of the Placenta", 1, 1, Double.MAX_VALUE);
+            builder.pop();
+            builder.push("Cradle");
+            this.cradle_hp = builder.comment("Default 80").defineInRange("The Health Value of the Cradle", 80, 1, Double.MAX_VALUE);
+            this.cradle_armor = builder.comment("Default 5").defineInRange("The Armor Value of the Cradle", 5, 1, Double.MAX_VALUE);
+            this.cradleDefBiomass = builder.comment("Default 5").defineInRange("The Default Amount of Biomass Harvested from Infected", 5, 0, Integer.MAX_VALUE);
+            this.cradleEvoBiomass = builder.comment("Default 10").defineInRange("The Default Amount of Biomass Harvested from Evolved Infected", 10, 0, Integer.MAX_VALUE);
+            this.cradleHyperBiomass = builder.comment("Default 20").defineInRange("The Default Amount of Biomass Harvested from Hyper Infected", 20, 0, Integer.MAX_VALUE);
+            this.cradleBiomassCost = builder.comment("Default 20").defineInRange("The Default Amount of Biomass a Placenta need to Form", 20, 0, Integer.MAX_VALUE);
             builder.pop();
         }
     }
