@@ -9,8 +9,11 @@ import com.Harbinger.Spore.Sentities.Experiments.Lacerator;
 import com.Harbinger.Spore.Sentities.Experiments.Plagued;
 import com.Harbinger.Spore.Sentities.Experiments.Saugling;
 import com.Harbinger.Spore.Sentities.FallenMultipart.*;
+import com.Harbinger.Spore.Sentities.Fungoid.FungoidBlob;
 import com.Harbinger.Spore.Sentities.Hyper.*;
 import com.Harbinger.Spore.Sentities.Matriarch.Matriarch;
+import com.Harbinger.Spore.Sentities.Matriarch.Others.Cradle;
+import com.Harbinger.Spore.Sentities.Matriarch.Others.Sinker;
 import com.Harbinger.Spore.Sentities.Organoids.*;
 import com.Harbinger.Spore.Sentities.Utility.*;
 import com.Harbinger.Spore.core.Sentities;
@@ -112,5 +115,8 @@ public class MobAttributes {
         event.put(Sentities.MATRIARCH.get(), Matriarch.createAttributes().build());
         event.put(Sentities.PTERO.get(), Ptero.createAttributes().build());
         event.put(Sentities.UBER.get(), Uber.createAttributes().build());
+        event.put(Sentities.FUNGOID_BLOB.get(), FungoidBlob.createAttributes().build());
+        event.put(Sentities.CRADLE.get(), Cradle.createAttributes().build());
+        event.put(Sentities.SINKER.get(), Sinker.createAttributes().build());
     }
 }

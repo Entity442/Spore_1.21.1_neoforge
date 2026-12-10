@@ -402,6 +402,7 @@ public class ClientModEvents {
         event.registerEntityRenderer(Sentities.CHAIN_PROJECTILE.get(), ChainRenderer::new);
         event.registerEntityRenderer(Sentities.PTERO_VOMIT_BALL.get(), PteroBallRender::new);
         event.registerEntityRenderer(Sentities.UBER.get(), UberRenderer::new);
+        event.registerEntityRenderer(Sentities.SINKER.get(), SinkerRenderer::new);
         event.registerEntityRenderer(Sentities.CRADLE.get(), CradleRenderer::new);
         event.registerEntityRenderer(Sentities.FUNGOID_BLOB.get(), FormingFungoidBlobRender::new);
     }
