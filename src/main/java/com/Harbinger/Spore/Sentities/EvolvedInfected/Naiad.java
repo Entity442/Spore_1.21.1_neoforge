@@ -249,7 +249,7 @@ public class Naiad extends EvolvedInfected implements WaterInfected , VariantKee
 
     @Override
     public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnGroupData) {
-        NaiadVariants variant = Util.getRandom(NaiadVariants.values(), this.random);
+        NaiadVariants variant = ProtoAround(level()) ? Util.getRandom(NaiadVariants.values(), this.random) : NaiadVariants.DEFAULT;
         setVariant(variant);
         return super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
     }

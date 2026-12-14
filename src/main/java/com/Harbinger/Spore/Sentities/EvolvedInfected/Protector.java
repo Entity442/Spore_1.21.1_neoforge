@@ -308,7 +308,8 @@ public class Protector extends EvolvedInfected implements ArmedInfected,HasUsabl
     public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnGroupData) {
         ((GroundPathNavigation)this.getNavigation()).setCanOpenDoors(true);
         this.populateDefaultEquipmentSlots(this.random, difficulty);
-        setVariant(Util.getRandom(ProtectorVariants.values(), random));
+        ProtectorVariants variants = ProtoAround(level()) ? Util.getRandom(ProtectorVariants.values(), random) : ProtectorVariants.DEFAULT;
+        setVariant(variants);
         return super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
     }
 

@@ -168,22 +168,6 @@ public class MatriarchEventsReader {
                 return;
             }
             if (storage.isDataForMobRecorded(id,null)){
-                NeocortexSynapse synapse = MatriarchDataStorage.getDataForMob(id,null);
-                if (synapse == null){
-                    return;
-                }
-                if (synapse.calamityTier()){
-                    List<Proto> SporeWorldData = SporeSavedData.getHiveminds(serverLevel);
-                    if (SporeWorldData.isEmpty()){
-                        findOrCreateAreaOfInterest(living.blockPosition(),serverLevel);
-                    }else {
-                        Proto proto = SporeWorldData.get(living.getRandom().nextInt(SporeWorldData.size()));
-                        if (proto.getDormant()){
-                            return;
-                        }
-                        proto.setSignal(new Signal(true,living.getOnPos()));
-                    }
-                }
                 return;
             }
             if (storage.isTestingAreaAround(id)){

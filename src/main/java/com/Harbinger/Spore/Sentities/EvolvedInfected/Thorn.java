@@ -171,7 +171,7 @@ public class Thorn extends EvolvedInfected implements VariantKeeper {
 
     @Override
     public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnGroupData) {
-        ThornVariants variant = Util.getRandom(ThornVariants.values(), this.random);
+        ThornVariants variant = ProtoAround(level()) ? Util.getRandom(ThornVariants.values(), this.random) : ThornVariants.DEFAULT;
         setVariant(variant);
         return super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
     }

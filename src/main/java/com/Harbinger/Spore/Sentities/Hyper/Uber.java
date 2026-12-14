@@ -3,6 +3,7 @@ package com.Harbinger.Spore.Sentities.Hyper;
 import com.Harbinger.Spore.ExtremelySusThings.Utilities;
 import com.Harbinger.Spore.Sentities.AI.AOEMeleeAttackGoal;
 import com.Harbinger.Spore.Sentities.BaseEntities.Hyper;
+import com.Harbinger.Spore.Sentities.BaseEntities.Infected;
 import com.Harbinger.Spore.Sentities.BaseEntities.UtilityEntity;
 import com.Harbinger.Spore.core.SConfig;
 import com.Harbinger.Spore.core.Ssounds;
@@ -61,13 +62,17 @@ public class Uber extends Hyper {
     }
 
     public void checkForPatients(){
-        AABB aabb = this.getBoundingBox().inflate(6,1,6);
-        List<Entity> entities = level().getEntities(this,aabb, entity -> {return entity instanceof LivingEntity livingEntity && livingEntity instanceof UtilityEntity;});
+        AABB aabb = this.getBoundingBox().inflate(12,2,12);
+        List<Entity> entities = level().getEntities(this,aabb, entity -> {return entity instanceof LivingEntity livingEntity && (livingEntity instanceof UtilityEntity || livingEntity instanceof Infected);});
         if (entities.isEmpty()){
             return;
         }
-        Entity entity = entities.get(random.nextInt(entities.size()));
-        if (entity instanceof LivingEntity livingEntity && livingEntity.getHealth() < livingEntity.getMaxHealth()) {setPatient(livingEntity);}
+        for (Entity entity : entities){
+            if (entity instanceof LivingEntity livingEntity && livingEntity.getHealth() < livingEntity.getMaxHealth()){
+                setPatient(livingEntity);
+                break;
+            }
+        }
     }
     public void InjectMedicine(List<MobEffectInstance> effects){
         LivingEntity entity = this.getPatient();
@@ -181,7 +186,7 @@ public class Uber extends Hyper {
             heal(1);
             checkForPatients();
             LivingEntity livingEntity = getPatient();
-            if (getPatient() != null && (!getPatient().isAlive())) {
+            if (livingEntity != null && (!livingEntity.isAlive())) {
                 setPatient(null);
             }
             if (livingEntity != null){

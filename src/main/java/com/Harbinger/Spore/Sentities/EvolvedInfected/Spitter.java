@@ -198,7 +198,8 @@ public class Spitter extends EvolvedInfected implements RangedAttackMob, Variant
 
     @Override
     public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnGroupData) {
-        setVariant(Util.getRandom(SpitterVariants.values(), random));
+        SpitterVariants variants = ProtoAround(level()) ? Util.getRandom(SpitterVariants.values(), random) : SpitterVariants.DEFAULT;
+        setVariant(variants);
         return super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
     }
 

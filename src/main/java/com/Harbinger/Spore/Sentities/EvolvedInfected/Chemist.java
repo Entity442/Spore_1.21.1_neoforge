@@ -350,7 +350,7 @@ public class Chemist extends EvolvedInfected implements VariantKeeper {
 
     @Override
     public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnGroupData) {
-        ChemistVariants variant = Util.getRandom(ChemistVariants.values(), this.random);
+        ChemistVariants variant = ProtoAround(level()) ? Util.getRandom(ChemistVariants.values(), this.random) : ChemistVariants.DEFAULT;
         setVariant(variant);
         return super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
     }

@@ -100,7 +100,8 @@ public class Conductor extends EvolvedInfected implements VariantKeeper {
     @Override
     public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor serverLevelAccessor, DifficultyInstance difficulty, MobSpawnType p_21436_, @Nullable SpawnGroupData p_21437_) {
         this.populateDefaultEquipmentSlots(this.random, difficulty);
-        setVariant(Util.getRandom(ConductorVariants.values(), random));
+        ConductorVariants variants = ProtoAround(level()) ? Util.getRandom(ConductorVariants.values(), random) : ConductorVariants.DEFAULT;
+        setVariant(variants);
         initializeDataSpawn();
         return super.finalizeSpawn(serverLevelAccessor, difficulty, p_21436_, p_21437_);
     }

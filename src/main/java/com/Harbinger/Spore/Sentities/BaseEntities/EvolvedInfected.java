@@ -1,11 +1,14 @@
 package com.Harbinger.Spore.Sentities.BaseEntities;
 
 
+import com.Harbinger.Spore.ExtremelySusThings.MatriarchDataStorage;
+import com.Harbinger.Spore.ExtremelySusThings.SporeSavedData;
 import com.Harbinger.Spore.ExtremelySusThings.Utilities;
 import com.Harbinger.Spore.Sentities.ColdEndurance;
 import com.Harbinger.Spore.core.SConfig;
 import com.Harbinger.Spore.core.Ssounds;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
@@ -58,5 +61,18 @@ public class EvolvedInfected extends Infected {
     @Override
     public ColdEndurance getEndurance() {
         return ColdEndurance.EVOLVED;
+    }
+
+    public boolean ProtoAround(Level level){
+        if (level instanceof ServerLevel serverLevel){
+            SporeSavedData data = SporeSavedData.getDataLocation(serverLevel);
+            MatriarchDataStorage dataStorage = MatriarchDataStorage.getDataLocation(serverLevel);
+            if ((data != null && data.getAmountOfHiveminds() > 0) || (dataStorage != null && dataStorage.getMatriarch() > 0)){
+                return true;
+            }else {
+                return Math.random() < 0.5f;
+            }
+        }
+        return false;
     }
 }

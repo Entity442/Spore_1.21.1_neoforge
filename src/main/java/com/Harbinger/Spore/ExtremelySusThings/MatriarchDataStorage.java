@@ -61,6 +61,7 @@ public class MatriarchDataStorage extends SavedData {
             playerTracker.put(tracker.getUuid(),tracker);
         }
     }
+    public int getMatriarch() {return MATRIARCH_LIST.size();}
     public static void addMatriarch(Matriarch matriarch){
         MATRIARCH_LIST.add(matriarch);
     }

@@ -326,7 +326,7 @@ public class Busser extends EvolvedInfected implements Carrier, FlyingInfected, 
 
     @Override
     public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnGroupData) {
-        BusserVariants variant = Util.getRandom(BusserVariants.values(), this.random);
+        BusserVariants variant =ProtoAround(level()) ? Util.getRandom(BusserVariants.values(), this.random) : BusserVariants.DEFAULT;
         setVariant(variant);
         if (this.getTypeVariant() == 1){
             AttributeInstance health = this.getAttribute(Attributes.MAX_HEALTH);
