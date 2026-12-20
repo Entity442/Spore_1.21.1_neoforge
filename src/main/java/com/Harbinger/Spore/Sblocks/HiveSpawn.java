@@ -22,6 +22,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -90,12 +91,9 @@ public class HiveSpawn extends BaseEntityBlock implements SimpleWaterloggedBlock
                 level.removeBlock(blockPos, true);
                 Proto proto = Sentities.PROTO.get().create(level);
                 if (proto != null) {
-                    proto.tickEmerging();
                     proto.setPos(blockPos.getX(), blockPos.getY(), blockPos.getZ());
                     proto.loadChunks();
-                    if (SConfig.SERVER.teleport_hive.get()){
-                        Proto.teleportToSurface(level,proto);
-                    }
+                    proto.finalizeSpawn(level,level.getCurrentDifficultyAt(blockPos), MobSpawnType.SPAWNER,null);
                     level.addFreshEntity(proto);
                 }
                 for(ServerPlayer player : level.getServer().getPlayerList().getPlayers()){

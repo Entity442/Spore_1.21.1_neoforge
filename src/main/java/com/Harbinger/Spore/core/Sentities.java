@@ -11,6 +11,7 @@ import com.Harbinger.Spore.Sentities.Experiments.Plagued;
 import com.Harbinger.Spore.Sentities.Experiments.Saugling;
 import com.Harbinger.Spore.Sentities.FallenMultipart.*;
 import com.Harbinger.Spore.Sentities.Fungoid.FungoidBlob;
+import com.Harbinger.Spore.Sentities.Fungoid.Worker;
 import com.Harbinger.Spore.Sentities.Hyper.*;
 import com.Harbinger.Spore.Sentities.Matriarch.Matriarch;
 import com.Harbinger.Spore.Sentities.Matriarch.Others.Cradle;
@@ -156,6 +157,10 @@ public class Sentities {
     public static final Supplier<EntityType<Uber>> UBER = SPORE_ENTITIES.register("uber",
             () -> EntityType.Builder.of(Uber::new, INFECTED).sized(0.9f, 2.9f)
                     .build(ResourceLocation.fromNamespaceAndPath(Spore.MODID, "uber").toString()));
+
+    public static final Supplier<EntityType<Worker>> WORKER = SPORE_ENTITIES.register("worker",
+            () -> EntityType.Builder.of(Worker::new, INFECTED).sized(0.9f, 0.9f)
+                    .build(ResourceLocation.fromNamespaceAndPath(Spore.MODID, "worker").toString()));
 
     public static final Supplier<EntityType<Bloater>> BLOATER = SPORE_ENTITIES.register("bloater",
             () -> EntityType.Builder.of(Bloater::new, INFECTED).sized(0.8f, 1.9f)

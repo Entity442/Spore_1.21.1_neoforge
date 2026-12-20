@@ -421,6 +421,10 @@ public class Sitems {
     public  static final DeferredItem<Item> MATRIARCH_SPAWNEGG = ITEMS.register("matriarch_spawnegg",
             () -> new SporeSpawnEgg(Sentities.MATRIARCH,-1,SpawnEggType.DIVINITY));
 
+    public  static final DeferredItem<Item> WORKER = ITEMS.register("worker_spawnegg",
+            () -> new SporeSpawnEgg(Sentities.WORKER,543634442,SpawnEggType.FUNGOID));
+
+
     public  static final DeferredItem<Item> SABER = ITEMS.register("saber",
             InfectedSaber::new);
     public  static final DeferredItem<Item> GREATSWORD = ITEMS.register("greatsword",

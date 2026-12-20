@@ -1,10 +1,7 @@
 package com.Harbinger.Spore.Sevents;
 
 import com.Harbinger.Spore.ExtremelySusThings.SporeSavedData;
-import com.Harbinger.Spore.Sentities.BaseEntities.EvolvedInfected;
-import com.Harbinger.Spore.Sentities.BaseEntities.Hyper;
-import com.Harbinger.Spore.Sentities.BaseEntities.Infected;
-import com.Harbinger.Spore.Sentities.BaseEntities.Organoid;
+import com.Harbinger.Spore.Sentities.BaseEntities.*;
 import com.Harbinger.Spore.Sentities.Organoids.Proto;
 import com.Harbinger.Spore.Sentities.Projectile.*;
 import com.Harbinger.Spore.Sentities.Utility.ScentEntity;
@@ -42,6 +39,7 @@ public class DespawnSystem {
         List<Hyper> hyper = new ArrayList<>();
         List<Organoid> organoid = new ArrayList<>();
         List<ScentEntity> scent = new ArrayList<>();
+        List<Fungoid> fungoid = new ArrayList<>();
 
         for (Entity entity : level.getAllEntities()) {
             if (!SConfig.SERVER.despawn_blacklist.get().contains(entity.getEncodeId()) &&
@@ -53,6 +51,7 @@ public class DespawnSystem {
                     case Hyper h -> hyper.add(h);
                     case ScentEntity s -> scent.add(s);
                     case Infected i -> infected.add(i);
+                    case Fungoid i -> fungoid.add(i);
                     case AcidBall i -> projectileExcess.add(i);
                     case BileProjectile i -> projectileExcess.add(i);
                     case StingerProjectile i -> projectileExcess.add(i);
@@ -71,6 +70,7 @@ public class DespawnSystem {
         despawnExcess(level, hyper, SConfig.SERVER.max_hyper_cap.get());
         despawnExcess(level, organoid, SConfig.SERVER.max_organoid_cap.get());
         despawnExcess(level, scent, SConfig.SERVER.max_scent_cap.get());
+        despawnExcess(level, fungoid, SConfig.SERVER.max_fungoid_cap.get());
         despawnExcess(level, projectileExcess, 100);
     }
 

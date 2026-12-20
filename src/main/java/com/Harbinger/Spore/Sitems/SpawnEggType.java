@@ -9,6 +9,7 @@ public enum SpawnEggType {
     HYPER("spore.name.hyper"),
     ORGANOID("spore.name.organoid"),
     CALAMITY("spore.name.calamity"),
+    FUNGOID("spore.name.fungoid"),
     DIVINITY("spore.name.divinity"),
     EXPERIMENT("spore.name.experiment"),
     UNKNOWN("spore.name.unknown");

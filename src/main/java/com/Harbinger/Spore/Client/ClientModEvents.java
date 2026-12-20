@@ -353,6 +353,7 @@ public class ClientModEvents {
         event.registerEntityRenderer(Sentities.BERSERKER.get(), BerserkerRenderer::new);
         event.registerEntityRenderer(Sentities.PTERO.get(), PteroRenderer::new);
         event.registerEntityRenderer(Sentities.UBER.get(), UberRenderer::new);
+        event.registerEntityRenderer(Sentities.WORKER.get(), WorkerMobRenderer::new);
     }
     public static void renderBlockEntities(EntityRenderersEvent.RegisterRenderers event){
         event.registerBlockEntityRenderer(SblockEntities.OVERGROWN_SPAWNER.get(), new OvergrownSpawnerRenderer());
