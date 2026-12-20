@@ -77,7 +77,8 @@ public class HandlerEvents {
                 for (Player player : players.getPlayers()){
                     if (player instanceof ServerPlayer serverPlayer){
                         boolean postProto = !SporeSavedData.getHiveminds(serverPlayer.serverLevel()).isEmpty();
-                        SporePacketHandler.sendToClient(new SongInitializingPacket(-1,false,postProto),serverPlayer);
+                        boolean postMatriarch = !MatriarchDataStorage.MATRIARCH_LIST.isEmpty();
+                        SporePacketHandler.sendToClient(new SongInitializingPacket(-1,false,postMatriarch ? 2 : postProto ? 1 : 0),serverPlayer);
                     }
                 }
             }

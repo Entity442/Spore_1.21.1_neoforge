@@ -119,10 +119,10 @@ public class LivingTickEvent {
 
         switch (mob) {
             case Calamity ignored ->
-                    SporePacketHandler.sendToClient(new SongInitializingPacket(0, true, true), player);
+                    SporePacketHandler.sendToClient(new SongInitializingPacket(0, true, 1), player);
             case Vanguard ignored ->
-                    SporePacketHandler.sendToClient(new SongInitializingPacket(1, true, true), player);
-            case Vigil ignored -> SporePacketHandler.sendToClient(new SongInitializingPacket(2, true, true), player);
+                    SporePacketHandler.sendToClient(new SongInitializingPacket(1, true, 1), player);
+            case Vigil ignored -> SporePacketHandler.sendToClient(new SongInitializingPacket(2, true, 1), player);
             default -> {
             }
         }

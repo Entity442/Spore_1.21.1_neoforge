@@ -100,7 +100,7 @@ public class HiveSpawn extends BaseEntityBlock implements SimpleWaterloggedBlock
                     player.playNotifySound(Ssounds.REBIRTH.value(),SoundSource.AMBIENT,1f,1f);
                     player.displayClientMessage(Component.translatable("hivemind_summon_message"), false);
                     if (SporeSavedData.getHiveminds(level).size() == 1){
-                        SporePacketHandler.sendToClient(new SongInitializingPacket(3,false,true),player);
+                        SporePacketHandler.sendToClient(new SongInitializingPacket(3,false,1),player);
                     }
                 }
             }else if (structureBlocks.getKills() >= SConfig.DATAGEN.hive_spawn_kills.get() && !checkForOtherMinds(blockPos,level)){

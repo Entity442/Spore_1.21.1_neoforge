@@ -21,6 +21,7 @@ public class Ssounds {
     public static void register(IEventBus eventBus) {SOUNDS.register(eventBus);}
     private static List<SoundEvent> defaultPlaylistCache;
     private static List<SoundEvent> postPlaylistCache;
+    private static List<SoundEvent> postMatriarchPlaylistCache;
     public static final DeferredRegister<JukeboxSong> SONGS =
             DeferredRegister.create(Registries.JUKEBOX_SONG, Spore.MODID);
     public static void registerSong(IEventBus eventBus) {SONGS.register(eventBus);}
@@ -471,7 +472,25 @@ public class Ssounds {
     public static final Holder<SoundEvent> VIRULENT_VIGIL = soundRegistry("virulent_vigil");
     public static final Holder<SoundEvent> WHISPERS = soundRegistry("whispers");
     public static final Holder<SoundEvent> WHAT_WE_BECOME = soundRegistry("what_we_become");
-
+    public static final Holder<SoundEvent> BIOINTEGRATION = soundRegistry("biointegration");
+    public static final Holder<SoundEvent> CALCIFIED = soundRegistry("calcified");
+    public static final Holder<SoundEvent> MEMORY = soundRegistry("memory");
+    public static final Holder<SoundEvent> MYCOTHERAPY = soundRegistry("mycotherapy");
+    public static final Holder<SoundEvent> PERSEVERE = soundRegistry("persevere");
+    public static final Holder<SoundEvent> THOSE_REMAINING = soundRegistry("those_remaining");
+    public static final Holder<SoundEvent> ABSOLUTION = soundRegistry("absolution");
+    public static final Holder<SoundEvent> BLACK_MOLD = soundRegistry("black_mold");
+    public static final Holder<SoundEvent> BREATHING_HYPHAE = soundRegistry("breathing_hyphae");
+    public static final Holder<SoundEvent> DEINDIVIDUATION = soundRegistry("deindividuation");
+    public static final Holder<SoundEvent> DOMINION = soundRegistry("dominion");
+    public static final Holder<SoundEvent> FINALITY = soundRegistry("finality");
+    public static final Holder<SoundEvent> HEAR_HER_CALL = soundRegistry("hear_her_call");
+    public static final Holder<SoundEvent> MALFORMATION = soundRegistry("malformation");
+    public static final Holder<SoundEvent> MYCOPOTHEOSIS = soundRegistry("mycophotheosis");
+    public static final Holder<SoundEvent> OMNIPRESENT = soundRegistry("omnipresent");
+    public static final Holder<SoundEvent> REASSES = soundRegistry("reasses");
+    public static final Holder<SoundEvent> SUSTAINABILITY = soundRegistry("sustainability");
+    public static final Holder<SoundEvent> SYMBIOSIS = soundRegistry("symbiosis");
 
     private Ssounds() {
     }
@@ -493,7 +512,9 @@ public class Ssounds {
                     Ssounds.START_ANEW.value(),
                     Ssounds.THE_SOIL_TALKS.value(),
                     Ssounds.THEY_AWAKEN.value(),
-                    Ssounds.THEY_GROW_BELOW.value()
+                    Ssounds.THEY_GROW_BELOW.value(),
+                    PERSEVERE.value(),
+                    THOSE_REMAINING.value()
             );
         }
         return defaultPlaylistCache;
@@ -516,9 +537,33 @@ public class Ssounds {
                     Ssounds.THEY_LISTEN.value(),
                     Ssounds.WHAT_WE_BECOME.value(),
                     Ssounds.WHISPERS.value(),
+                    Ssounds.BIOINTEGRATION.value(),
+                    Ssounds.CALCIFIED.value(),
+                    Ssounds.MEMORY.value(),
+                    Ssounds.MYCOTHERAPY.value(),
                     Ssounds.MENTAL_MUTILATION.value()
             );
         }
         return postPlaylistCache;
+    }
+    public static List<SoundEvent> getMatriarchPostPlaylist() {
+        if (postMatriarchPlaylistCache == null) {
+            postMatriarchPlaylistCache = List.of(
+                    Ssounds.ABSOLUTION.value(),
+                    Ssounds.BLACK_MOLD.value(),
+                    Ssounds.BREATHING_HYPHAE.value(),
+                    Ssounds.DEINDIVIDUATION.value(),
+                    Ssounds.DOMINION.value(),
+                    Ssounds.FINALITY.value(),
+                    Ssounds.HEAR_HER_CALL.value(),
+                    Ssounds.MALFORMATION.value(),
+                    Ssounds.MYCOPOTHEOSIS.value(),
+                    Ssounds.OMNIPRESENT.value(),
+                    Ssounds.REASSES.value(),
+                    Ssounds.SUSTAINABILITY.value(),
+                    Ssounds.SYMBIOSIS.value()
+            );
+        }
+        return postMatriarchPlaylistCache;
     }
 }

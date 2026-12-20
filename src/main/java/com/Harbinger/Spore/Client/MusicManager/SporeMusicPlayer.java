@@ -71,6 +71,14 @@ public class SporeMusicPlayer {
         SoundEvent pick = music.get(random.nextInt(music.size()));
         playMusic(pick);
     }
+    private static void playRandomPostMatriarch() {
+        List<SoundEvent> music = new java.util.ArrayList<>(Ssounds.getMatriarchPostPlaylist());
+        if (oldMusic != null){
+            music.remove(oldMusic);
+        }
+        SoundEvent pick = music.get(random.nextInt(music.size()));
+        playMusic(pick);
+    }
 
     private static void playMusic(SoundEvent music) {
         Minecraft mc = Minecraft.getInstance();
@@ -99,8 +107,8 @@ public class SporeMusicPlayer {
     // ===================== NETWORK PACKET =====================
     // =========================================================
 
-    public static void handlePacket(boolean pro, int id, boolean inCombat) {
-        if (pro && id == 3){
+    public static void handlePacket(int pro, int id, boolean inCombat) {
+        if (pro == 1 && id == 3){
             if (currentMusic != null){
                 currentMusic.fadeOut();
             }
@@ -123,8 +131,10 @@ public class SporeMusicPlayer {
         battleMusicTicks = 0;
         battleMusic = null;
         if (currentMusic == null || !SoundManager.isActive(currentMusic)) {
-            if (pro) {
+            if (pro == 1) {
                 playRandomPost();
+            } else if (pro == 2) {
+                playRandomPostMatriarch();
             } else {
                 playRandomDefault();
             }
