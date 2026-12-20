@@ -4,6 +4,7 @@ import com.Harbinger.Spore.ExtremelySusThings.Utilities;
 import com.Harbinger.Spore.Sentities.WaterInfected;
 import com.Harbinger.Spore.core.SConfig;
 import com.Harbinger.Spore.core.Senchantments;
+import com.Harbinger.Spore.core.Sentities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -84,9 +85,12 @@ public class UtilityEntity extends PathfinderMob {
         return this.damageSources().mobAttack(entity);
     }
 
-    public static boolean checkMonsterInfectedRules(EntityType<? extends UtilityEntity> p_219014_, ServerLevelAccessor levelAccessor, MobSpawnType type, BlockPos pos, RandomSource source) {
+    public static boolean checkMonsterInfectedRules(EntityType<? extends UtilityEntity> entityType, ServerLevelAccessor levelAccessor, MobSpawnType type, BlockPos pos, RandomSource source) {
         if (levelAccessor.getDifficulty() != Difficulty.PEACEFUL){
-            return furtherSpawnParameters(p_219014_,levelAccessor,type,pos,source);
+            if (SConfig.SERVER.daytime_spawn.get() && entityType.getCategory() != Sentities.EXPERIMENTS && levelAccessor.canSeeSky(pos)){
+                return true;
+            }
+            return furtherSpawnParameters(entityType,levelAccessor,type,pos,source);
         }
         return false;
     }

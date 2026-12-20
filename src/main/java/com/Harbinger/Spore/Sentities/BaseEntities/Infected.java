@@ -1,5 +1,6 @@
 package com.Harbinger.Spore.Sentities.BaseEntities;
 
+import com.Harbinger.Spore.ExtremelySusThings.MatriarchDataStorage;
 import com.Harbinger.Spore.ExtremelySusThings.SporeSavedData;
 import com.Harbinger.Spore.ExtremelySusThings.Utilities;
 import com.Harbinger.Spore.Sblocks.WallRemainsBlock;
@@ -444,18 +445,17 @@ public class Infected extends UtilityEntity implements Enemy, ColdWeakness {
     public @org.jetbrains.annotations.Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @org.jetbrains.annotations.Nullable SpawnGroupData spawnGroupData) {
         setDefaultLinkage(level);
         spawnWithPoints();
-        if (!(this instanceof com.Harbinger.Spore.Sentities.BaseEntities.Experiment) && SConfig.SERVER.daytime_spawn.get() && spawnType == MobSpawnType.NATURAL){
-            teleportToSurface(level(),this);
-        }
         return super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
     }
 
     public void setDefaultLinkage(ServerLevelAccessor level){
         if (level instanceof ServerLevel serverLevel){
             SporeSavedData data = SporeSavedData.getDataLocation(serverLevel);
-            if (data != null && data.getAmountOfHiveminds() >= SConfig.SERVER.proto_spawn_world_mod.get()){
+            boolean protoWorld = data != null && data.getAmountOfHiveminds() >= SConfig.SERVER.proto_spawn_world_mod.get();
+            boolean matriarch = !MatriarchDataStorage.MATRIARCH_LIST.isEmpty();
+            if (matriarch || protoWorld){
                 this.setLinked(true);
-                if (Math.random() < 0.3 && this instanceof EvolvingInfected evolvingInfected){
+                if (Math.random() < (MatriarchConfig.SERVER.evo_chance_wd.get() * 0.01) && this instanceof EvolvingInfected evolvingInfected){
                     if (evolvingInfected instanceof EvolvedInfected){
                         this.setEvoPoints(this.getEvoPoints()+SConfig.SERVER.min_kills_hyper.get());
                         this.setEvolution(SConfig.SERVER.evolution_age_hyper.get());
@@ -464,7 +464,9 @@ public class Infected extends UtilityEntity implements Enemy, ColdWeakness {
                         this.setEvolution(SConfig.SERVER.evolution_age_human.get());
                    }
                 }
-                enchantEquipment(this);
+                if (MatriarchConfig.SERVER.enchantChance_wd.get()){
+                    enchantEquipment();
+                }
             }
         }
     }
@@ -473,29 +475,9 @@ public class Infected extends UtilityEntity implements Enemy, ColdWeakness {
             this.setEvoPoints(SConfig.SERVER.min_kills.get());
         }
     }
-    public void teleportToSurface(Level level, Mob entity) {
-        if (level.canSeeSky(entity.blockPosition())){
-            return;
-        }
-        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(
-                Mth.floor(entity.getX()),
-                level.getMaxBuildHeight(),
-                Mth.floor(entity.getZ())
-        );
-
-        while (pos.getY() > level.getMinBuildHeight()) {
-            pos.move(Direction.DOWN);
-            BlockState state = level.getBlockState(pos);
-            BlockState stateAbove = level.getBlockState(pos.above());
-            if (state.isSolidRender(level, pos) && stateAbove.isAir()) {
-                entity.teleportTo(pos.getX() + 0.5D, pos.getY() + 1.01D, pos.getZ() + 0.5D);
-                return;
-            }
-        }
-    }
-    public void enchantEquipment(LivingEntity living){
-        if (living instanceof ArmedInfected armedInfected){
-            armedInfected.enchantItems(living);
+    public void enchantEquipment(){
+        if (this instanceof ArmedInfected armedInfected){
+            armedInfected.enchantItems(this);
         }
     }
 

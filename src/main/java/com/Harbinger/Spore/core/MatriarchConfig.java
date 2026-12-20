@@ -25,6 +25,9 @@ public class MatriarchConfig {
         public final ModConfigSpec.ConfigValue<List<? extends String>> ranged_users;
         public final ModConfigSpec.ConfigValue<List<? extends String>> water_users;
         public final ModConfigSpec.ConfigValue<List<? extends String>> unusual_users;
+        public final ModConfigSpec.ConfigValue<Integer> evo_chance_wd;
+        public final ModConfigSpec.ConfigValue<Boolean> enchantChance_wd;
+        public final ModConfigSpec.ConfigValue<Boolean> evolveCalamities_wd;
         public final ModConfigSpec.ConfigValue<Double> matriarch_armor;
         public final ModConfigSpec.ConfigValue<Double> matriarch_hp;
         public final ModConfigSpec.ConfigValue<Double> matriarch_melee_damage;
@@ -157,6 +160,11 @@ public class MatriarchConfig {
             this.worker_hp_medium = builder.comment("Default 55").defineInRange("The Health value for a Worker level 2", 55, 1, Double.MAX_VALUE);
             this.worker_hp_big = builder.comment("Default 85").defineInRange("The Health value for a Worker level 3", 85, 1, Double.MAX_VALUE);
             builder.pop();
+            builder.pop();
+            builder.push("Hivemind World Modifier Effects");
+            this.evo_chance_wd = builder.comment("Default 30").defineInRange("The Chance for Infected and Evolved to instantly evolve on spawn", 30, 0, Integer.MAX_VALUE);
+            this.enchantChance_wd = builder.comment("Default true").define("Should Weapon Using Infected have them Enchanted ?" , true);
+            this.evolveCalamities_wd = builder.comment("Default true").define("Should the Calamities get their Adaptations on Spawn ?" , true);
             builder.pop();
         }
     }
