@@ -255,7 +255,7 @@ public class MatriarchOffensiveTentacles {
                 this.lockedStrikePos = victimCenter.add(0, RANGED_HEIGHT, 0).add(outDir.scale(-1));
                 this.tipMode = TIP_MODE.WINDUP;
             }
-            case GRAB -> {
+            case GRAB, FLY_GRAB -> {
                 this.stagingPos = victimCenter;
                 this.lockedStrikePos = victimCenter;
                 this.tipMode = TIP_MODE.WINDUP;
@@ -305,7 +305,19 @@ public class MatriarchOffensiveTentacles {
                     && !entities.isEmpty()
                     && !matriarch.hasPassenger(lockedTarget)) {
                 // Tip is index 0 now.
-                Vec3 tip = entities.get(0);
+                Vec3 tip = entities.getFirst();
+                if (lockedTarget.position().distanceToSqr(tip) < 32.0D) {
+                    matriarch.setGrabbedTarget(lockedTarget.getId());
+                    matriarch.setGrabbedSlot(new Vector3f((float) tip.x, (float) tip.y, (float) tip.z));
+                    lockedTarget.startRiding(matriarch, true);
+                }
+            }
+            if (attackType == ATTACK_TYPE.FLY_GRAB
+                    && lockedTarget != null && lockedTarget.isAlive()
+                    && !entities.isEmpty()
+                    && !matriarch.hasPassenger(lockedTarget)) {
+                // Tip is index 0 now.
+                Vec3 tip = entities.getFirst();
                 if (lockedTarget.position().distanceToSqr(tip) < 32.0D) {
                     matriarch.setGrabbedTarget(lockedTarget.getId());
                     matriarch.setGrabbedSlot(new Vector3f((float) tip.x, (float) tip.y, (float) tip.z));
@@ -324,10 +336,10 @@ public class MatriarchOffensiveTentacles {
     private void finishAttack() {
         attackDelay = attackType.timeOut;
 
-        if (attackType == ATTACK_TYPE.GRAB) {
+        if (attackType == ATTACK_TYPE.GRAB || attackType == ATTACK_TYPE.FLY_GRAB) {
             if (lockedTarget != null && matriarch.hasPassenger(lockedTarget)) {
                 // Tip is index 0.
-                Vec3 drop = entities.isEmpty() ? getTipWorldPos() : entities.get(0);
+                Vec3 drop = entities.isEmpty() ? getTipWorldPos() : entities.getFirst();
                 lockedTarget.stopRiding();
                 lockedTarget.teleportTo(drop.x, drop.y, drop.z);
             }
@@ -453,7 +465,7 @@ public class MatriarchOffensiveTentacles {
                 double eased = Math.min(1.0, progress * progress * 6);
                 return start.lerp(strikePos, eased);
             }
-            case GRAB -> {
+            case GRAB, FLY_GRAB -> {
                 if (lockedTarget == null || !lockedTarget.isAlive()) return strikePos;
 
                 // If grabbed and being dragged back, run the curve.
@@ -461,10 +473,12 @@ public class MatriarchOffensiveTentacles {
                     if (progress >= 0.85) {
                         lockedTarget.stopRiding();
                     } else {
-                        Vec3 tip = entities.get(0);
+                        Vec3 tip = entities.getFirst();
                         Vec3[] bodyChain = matriarch.getMatriarchBody().getEntities();
                         Vec3 face = bodyChain[bodyChain.length - 1].add(0,2,0);
-
+                        if (attackType == ATTACK_TYPE.FLY_GRAB){
+                            face = new Vec3(face.x,matriarch.getY(),face.z);
+                        }
                         Vec3 towardFace = face.subtract(tip);
                         Vec3 direction = towardFace.lengthSqr() > 1.0E-7D
                                 ? towardFace.normalize() : new Vec3(0, 0, 1);
@@ -673,6 +687,7 @@ public class MatriarchOffensiveTentacles {
         CRASH(60, 80, 60),
         RANGED(200, 20, 60),
         GRAB(120, 200, 20),
+        FLY_GRAB(240, 20, 20),
         STAND(60, 20, 20);
 
         public final int duration;

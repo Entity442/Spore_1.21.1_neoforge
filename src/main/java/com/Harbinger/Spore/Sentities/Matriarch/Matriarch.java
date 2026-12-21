@@ -40,6 +40,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -399,8 +400,21 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
         if (MatriarchConfig.SERVER.matriarch_casing.get()){
             initializeMatriarchArena();
         }
-
+        sendMessage();
         return super.finalizeSpawn(serverLevelAccessor, instance, type, p_21437_);
+    }
+    public void sendMessage(){
+        if (!(level() instanceof ServerLevel serverLevel)){
+            return;
+        }
+        List<ServerPlayer> players = serverLevel.players();
+        if (players.isEmpty()){
+            return;
+        }
+        for(ServerPlayer player : players){
+            player.playNotifySound(Ssounds.REPENT.value(),SoundSource.AMBIENT,1f,1f);
+            player.displayClientMessage(Component.translatable("matriarch_summon_message"), false);
+        }
     }
     public void initializeMatriarchArena(){
         BlockPos pos = entityData.get(DOME_SPOT);
@@ -589,6 +603,9 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
 
     @Override
     public boolean hurt(DamageSource damageSource, float val) {
+        if (damageSource.getDirectEntity() instanceof Arrow arrow){
+            arrow.discard();
+        }
         if (damageSource.is(SdamageTypes.ORGAN_DAMAGE) && damageTimer <= 0){
             damageTimer = 20;
             float cap = (float)(MatriarchConfig.SERVER.matriarch_damage_cap.get() * 1f);
@@ -1117,8 +1134,8 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
         if (getSpawnTick() > 0){
             return MatriarchOffensiveTentacles.ATTACK_TYPE.STAND;
         }
-        if (entity.isFallFlying() && getGrabbedTarget() == -1 && !isGrabbing() && Math.random() < 0.5){
-            return MatriarchOffensiveTentacles.ATTACK_TYPE.GRAB;
+        if (entity.isFallFlying() && entity.getY() > this.getY() + 10 && getGrabbedTarget() == -1 && !isGrabbing()){
+            return MatriarchOffensiveTentacles.ATTACK_TYPE.FLY_GRAB;
         }
         if (mobDist > 128){
             return MatriarchOffensiveTentacles.ATTACK_TYPE.STAND;

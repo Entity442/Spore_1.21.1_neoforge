@@ -1476,6 +1476,16 @@
   "sounds": [
     "spore:post_matriarch/symbiosis"
   ]
+},"making_claim" :{
+  "subtitle": "sounds.spore.song",
+  "sounds": [
+    "spore:events/making_claim"
+  ]
+},"repent" :{
+  "subtitle": "sounds.spore.song",
+  "sounds": [
+    "spore:events/repent"
+  ]
 }
 
 }

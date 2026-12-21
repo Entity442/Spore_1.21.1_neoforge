@@ -395,10 +395,7 @@ public class Vigil extends Organoid implements TraceableEntity, VariantKeeper {
             boolean above = level.canSeeSky(pos);
             for (Infected infected : infecteds){
                 Vec3 vec3 = Utilities.generatePositionAway(position,30);
-                infected.randomTeleport(vec3.x,vec3.y,vec3.z,false);
-                if (above){
-                    infected.teleportToSurface(vigil.level(),infected);
-                }
+                infected.randomTeleport(vec3.x,vigil.getY(),vec3.z,false);
                 infected.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED,200,0));
                 infected.setSearchPos(pos);
             }

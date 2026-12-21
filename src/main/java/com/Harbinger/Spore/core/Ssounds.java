@@ -491,6 +491,8 @@ public class Ssounds {
     public static final Holder<SoundEvent> REASSES = soundRegistry("reasses");
     public static final Holder<SoundEvent> SUSTAINABILITY = soundRegistry("sustainability");
     public static final Holder<SoundEvent> SYMBIOSIS = soundRegistry("symbiosis");
+    public static final Holder<SoundEvent> MAKING_CLAIM = soundRegistry("making_claim");
+    public static final Holder<SoundEvent> REPENT = soundRegistry("repent");
 
     private Ssounds() {
     }
