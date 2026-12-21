@@ -1,11 +1,9 @@
 package com.Harbinger.Spore.Sentities.Matriarch;
 
+import com.Harbinger.Spore.ExtremelySusThings.*;
+import com.Harbinger.Spore.ExtremelySusThings.Package.SongInitializingPacket;
 import com.Harbinger.Spore.Sevents.MatriarchEventsReader;
 import com.Harbinger.Spore.core.*;
-import com.Harbinger.Spore.ExtremelySusThings.ChunkLoadRequest;
-import com.Harbinger.Spore.ExtremelySusThings.ChunkLoaderHelper;
-import com.Harbinger.Spore.ExtremelySusThings.MatriarchDataStorage;
-import com.Harbinger.Spore.ExtremelySusThings.Utilities;
 import com.Harbinger.Spore.Sentities.*;
 import com.Harbinger.Spore.Sentities.BaseEntities.Infected;
 import com.Harbinger.Spore.Sentities.BaseEntities.Organoid;
@@ -414,6 +412,7 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
         for(ServerPlayer player : players){
             player.playNotifySound(Ssounds.REPENT.value(),SoundSource.AMBIENT,1f,1f);
             player.displayClientMessage(Component.translatable("matriarch_summon_message"), false);
+            SporePacketHandler.sendToClient(new SongInitializingPacket(10,false,2),player);
         }
     }
     public void initializeMatriarchArena(){
@@ -1134,7 +1133,7 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
         if (getSpawnTick() > 0){
             return MatriarchOffensiveTentacles.ATTACK_TYPE.STAND;
         }
-        if (entity.isFallFlying() && entity.getY() > this.getY() + 10 && getGrabbedTarget() == -1 && !isGrabbing()){
+        if (entity.isFallFlying() && entity.getY() > this.getY() + 5 && getGrabbedTarget() == -1 && !isGrabbing()){
             return MatriarchOffensiveTentacles.ATTACK_TYPE.FLY_GRAB;
         }
         if (mobDist > 128){
