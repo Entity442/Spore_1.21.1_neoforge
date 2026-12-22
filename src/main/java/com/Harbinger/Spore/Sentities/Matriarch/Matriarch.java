@@ -3,6 +3,7 @@ package com.Harbinger.Spore.Sentities.Matriarch;
 import com.Harbinger.Spore.ExtremelySusThings.*;
 import com.Harbinger.Spore.ExtremelySusThings.Package.MatriarchSongInitializingPacket;
 import com.Harbinger.Spore.ExtremelySusThings.Package.SongInitializingPacket;
+import com.Harbinger.Spore.Sentities.Utility.CorpseEntity;
 import com.Harbinger.Spore.Sevents.MatriarchEventsReader;
 import com.Harbinger.Spore.core.*;
 import com.Harbinger.Spore.Sentities.*;
@@ -1514,8 +1515,32 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
             deathTime++;
             if (this.deathTime >= 1200) {
                 this.remove(RemovalReason.KILLED);
+                spawnCorpse();
             }
         }
         hurtTime = 20;
+    }
+
+    public int getCount(int i){
+        return switch (i){
+            case 1 -> 57;
+            case 4 -> 59;
+            case 5 -> 60;
+            default -> 58;
+        };
+    }
+
+    protected void spawnCorpse(){
+        for (int i = 1;i<matriarchBody.entities.length;i++){
+            CorpseEntity partEntity = new CorpseEntity(Sentities.CORPSE_PIECE.get(), level());
+            partEntity.moveTo(matriarchBody.entities[i]);
+            partEntity.setDeltaMovement(new Vec3(
+                    (random.nextDouble() - random.nextDouble()) * 0.9,
+                    random.nextDouble() * 0.6 + 0.3,
+                    (random.nextDouble() - random.nextDouble()) * 0.9
+            ));
+            partEntity.setCorpseType(getCount(i));
+            level().addFreshEntity(partEntity);
+        }
     }
 }

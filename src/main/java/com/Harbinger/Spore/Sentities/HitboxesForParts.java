@@ -2,7 +2,6 @@ package com.Harbinger.Spore.Sentities;
 
 import com.Harbinger.Spore.core.Sitems;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 
 import java.util.Arrays;
 import java.util.Comparator;
@@ -64,7 +63,11 @@ public enum HitboxesForParts {
     VERFALL_RIGHT_WING(53,3,3,CALAMITY_TYPE.AIR),
     VERFALL_LEFT_WING(54,3,3,CALAMITY_TYPE.AIR),
     VERFALL_RIGHT_LEG(55,2,2,CALAMITY_TYPE.AIR),
-    VERFALL_LEFT_LEG(56,2,2,CALAMITY_TYPE.AIR);
+    VERFALL_LEFT_LEG(56,2,2,CALAMITY_TYPE.AIR),
+    MATRIARCH_SEG1(57,4,4,CALAMITY_TYPE.GROUND),
+    MATRIARCH_SEG2(58,4,4,CALAMITY_TYPE.GROUND),
+    MATRIARCH_SEG3(59,4,4,CALAMITY_TYPE.GROUND),
+    MATRIARCH_FACE(60,4,4,CALAMITY_TYPE.GROUND);
 
     private final int ID;
     private final float width;
