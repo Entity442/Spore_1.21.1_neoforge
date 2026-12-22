@@ -111,7 +111,7 @@ public class MatriarchOffensiveTentacles {
             return matriarch.position().add(applyYaw(vec3));
         }
         if (!matriarch.isAlive()){
-            return matriarch.position().add(applyYaw(new Vec3(tipOffset.x(),matriarch.getY()-2,tipOffset.z())));
+            return matriarch.position().add(applyYaw(new Vec3(tipOffset.x(),-2,tipOffset.z())));
         }
         return matriarch.position().add(applyYaw(tipOffset));
     }

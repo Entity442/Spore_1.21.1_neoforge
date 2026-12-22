@@ -22,7 +22,7 @@ public class IkMatriarchBody {
     protected final static Vec3 pointOffset = new Vec3(0,3,0);
     protected final Vec3 defaultBodyOffset;
     protected final Vec3 defaultLimbOffset;
-    protected final Vec3 deathOffset = new Vec3(0,32,0);
+    protected final Vec3 deathOffset = new Vec3(0,48,0);
     protected final Vec3 screamOffset;
 
     protected Vec3 lastOwnerPosition = Vec3.ZERO;
