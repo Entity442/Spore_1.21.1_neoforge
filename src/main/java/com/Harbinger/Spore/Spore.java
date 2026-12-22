@@ -5,7 +5,6 @@ import com.Harbinger.Spore.ExtremelySusThings.SporePacketHandler;
 import com.Harbinger.Spore.ExtremelySusThings.StructureModification;
 import com.Harbinger.Spore.core.*;
 import com.mojang.logging.LogUtils;
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -55,6 +54,7 @@ public class Spore {
         final DeferredRegister<MapCodec<? extends StructureModifier>> structureModifiers = DeferredRegister.create(NeoForgeRegistries.Keys.STRUCTURE_MODIFIER_SERIALIZERS, Spore.MODID);
         structureModifiers.register(modEventBus);
         structureModifiers.register("spore_structure_spawns", StructureModification::makeCodec);
+
     }
     private void commonSetup(final FMLCommonSetupEvent event) {
     }

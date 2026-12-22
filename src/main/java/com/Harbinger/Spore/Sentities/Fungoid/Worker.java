@@ -1,5 +1,6 @@
 package com.Harbinger.Spore.Sentities.Fungoid;
 
+import com.Harbinger.Spore.Sentities.Organoids.Mound;
 import com.Harbinger.Spore.core.*;
 import com.Harbinger.Spore.Sentities.AI.AOEMeleeAttackGoal;
 import com.Harbinger.Spore.Sentities.AI.FleeUntilUnseenGoal;
@@ -1146,10 +1147,16 @@ public class Worker extends Fungoid implements RangedAttackMob , ArmorPersentage
                 if (pos.distToCenterSqr(this.infected.position()) < 36.0){
                     infected.setCheckPosition(BlockPos.ZERO);
                     infected.setJourney(false);
+                    summonMound();
                 }
             }
         }
-
+        public void summonMound(){
+            Mound mound = new Mound(Sentities.MOUND.get(),infected.level());
+            mound.setMaxAge(4);
+            mound.moveTo(infected.position());
+            infected.level().addFreshEntity(mound);
+        }
         public boolean shouldRecalculatePath() {
             return this.tryTicks % 40 == 0;
         }

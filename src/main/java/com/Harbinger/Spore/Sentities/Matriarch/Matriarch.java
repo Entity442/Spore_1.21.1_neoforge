@@ -3,6 +3,8 @@ package com.Harbinger.Spore.Sentities.Matriarch;
 import com.Harbinger.Spore.ExtremelySusThings.*;
 import com.Harbinger.Spore.ExtremelySusThings.Package.MatriarchSongInitializingPacket;
 import com.Harbinger.Spore.ExtremelySusThings.Package.SongInitializingPacket;
+import com.Harbinger.Spore.Sentities.Fungoid.Worker;
+import com.Harbinger.Spore.Sentities.Matriarch.Others.Cradle;
 import com.Harbinger.Spore.Sentities.Utility.CorpseEntity;
 import com.Harbinger.Spore.Sevents.MatriarchEventsReader;
 import com.Harbinger.Spore.core.*;
@@ -907,6 +909,14 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
             summonWombs(serverLevel);
         }
         if (tickCount % 800 == 0 && isAlive()){
+            if (countWorkers()){
+                int cradles = countCradles();
+                if (cradles < 4){
+                    for (int val = cradles;val < 4;val++){
+                        summonCradle();
+                    }
+                }
+            }
             MatriarchMobCleaning();
             if (level() instanceof ServerLevel serverLevel){
                 Entity entity = serverLevel.getEntity(getTargetSync());
@@ -1025,16 +1035,17 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
         }
 
         if (tickCount % 300 == 0 && isAlive()){
-            summonEntities();
+            List<LivingEntity> targets = level().getEntitiesOfClass(LivingEntity.class,this.getBoundingBox().inflate(128));
+            sendFungoidsAround(targets);
+            summonEntities(targets);
         }
     }
 
-    public void summonEntities(){
+    public void summonEntities(List<LivingEntity> targets){
         DifficultyInstance difficulty = level().getCurrentDifficultyAt(getOnPos());
         if (difficulty.getDifficulty().equals(Difficulty.PEACEFUL) || getHeat() > STOP_SUMMONING_HEAT){
             return;
         }
-        List<LivingEntity> targets = level().getEntitiesOfClass(LivingEntity.class,this.getBoundingBox().inflate(128));
         if (targets.isEmpty()){
             return;
         }
@@ -1172,7 +1183,43 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
     public boolean addEffect(MobEffectInstance p_147208_, @Nullable Entity p_147209_) {
         return false;
     }
-
+    public int countCradles(){
+        AABB aabb = this.getBoundingBox().inflate(64);
+        List<Cradle> cradleList = level().getEntitiesOfClass(Cradle.class,aabb);
+        return cradleList.size();
+    }
+    public boolean countWorkers(){
+        AABB aabb = this.getBoundingBox().inflate(128);
+        List<Worker> workers = level().getEntitiesOfClass(Worker.class,aabb,worker -> {return worker.getLevel() == 2;});
+        return workers.size() < 10;
+    }
+    public void summonCradle(){
+        Cradle cradle = new Cradle(Sentities.CRADLE.get(),level());
+        double randomX = (random.nextDouble()-random.nextDouble()) * 16;
+        double randomZ = (random.nextDouble()-random.nextDouble()) * 16;
+        cradle.moveTo(this.position().add(randomX,0,randomZ));
+        cradle.tickEmerging();
+        level().addFreshEntity(cradle);
+    }
+    public void sendFungoidsAround(List<LivingEntity> targets){
+        AABB aabb = this.getBoundingBox().inflate(64);
+        List<Worker> workers = level().getEntitiesOfClass(Worker.class,aabb);
+        List<Worker> level3 = new ArrayList<>();
+        if(!targets.isEmpty()){
+            for (Worker worker : workers){
+                LivingEntity entity =targets.get(random.nextInt(targets.size()));
+                worker.setCheckPosition(entity.getOnPos());
+                level3.add(worker);
+            }
+        }
+        if (level3.size() > 10){
+            for (Worker worker : level3){
+                Vec3 vec3 = Utilities.generatePositionAwayCY(this.position(),2000);
+                worker.setJourney(true);
+                worker.setCheckPosition(new BlockPos((int) vec3.x, (int) vec3.y, (int) vec3.z));
+            }
+        }
+    }
 
     protected void handleSpin(BlockPos pos) {
         double dx = (pos.getX() + 0.5) - this.getX();
