@@ -82,7 +82,9 @@ public class MatriarchRenderer<T extends Matriarch> extends MobRenderer<T, Matri
                     renderCoolingTentacle(stack,type,light,bufferSource,ikMatriarchCoolingTendrils,partial);
                 }
                 for (int slot : type.getOffensiveTentacleSlots()) {renderOffensiveTentacle(stack, type, light, bufferSource, type.getMatriarchOffensiveTentacles(slot), partial);}
-
+                for (AmbientSparks sparks : type.getSparks()){
+                    renderChain(sparks.getConnections(),stack,light,bufferSource);
+                }
             }
         }finally {
             stack.popPose();
@@ -135,6 +137,11 @@ public class MatriarchRenderer<T extends Matriarch> extends MobRenderer<T, Matri
             default -> face;
         };
     }
+    @Override
+    protected float getFlipDegrees(T livingEntity) {
+        return 0;
+    }
+
     public void handleOpening(T type){
         baseSegModel.setOpen(type.getSegment1HPR());
         midSegModel.setOpen(type.getSegment2HPR());

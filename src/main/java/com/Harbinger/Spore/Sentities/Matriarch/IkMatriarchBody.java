@@ -1,5 +1,7 @@
 package com.Harbinger.Spore.Sentities.Matriarch;
 
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
@@ -20,6 +22,7 @@ public class IkMatriarchBody {
     protected final static Vec3 pointOffset = new Vec3(0,3,0);
     protected final Vec3 defaultBodyOffset;
     protected final Vec3 defaultLimbOffset;
+    protected final Vec3 deathOffset = new Vec3(0,32,0);
     protected final Vec3 screamOffset;
 
     protected Vec3 lastOwnerPosition = Vec3.ZERO;
@@ -119,8 +122,10 @@ public class IkMatriarchBody {
         if (owner.isScreaming()){
             return owner.position().add(applyYaw(screamOffset));
         }
-        Vec3 extra = isMoving() ? new Vec3(1, 0, 0) : Vec3.ZERO;
-        return owner.position().add(applyYaw(defaultLimbOffset.add(extra)));
+        if (!owner.isAlive()){
+            return owner.position().add(applyYaw(deathOffset));
+        }
+        return owner.position().add(applyYaw(defaultLimbOffset));
     }
 
     protected void updateOwnerMovement() {
@@ -376,10 +381,22 @@ public class IkMatriarchBody {
 
         updatePoints();
 
+        makeExplosionsOnDeath();
+
         for (int i = 0;i<entities.length;i++){
             MatriarchMultipart multipart = hitboxes[i];
             Vec3 vec3 = entities[i];
             setupPositionHitbox(multipart,vec3);
+        }
+    }
+
+    public void makeExplosionsOnDeath(){
+        if (!(owner.level() instanceof ServerLevel serverLevel) || owner.isAlive()){
+            return;
+        }
+        for (Vec3 vec3 : entities){
+            double random = (randomSource.nextDouble() - randomSource.nextDouble()) * 3;
+            serverLevel.sendParticles(ParticleTypes.EXPLOSION_EMITTER,vec3.x+random,vec3.y+random,vec3.z+random,1,0,0,0,1);
         }
     }
 

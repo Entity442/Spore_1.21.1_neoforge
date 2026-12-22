@@ -1,6 +1,7 @@
 package com.Harbinger.Spore.Sentities.Matriarch;
 
 import com.Harbinger.Spore.ExtremelySusThings.*;
+import com.Harbinger.Spore.ExtremelySusThings.Package.MatriarchSongInitializingPacket;
 import com.Harbinger.Spore.ExtremelySusThings.Package.SongInitializingPacket;
 import com.Harbinger.Spore.Sevents.MatriarchEventsReader;
 import com.Harbinger.Spore.core.*;
@@ -901,10 +902,10 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
         super.tick();
         tickSpawnAn();
         handleDamage();
-        if (tickCount % 400 == 0 && level() instanceof ServerLevel serverLevel){
+        if (tickCount % 400 == 0 && level() instanceof ServerLevel serverLevel && isAlive()){
             summonWombs(serverLevel);
         }
-        if (tickCount % 800 == 0){
+        if (tickCount % 800 == 0 && isAlive()){
             MatriarchMobCleaning();
             if (level() instanceof ServerLevel serverLevel){
                 Entity entity = serverLevel.getEntity(getTargetSync());
@@ -947,16 +948,27 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
             this.makeStuckInBlock(Blocks.AIR.defaultBlockState(), new Vec3(0, 1, 0));
         }
         if (!level().isClientSide){
-            if (tickCount % 40 == 0){
+            if (tickCount % 40 == 0 && isAlive()){
+                if (level() instanceof ServerLevel serverLevel){
+                    List<ServerPlayer> serverPlayers = serverLevel.players();
+                    if (!serverPlayers.isEmpty()){
+                        for (ServerPlayer player : serverPlayers){
+                            double distance = player.position().distanceTo(this.position());
+                            if (distance < 256){
+                                SporePacketHandler.sendToClient(new MatriarchSongInitializingPacket(false,distance > 128,this.getHealth(),600),player);
+                            }
+                        }
+                    }
+                }
                 allocateTargetsForTentacles();
                 if (getTarget() instanceof Player){
                     setDomeDelay(30);
                 }
             }
-            if (tickCount % 20 == 0 && getDomeDelay() > 0){
+            if (tickCount % 20 == 0 && getDomeDelay() > 0 && isAlive()){
                 setDomeDelay(getDomeDelay()-1);
             }
-            if (tickCount % 100 == 0 && MatriarchConfig.SERVER.matriarch_casing.get() && getDomeDelay() <= 0){
+            if (tickCount % 100 == 0 && MatriarchConfig.SERVER.matriarch_casing.get() && getDomeDelay() <= 0 && isAlive()){
                 BlockPos pos = entityData.get(DOME_SPOT);
                 if (pos.distSqr(getOnPos()) > 225){
                     BlockPos position = getOnPos().above();
@@ -1005,13 +1017,13 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
         if (tickCount % 20 == 0 && entity != null){
             setLookLocation(entity.getOnPos());
         }
-        if (tickCount % 200 == 0 && entity == null){
+        if (tickCount % 200 == 0 && entity == null && isAlive()){
             Vec3 vec3 = Utilities.generatePositionAway(this.position(),8);
             BlockPos pos1 = new BlockPos((int) vec3.x, (int) vec3.y, (int) vec3.z);
             setLookLocation(pos1);
         }
 
-        if (tickCount % 300 == 0){
+        if (tickCount % 300 == 0 && isAlive()){
             summonEntities();
         }
     }
@@ -1409,6 +1421,9 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
         }
     }
     public void MatriarchMobCleaning(){
+        if (getDomeDelay() > 0){
+            return;
+        }
         int entityCap = 48;
         AABB aabb = getBoundingBox().inflate(256,64,256);
         List<Entity> entities = level().getEntities(this,aabb);
@@ -1482,5 +1497,25 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
             best = Math.min(best, from.distanceToSqr(target));
         }
         return best;
+    }
+
+
+    @Override
+    protected void tickDeath() {
+        if (level() instanceof ServerLevel serverLevel){
+            if (deathTime == 0){
+                List<ServerPlayer> serverPlayers = serverLevel.players();
+                for (ServerPlayer player : serverPlayers){
+                    if (player.position().distanceTo(this.position()) < 240){
+                        SporePacketHandler.sendToClient(new MatriarchSongInitializingPacket(true,false,this.getHealth(),7200),player);
+                    }
+                }
+            }
+            deathTime++;
+            if (this.deathTime >= 1200) {
+                this.remove(RemovalReason.KILLED);
+            }
+        }
+        hurtTime = 20;
     }
 }

@@ -32,6 +32,7 @@ public class MatriarchConfig {
         public final ModConfigSpec.ConfigValue<Double> matriarch_hp;
         public final ModConfigSpec.ConfigValue<Double> matriarch_melee_damage;
         public final ModConfigSpec.ConfigValue<Double> matriarch_damage_cap;
+        public final ModConfigSpec.ConfigValue<Boolean> matriarch_battle_music;
         public final ModConfigSpec.ConfigValue<Boolean> matriarch_casing;
         public final ModConfigSpec.ConfigValue<Double> hyperAreChance;
         public final ModConfigSpec.ConfigValue<Double> CalamityAreChance;
@@ -122,6 +123,7 @@ public class MatriarchConfig {
             this.matriarch_melee_damage = builder.comment("Default 15").defineInRange("The Default Damage Value of the Matriarch's tentacles with no modifiers", 15, 1, Double.MAX_VALUE);
             this.matriarch_hp = builder.comment("Default 750").defineInRange("The Health Value of the Matriarch", 750, 1, Double.MAX_VALUE);
             this.matriarch_damage_cap = builder.comment("Default 30").defineInRange("The Damage Cap of the Matriarch", 30, 0, Double.MAX_VALUE);
+            this.matriarch_battle_music = builder.comment("Default true").define("Matriarch Battle Music ?" , true);
             builder.pop();
             builder.push("Others");
             this.matriarch_casing = builder.comment("Default true").define("Should the Matriarch generate an arena ?" , true);

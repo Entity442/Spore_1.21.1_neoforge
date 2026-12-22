@@ -8,6 +8,7 @@ import com.Harbinger.Spore.Client.Models.*;
 import com.Harbinger.Spore.Client.Models.NukeParts.BombFunnelModel;
 import com.Harbinger.Spore.Client.Models.NukeParts.FireDiskModel;
 import com.Harbinger.Spore.Client.Models.NukeParts.MushroomExplosionTop;
+import com.Harbinger.Spore.Client.MusicManager.MatriarchMusicHandler;
 import com.Harbinger.Spore.Client.MusicManager.MenuMusicPlayer;
 import com.Harbinger.Spore.Client.MusicManager.SporeMusicPlayer;
 import com.Harbinger.Spore.Client.Renderers.*;
@@ -558,6 +559,7 @@ public class ClientModEvents {
         if (mc.screen instanceof TitleScreen && SConfig.SERVER.menu_song.get()) {
             MenuMusicPlayer.tick();
         }
+        MatriarchMusicHandler.tickMusic();
     }
     @SubscribeEvent
     public static void onRenderHand(RenderHandEvent event) {

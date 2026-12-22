@@ -25,6 +25,7 @@ public class SporePacketHandler {
         registrar.playToClient(SpecterJumpscarePacket.TYPE, SpecterJumpscarePacket.STREAM_CODEC, SpecterJumpscarePacket::handle);
         registrar.playToClient(MatriarchSyncTentaclesPackage.TYPE, MatriarchSyncTentaclesPackage.STREAM_CODEC, MatriarchSyncTentaclesPackage::handle);
         registrar.playToClient(MatriarchElectricityPackage.TYPE, MatriarchElectricityPackage.STREAM_CODEC, MatriarchElectricityPackage::handle);
+        registrar.playToClient(MatriarchSongInitializingPacket.TYPE, MatriarchSongInitializingPacket.STREAM_CODEC, MatriarchSongInitializingPacket::handle);
     }
 
     public static void sendToServer(net.minecraft.network.protocol.common.custom.CustomPacketPayload packet) {
