@@ -559,7 +559,9 @@ public class ClientModEvents {
         if (mc.screen instanceof TitleScreen && SConfig.SERVER.menu_song.get()) {
             MenuMusicPlayer.tick();
         }
-        MatriarchMusicHandler.tickMusic();
+        if (MatriarchConfig.SERVER.matriarch_battle_music.get()){
+            MatriarchMusicHandler.tickMusic();
+        }
     }
     @SubscribeEvent
     public static void onRenderHand(RenderHandEvent event) {
