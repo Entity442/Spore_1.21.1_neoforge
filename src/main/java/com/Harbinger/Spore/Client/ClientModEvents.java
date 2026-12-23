@@ -597,8 +597,9 @@ public class ClientModEvents {
                 if (entity instanceof Hohlfresser hohlfresser && hohlfresser.isUnderground() && hohlfresser.isMoving() && hohlfresser.isInWall(hohlfresser)){
                     shakeCamera(distance,maxShakeDistance,4,event);
                 }
-                if (entity instanceof Matriarch matriarch && matriarch.getSpawnTick() > 0){
-                    shakeCamera(distance,50,8,event);
+                if (entity instanceof Matriarch matriarch && (matriarch.getSpawnTick() > 0 || !matriarch.isAlive() || matriarch.isScreaming())){
+                    int scream = matriarch.isScreaming() ? 1 : matriarch.isAlive() ? 8 : 2;
+                    shakeCamera(distance,50,scream,event);
                 }
             }
 

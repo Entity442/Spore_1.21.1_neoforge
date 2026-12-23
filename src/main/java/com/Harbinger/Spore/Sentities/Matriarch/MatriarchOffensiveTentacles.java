@@ -2,6 +2,7 @@ package com.Harbinger.Spore.Sentities.Matriarch;
 
 import com.Harbinger.Spore.core.MatriarchConfig;
 import com.Harbinger.Spore.core.SConfig;
+import com.Harbinger.Spore.core.Ssounds;
 import com.Harbinger.Spore.ExtremelySusThings.MatriarchDataStorage;
 import com.Harbinger.Spore.ExtremelySusThings.Package.MatriarchSyncTentaclesPackage;
 import com.Harbinger.Spore.ExtremelySusThings.SporePacketHandler;
@@ -106,12 +107,13 @@ public class MatriarchOffensiveTentacles {
 
 
     public Vec3 getTipWorldPos() {
+        if (!matriarch.isAlive()){
+            Vec3 vec3 = new Vec3(tipOffset.x,-2,tipOffset.z);
+            return matriarch.position().add(applyYaw(vec3));
+        }
         if (matriarch.getSpawnTick() > 0){
             Vec3 vec3 = new Vec3(tipOffset.x,matriarch.getSpawnTick(),tipOffset.z);
             return matriarch.position().add(applyYaw(vec3));
-        }
-        if (!matriarch.isAlive()){
-            return matriarch.position().add(applyYaw(new Vec3(tipOffset.x(),-2,tipOffset.z())));
         }
         return matriarch.position().add(applyYaw(tipOffset));
     }
@@ -237,6 +239,7 @@ public class MatriarchOffensiveTentacles {
 
         switch (type) {
             case SWIPE -> {
+                this.matriarch.playSoundsPlayerServer(Ssounds.MATRIARCH_TELEGRAPH_MELEE.value(),null);
                 this.attackCenter = victimCenter.add(forward.scale(0.1));
                 forward = new Vec3(forward.x, 0, forward.z);
                 if (forward.lengthSqr() < 1.0E-6) forward = new Vec3(0, 0, 1);
@@ -249,11 +252,13 @@ public class MatriarchOffensiveTentacles {
                 this.tipMode = TIP_MODE.WINDUP;
             }
             case CRASH -> {
+                this.matriarch.playSoundsPlayerServer(Ssounds.MATRIARCH_TELEGRAPH_MELEE.value(),null);
                 this.stagingPos = victimCenter.add(0, CRASH_HEIGHT, 0).add(forward.scale(0.1));
                 this.lockedStrikePos = victimCenter.add(0, -CRASH_HEIGHT, 0).add(forward.scale(0.1));
                 this.tipMode = TIP_MODE.WINDUP;
             }
             case RANGED -> {
+                this.matriarch.playSoundsPlayerServer(Ssounds.MATRIARCH_TELEGRAPH_RANGED.value(),null);
                 this.stagingPos = getBaseWorldPos().add(0, RANGED_HEIGHT, 0).add(outDir.scale(-2));
                 this.lockedStrikePos = victimCenter.add(0, RANGED_HEIGHT, 0).add(outDir.scale(-1));
                 this.tipMode = TIP_MODE.WINDUP;
@@ -282,6 +287,9 @@ public class MatriarchOffensiveTentacles {
             tipMode = TIP_MODE.WINDUP;
             preparation--;
             return;
+        }
+        if (attackTicks % 20 == 0 && attackType == ATTACK_TYPE.SWIPE && !entities.isEmpty()){
+            matriarch.playSoundsPlayerServer(Ssounds.MATRIARCH_SWIPE.value(),null);
         }
 
         if (activeTicks > 0) {
@@ -313,6 +321,7 @@ public class MatriarchOffensiveTentacles {
                     matriarch.setGrabbedTarget(lockedTarget.getId());
                     matriarch.setGrabbedSlot(new Vector3f((float) tip.x, (float) tip.y, (float) tip.z));
                     lockedTarget.startRiding(matriarch, true);
+                    matriarch.playSoundsPlayerServer(Ssounds.MATRIARCH_GRAB.value(),lockedTarget);
                 }
             }
             if (attackType == ATTACK_TYPE.FLY_GRAB
@@ -338,11 +347,11 @@ public class MatriarchOffensiveTentacles {
 
     private void finishAttack() {
         attackDelay = attackType.timeOut;
-
+        this.matriarch.playSoundsPlayerServer(Ssounds.MATRIARCH_RETRACT.value(),null);
         if (attackType == ATTACK_TYPE.GRAB || attackType == ATTACK_TYPE.FLY_GRAB) {
             if (lockedTarget != null && matriarch.hasPassenger(lockedTarget)) {
                 // Tip is index 0.
-                Vec3 drop = entities.isEmpty() ? getTipWorldPos() : entities.getFirst();
+                Vec3 drop = entities.isEmpty() ? getTipWorldPos() : entities.get(0);
                 lockedTarget.stopRiding();
                 lockedTarget.teleportTo(drop.x, drop.y, drop.z);
             }
@@ -420,7 +429,6 @@ public class MatriarchOffensiveTentacles {
 
         float baseDamage = (float) (MatriarchConfig.SERVER.matriarch_melee_damage.get()
                 * SConfig.SERVER.global_damage.get());
-
         for (int i = 0; i < entities.size() - 1; i++) {
             int effectId = segmentEffectIds.getOrDefault(i, -1);
             MatriarchValueMaps.AbsorbedMobEffects fx =
@@ -440,6 +448,9 @@ public class MatriarchOffensiveTentacles {
                     fx.doMeleeDamage(victim, matriarch, baseDamage);
                 } else {
                     victim.hurt(matriarch.damageSources().mobAttack(matriarch), baseDamage);
+                }
+                if (matriarch.tickCount % 10 == 0){
+                    matriarch.playSoundsPlayerServer(Ssounds.MATRIARCH_IMPACT.value(),null);
                 }
                 hitEntities.add(key);
             }
@@ -476,7 +487,7 @@ public class MatriarchOffensiveTentacles {
                     if (progress >= 0.85) {
                         lockedTarget.stopRiding();
                     } else {
-                        Vec3 tip = entities.getFirst();
+                        Vec3 tip = entities.get(0);
                         Vec3[] bodyChain = matriarch.getMatriarchBody().getEntities();
                         Vec3 face = bodyChain[bodyChain.length - 1].add(0,2,0);
                         if (attackType == ATTACK_TYPE.FLY_GRAB){

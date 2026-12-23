@@ -585,13 +585,72 @@
       "spore:delusioner_casting"
     ]
   },
+  "matriarch_ambient" :{
+    "subtitle": "sounds.spore.growl",
+    "sounds": [
+      "spore:matriarch_ambient",
+      "spore:matriarch_ambient_2"
+    ]
+  },
+  "matriarch_opening" :{
+    "subtitle": "sounds.spore.growl",
+    "sounds": [
+      "spore:matriarch_weakpoint_open",
+      "spore:matriarch_weakpoint_open2"
+    ]
+  },
+  "matriarch_grab" :{
+    "subtitle": "sounds.spore.growl",
+    "sounds": [
+      "spore:matriarch_grab"
+    ]
+  },
+  "matriarch_roar" :{
+    "subtitle": "sounds.spore.growl",
+    "sounds": [
+      "spore:matriarch_roar"
+    ]
+  },
+  "matriarch_retract" :{
+    "subtitle": "sounds.spore.growl",
+    "sounds": [
+      "spore:matriarch_retract"
+    ]
+  },
+  "matriarch_telegraph_ranged" :{
+    "subtitle": "sounds.spore.growl",
+    "sounds": [
+      "spore:matriarch_telegraph_ranged"
+    ]
+  },
+  "matriarch_telegraph_melee" :{
+    "subtitle": "sounds.spore.growl",
+    "sounds": [
+      "spore:matriarch_telegraph_melee"
+    ]
+  },
+  "matriarch_swipe" :{
+    "subtitle": "sounds.spore.growl",
+    "sounds": [
+      "spore:matriarch_tentacle_swipe"
+    ]
+  },
+  "matriarch_impact" :{
+    "subtitle": "sounds.spore.growl",
+    "sounds": [
+      "spore:matriarch_tentacle_impact"
+    ]
+  },
   "madness" :{
     "subtitle": "sounds.spore.proto_ambient",
     "sounds": [
       "spore:madness_whisper1",
       "spore:madness_whisper2",
       "spore:madness_whisper3",
-      "spore:madness_whisper4"
+      "spore:madness_whisper4",
+      "spore:madness_whisper5",
+      "spore:madness_whisper6",
+      "spore:madness_whisper7"
     ]
   },
   "rebirth" :{

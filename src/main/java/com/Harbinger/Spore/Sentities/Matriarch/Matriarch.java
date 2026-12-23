@@ -187,6 +187,9 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
         }
 
     }
+    public int getAmbientSoundInterval() {
+        return 160;
+    }
 
     public void playSoundsForPlayersInRange(SoundEvent event) {
         AABB aabb = getBoundingBox().inflate(128);
@@ -216,9 +219,23 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
             this.level().playSound(player, px, py, pz, event, this.getSoundSource(), 1f, pitch);
         }
     }
-
+    public void playSoundsPlayerServer(SoundEvent event,Entity entity) {
+        AABB aabb = getBoundingBox().inflate(128);
+        boolean val = entity == null;
+        List<Player> players = level().getEntitiesOfClass(Player.class, aabb);
+        for (Player player : players) {
+            float pitch = (this.random.nextFloat() - this.random.nextFloat()) * 0.2F + 1.0F;
+            if (val){
+                player.playNotifySound(event,this.getSoundSource(),1,pitch);
+            }else {
+                if (entity instanceof Player serverP && serverP.equals(player)){
+                    player.playNotifySound(event,this.getSoundSource(),1,pitch);
+                }
+            }
+        }
+    }
     protected SoundEvent getAmbientSound() {
-        return Ssounds.PROTO_AMBIENT.value();
+        return Ssounds.MATRIARCH_AMBIENT.value();
     }
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> dataAccessor) {
@@ -282,14 +299,13 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
     }
     public void tickDownScream(){
         int val = entityData.get(SCREAM) -1;
-        if (val == 50){
-            Vec3 vec3 = matriarchBody.entities[matriarchBody.entities.length-1];
-            level().playSound(null,vec3.x,vec3.y,vec3.z, Ssounds.VERFALL_SPECIAL_ATTACK.value(), SoundSource.HOSTILE,1f,1f);
+        if (val == 120){
+            playSoundsForPlayersInRange(Ssounds.MATRIARCH_ROAR.value());
         }
         entityData.set(SCREAM,val);
     }
     public boolean isScreaming(){return entityData.get(SCREAM) > 0;}
-    public void triggerScreaming(){entityData.set(SCREAM,80);}
+    public void triggerScreaming(){entityData.set(SCREAM,140);}
 
     public boolean canUseAbility(float value){
         float heat = entityData.get(HEAT);
@@ -624,10 +640,11 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
             damageTimer--;
         }
         if (tickCount % 20 == 0){
-            if (this.getHealth() < this.getMaxHealth() && getHeat() <= STOP_HEALING_HEAT){
+            float heat = getHeat();
+            if (this.getHealth() < this.getMaxHealth() && heat <= STOP_HEALING_HEAT){
                 heal(1f);
             }
-            if (getHeat() > 0){
+            if (heat > 0){
                 if (segment1 >= 10 && Tentacle2.isFullSize()){
                     removeHeat(getHeat() > STOP_HEALING_HEAT ? 2f : 1f);
                 }
@@ -642,15 +659,27 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
                 }
             }
             if (segment1 < 10){
+                if (segment1 == -15 && heat >= OPENING_HEAT){
+                    playSoundsForPlayersInRange(Ssounds.MATRIARCH_OPENING.value());
+                }
                 segment1++;
             }
             if (segment2 < 10){
+                if (segment1 == -15 && heat >= OPENING_HEAT){
+                    playSoundsForPlayersInRange(Ssounds.MATRIARCH_OPENING.value());
+                }
                 segment2++;
             }
             if (segment3 < 10){
+                if (segment1 == -15 && heat >= OPENING_HEAT){
+                    playSoundsForPlayersInRange(Ssounds.MATRIARCH_OPENING.value());
+                }
                 segment3++;
             }
             if (segment4 < 10){
+                if (segment1 == -15 && heat >= OPENING_HEAT){
+                    playSoundsForPlayersInRange(Ssounds.MATRIARCH_OPENING.value());
+                }
                 segment4++;
             }
         }
@@ -1147,7 +1176,9 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
     }
     public boolean isGrabbing(){
         for(MatriarchOffensiveTentacles tentacles : matriarchOffensiveTentacles){
-            return tentacles.getAttackType() == MatriarchOffensiveTentacles.ATTACK_TYPE.GRAB;
+            if (tentacles.getAttackType() == MatriarchOffensiveTentacles.ATTACK_TYPE.GRAB || tentacles.getAttackType() == MatriarchOffensiveTentacles.ATTACK_TYPE.FLY_GRAB){
+                return true;
+            }
         }
         return false;
     }
@@ -1157,6 +1188,9 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
     ) {
         if (getSpawnTick() > 0){
             return MatriarchOffensiveTentacles.ATTACK_TYPE.STAND;
+        }
+        if (Math.random() < 0.1 && canUseAbility(10f)) {
+            return MatriarchOffensiveTentacles.ATTACK_TYPE.RANGED;
         }
         if (entity.isFallFlying() && entity.getY() > this.getY() + 5 && getGrabbedTarget() == -1 && !isGrabbing()){
             return MatriarchOffensiveTentacles.ATTACK_TYPE.FLY_GRAB;
@@ -1196,9 +1230,11 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
     }
     public void summonCradle(){
         if (level().isClientSide) return;
+        int val = random.nextInt(12);
+        int val2 = random.nextInt(val);
         BlockPos origin = this.getOnPos();
         BlockPos safe = SummonPlacement.findSafeSpawn(
-                (ServerLevel) level(), origin, 0, 1, 16, 48, random);
+                (ServerLevel) level(), origin, val2, val, 16, 48, random);
         if (safe == null) return;
         Cradle cradle = new Cradle(Sentities.CRADLE.get(),level());
         cradle.moveTo(safe.getX(),safe.getY(),safe.getZ());
@@ -1523,7 +1559,10 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
             sorted.sort(Comparator.comparingDouble(
                     i -> -nearestTargetDistanceSq(i, potentialTargets)));
             for (int i = 0; i < sorted.size() - entityCap; i++) {
-                sorted.get(i).discard();
+                Infected infected = sorted.get(i);
+                if (infected.getTarget() == null){
+                    sorted.get(i).discard();
+                }
             }
         }
     }

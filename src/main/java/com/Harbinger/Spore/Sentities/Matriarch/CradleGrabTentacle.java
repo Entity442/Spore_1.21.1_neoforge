@@ -80,11 +80,11 @@ public class CradleGrabTentacle {
             return getBaseWorldPos();
         }
         if (entity != null){
-            Vec3 tip = entities.get(0);
+            Vec3 tip = entities.getFirst();
             Vec3 position = entity.position().subtract(tip);
             position.normalize();
             position.multiply(2,2,2);
-            if (tip.distanceTo(entity.position()) < 2 && nonClient){
+            if (tip.distanceTo(entity.position()) < 2 && nonClient && entity.getVehicle() == null){
                 entity.startRiding(matriarch,true);
             }
             return tip.add(position);
@@ -122,10 +122,10 @@ public class CradleGrabTentacle {
             List<Vec3> resampled = resampleChain(desiredSegments);
             while (entities.size() < desiredSegments) {
                 // Grow at the base end.
-                entities.add(entities.get(entities.size() - 1).lerp(smoothedBasePos, 0.5));
+                entities.add(entities.getLast().lerp(smoothedBasePos, 0.5));
             }
             while (entities.size() > desiredSegments) {
-                entities.remove(entities.size() - 1);
+                entities.removeLast();
             }
             for (int i = 0; i < desiredSegments; i++) {
                 entities.set(i, entities.get(i).lerp(resampled.get(i), REBUILD_LERP));
@@ -139,7 +139,7 @@ public class CradleGrabTentacle {
         int n = entities.size();
         if (n == 0) return out;
         if (n == 1) {
-            for (int i = 0; i < targetCount; i++) out.add(entities.get(0));
+            for (int i = 0; i < targetCount; i++) out.add(entities.getFirst());
             return out;
         }
         double[] cumulative = new double[n];
@@ -148,7 +148,7 @@ public class CradleGrabTentacle {
         }
         double total = cumulative[n - 1];
         if (total < 1e-6) {
-            for (int i = 0; i < targetCount; i++) out.add(entities.get(0));
+            for (int i = 0; i < targetCount; i++) out.add(entities.getFirst());
             return out;
         }
         for (int k = 0; k < targetCount; k++) {
@@ -166,8 +166,8 @@ public class CradleGrabTentacle {
         idleTime += idleSpeed;
         if (entities.size() < 3) return;
 
-        Vec3 base = entities.get(entities.size() - 1);
-        Vec3 tip  = entities.get(0);
+        Vec3 base = entities.getLast();
+        Vec3 tip  = entities.getFirst();
         Vec3 axis = tip.subtract(base);
         if (axis.lengthSqr() < 1e-6) return;
         axis = axis.normalize();

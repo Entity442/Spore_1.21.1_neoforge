@@ -432,6 +432,25 @@ public class Ssounds {
     public static final Holder<SoundEvent> CHARGER_ECO = soundRegistry("charger_eco");
 
     public static final Holder<SoundEvent> UBER_AMBIENT = soundRegistry("uber_ambient");
+
+    public static final Holder<SoundEvent> MATRIARCH_AMBIENT = soundRegistry("matriarch_ambient");
+
+    public static final Holder<SoundEvent> MATRIARCH_OPENING = soundRegistry("matriarch_opening");
+
+    public static final Holder<SoundEvent> MATRIARCH_GRAB = soundRegistry("matriarch_grab");
+
+    public static final Holder<SoundEvent> MATRIARCH_ROAR = soundRegistry("matriarch_roar");
+
+    public static final Holder<SoundEvent> MATRIARCH_RETRACT = soundRegistry("matriarch_retract");
+
+    public static final Holder<SoundEvent> MATRIARCH_TELEGRAPH_RANGED = soundRegistry("matriarch_telegraph_ranged");
+
+    public static final Holder<SoundEvent> MATRIARCH_TELEGRAPH_MELEE = soundRegistry("matriarch_telegraph_melee");
+
+    public static final Holder<SoundEvent> MATRIARCH_SWIPE = soundRegistry("matriarch_swipe");
+
+    public static final Holder<SoundEvent> MATRIARCH_IMPACT = soundRegistry("matriarch_impact");
+
     ///SONGS///
 
     public static final Holder<SoundEvent> BANE_OF_SETTLEMENT = soundRegistry("bane_of_settlement");
