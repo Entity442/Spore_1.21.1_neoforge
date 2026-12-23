@@ -1,20 +1,21 @@
 package com.Harbinger.Spore.Sevents;
 
+import com.Harbinger.Spore.Sentities.Matriarch.Others.Sinker;
+import com.Harbinger.Spore.Sentities.Matriarch.SummonPlacement;
 import com.Harbinger.Spore.core.MatriarchConfig;
 import com.Harbinger.Spore.core.SConfig;
 import com.Harbinger.Spore.core.Seffects;
 import com.Harbinger.Spore.ExtremelySusThings.MatriarchDataStorage;
-import com.Harbinger.Spore.ExtremelySusThings.SporeSavedData;
 import com.Harbinger.Spore.ExtremelySusThings.Utilities;
 import com.Harbinger.Spore.Sentities.BaseEntities.*;
 import com.Harbinger.Spore.Sentities.Matriarch.Matriarch;
 import com.Harbinger.Spore.Sentities.Matriarch.MatriarchNeocortex.*;
 import com.Harbinger.Spore.Sentities.Organoids.Proto;
-import com.Harbinger.Spore.Sentities.Signal;
 import com.Harbinger.Spore.Sentities.Utility.Specter;
 import com.Harbinger.Spore.Sentities.Utility.Vanguard;
 import com.Harbinger.Spore.Sentities.VariantKeeper;
 import com.Harbinger.Spore.Spore;
+import com.Harbinger.Spore.core.Sentities;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -46,6 +47,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 import java.util.*;
@@ -65,6 +67,48 @@ public class MatriarchEventsReader {
             MatriarchDataStorage.tickDecision();
             MatriarchDataStorage.tickPlayerTracker();
             MatriarchDataStorage.tickInterest();
+        }
+    }
+
+    public static boolean closeToMatriarch(Entity entity){
+        boolean val = false;
+        if (MatriarchDataStorage.MATRIARCH_LIST.isEmpty()){
+            return false;
+        }else {
+            for (Matriarch matriarch : MatriarchDataStorage.MATRIARCH_LIST){
+                double distance = matriarch.distanceTo(entity);
+                if (distance < 512 && distance > 128){
+                    val = true;
+                    break;
+                }
+            }
+        }
+        return val;
+    }
+
+    @SubscribeEvent
+    public static void entityTick(EntityTickEvent.Post event){
+        Entity entity = event.getEntity();
+        if (entity.tickCount % 600 == 0 && entity.getRandom().nextBoolean() && MatriarchConfig.SERVER.matriarch_vehicles.get()){
+            if (entity.isVehicle() && entity.onGround() && closeToMatriarch(entity)){
+                Entity rider = entity.getFirstPassenger();
+                if (rider instanceof LivingEntity living && Utilities.TARGET_SELECTOR.Test(living) && living.level() instanceof ServerLevel serverLevel){
+                    float hitbox = entity.getBbWidth();
+                    int val = (int) (hitbox * 3);
+                    val = Math.max(val,1);
+                    int random = entity.getRandom().nextInt(val);
+                    for (int i = 0;i<random;i++){
+                        BlockPos safe = SummonPlacement.findSafeSpawn(serverLevel, entity.blockPosition(), i, random, val, val+8, entity.getRandom());
+                        if (safe == null){
+                            safe = entity.blockPosition();
+                        }
+                        Sinker sinker = new Sinker(Sentities.SINKER.get(), serverLevel);
+                        sinker.tickEmerging();
+                        sinker.moveTo(safe.getX(),safe.getY(),safe.getZ());
+                        serverLevel.addFreshEntity(sinker);
+                    }
+                }
+            }
         }
     }
     @SubscribeEvent

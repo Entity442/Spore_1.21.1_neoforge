@@ -33,6 +33,7 @@ public class MatriarchConfig {
         public final ModConfigSpec.ConfigValue<Double> matriarch_melee_damage;
         public final ModConfigSpec.ConfigValue<Double> matriarch_damage_cap;
         public final ModConfigSpec.ConfigValue<Boolean> matriarch_battle_music;
+        public final ModConfigSpec.ConfigValue<Boolean> matriarch_vehicles;
         public final ModConfigSpec.ConfigValue<Boolean> matriarch_casing;
         public final ModConfigSpec.ConfigValue<Double> hyperAreChance;
         public final ModConfigSpec.ConfigValue<Double> CalamityAreChance;
@@ -132,6 +133,7 @@ public class MatriarchConfig {
             this.CalamityAreChance = builder.comment("Default 100%").defineInRange("The Chance for a Calamity to send a signal to the Matriarch", 100, 0, Double.MAX_VALUE);
             this.ProtoAreChance = builder.comment("Default 100%").defineInRange("The Chance for a Proto to send a signal to the Matriarch", 100, 0, Double.MAX_VALUE);
             this.protoGrow = builder.comment("Default 1000").defineInRange("The amount of biomass a proto needs to evolve into a Matriarch", 1000, 0, Integer.MAX_VALUE);
+            this.matriarch_vehicles = builder.comment("Default true").define("Should the Matriarch Make Sinkers ?" , true);
             builder.pop();
             builder.push("Sinker");
             this.sinkerHp = builder.comment("Default 15").defineInRange("The Health Value of the Sinker", 15, 1, Double.MAX_VALUE);
