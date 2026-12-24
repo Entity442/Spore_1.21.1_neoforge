@@ -21,6 +21,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
@@ -73,13 +74,14 @@ public class Berserker extends Hyper implements VibrationSystem, SporeVibrationP
     }
     @Override
     public boolean doHurtTarget(Entity entity) {
+        this.playSound(Ssounds.BERSERKER_HIT.value());
         setVibrationLife(0);
         playMeleeAnimation();
         setMeleeAttackTicks(40);
         return super.doHurtTarget(entity);
     }
     private void Locate(int count, float spread) {
-        playSound(Ssounds.CHARGER_ECO.value());
+        playSound(Ssounds.BERSERKER_ECHOLOCATION.value());
         Level level = this.level();
         if (level.isClientSide()) return;
         AABB searchBox = this.getBoundingBox().inflate(8);
@@ -147,13 +149,19 @@ public class Berserker extends Hyper implements VibrationSystem, SporeVibrationP
             setMeleeAttackTicks(40);
         }
     }
+
+    @Override
+    protected @Nullable SoundEvent getAmbientSound() {
+        return Ssounds.BERSERKER_AMBIENT.value();
+    }
+
     @Override
     public void setTargetedLocation(ServerLevel serverLevel, BlockPos blockPos) {
         if (blockPos != BlockPos.ZERO && getVibrationLife() <= 0){
             this.earAnimationTick = 10;
             setVibrationLife(100);
             this.level().broadcastEntityEvent(this, (byte)6);
-            this.playSound(Ssounds.CHARGER_EARS.value());
+            this.playSound(Ssounds.BERSERKER_EARS.value());
         }
         entityData.set(ATTACK_POSITION, blockPos);
     }

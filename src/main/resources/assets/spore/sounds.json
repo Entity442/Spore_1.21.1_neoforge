@@ -16,7 +16,14 @@
     "sounds": [
       "spore:saw_sound"
     ]
-  },"electric" :{
+  },
+  "tgp_active" :{
+    "subtitle": "sounds.spore.engine",
+    "sounds": [
+      "spore:tgp_machine_ambient"
+    ]
+  },
+  "electric" :{
   "subtitle": "sounds.spore.saw_sound",
   "sounds": [
     "spore:electric1",
@@ -719,6 +726,33 @@
     "subtitle": "sounds.spore.growl",
     "sounds": [
       "spore:hyper_evolve"
+    ]
+  },
+  "berserker_ambient" :{
+    "subtitle": "sounds.spore.growl",
+    "sounds": [
+      "spore:berserker_ambient1",
+      "spore:berserker_ambient2"
+    ]
+  },
+  "berserker_hit" :{
+    "subtitle": "sounds.spore.growl",
+    "sounds": [
+      "spore:berserker_hit"
+    ]
+  },
+  "berserker_echolocation" :{
+    "subtitle": "sounds.spore.growl",
+    "sounds": [
+      "spore:berserker_echolocation_1",
+      "spore:berserker_echolocation_2"
+    ]
+  },
+  "berserker_ears" :{
+    "subtitle": "sounds.spore.growl",
+    "sounds": [
+      "spore:berserker_ears",
+      "spore:berserker_ears2"
     ]
   },
   "ogre_ambient" :{
