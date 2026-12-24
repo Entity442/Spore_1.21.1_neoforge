@@ -23,6 +23,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -57,6 +58,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -127,6 +129,20 @@ public class Worker extends Fungoid implements RangedAttackMob , ArmorPersentage
         if (damage != null){
             damage.setBaseValue(getDamagePerLevel(i));
         }
+    }
+    @Override
+    public void playAmbientSound() {
+        SoundEvent soundevent = this.getAmbientSound();
+        int level = getLevel();
+        float voice = level == 2 ? 0.5f : level == 1 ? 0.75f : 1f;
+        if (soundevent != null) {
+            this.playSound(soundevent, this.getSoundVolume(), voice);
+        }
+    }
+
+    @Override
+    protected @Nullable SoundEvent getAmbientSound() {
+        return Ssounds.WORKER_AMBIENT.value();
     }
     private double getHealthPerLevel(int i){
         return switch (i) {

@@ -462,6 +462,12 @@ public class Ssounds {
     public static final Holder<SoundEvent> PTERA_AMBIENT = soundRegistry("ptera_ambient");
 
     public static final Holder<SoundEvent> PTERA_SHOT = soundRegistry("ptera_shot");
+
+
+    public static final Holder<SoundEvent> WORKER_AMBIENT = soundRegistry("worker_ambient");
+
+    public static final Holder<SoundEvent> FUNGOID_HURT = soundRegistry("fungoid_hurt");
+
     ///SONGS///
 
     public static final Holder<SoundEvent> BANE_OF_SETTLEMENT = soundRegistry("bane_of_settlement");
