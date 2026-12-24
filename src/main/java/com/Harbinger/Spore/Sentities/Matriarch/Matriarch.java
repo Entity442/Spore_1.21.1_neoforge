@@ -5,6 +5,7 @@ import com.Harbinger.Spore.ExtremelySusThings.Package.MatriarchSongInitializingP
 import com.Harbinger.Spore.ExtremelySusThings.Package.SongInitializingPacket;
 import com.Harbinger.Spore.Sentities.Fungoid.Worker;
 import com.Harbinger.Spore.Sentities.Matriarch.Others.Cradle;
+import com.Harbinger.Spore.Sentities.Matriarch.Others.TargetNearestPlayerGoal;
 import com.Harbinger.Spore.Sentities.Utility.CorpseEntity;
 import com.Harbinger.Spore.Sevents.MatriarchEventsReader;
 import com.Harbinger.Spore.core.*;
@@ -40,6 +41,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Arrow;
@@ -175,6 +177,7 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
         clientTentacleVectors.put(slot, new ArrayList<>(vectors));
     }
 
+
     @Override
     public @Nullable PartEntity<?>[] getParts() {
         return parts;
@@ -188,7 +191,7 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
 
     }
     public int getAmbientSoundInterval() {
-        return 160;
+        return 240;
     }
 
     public void playSoundsForPlayersInRange(SoundEvent event) {
@@ -236,20 +239,6 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
     }
     protected SoundEvent getAmbientSound() {
         return Ssounds.MATRIARCH_AMBIENT.value();
-    }
-    @Override
-    public void onSyncedDataUpdated(EntityDataAccessor<?> dataAccessor) {
-        super.onSyncedDataUpdated(dataAccessor);
-        if (dataAccessor.equals(HEAT)){
-            AABB aabb = getBoundingBox().inflate(32);
-            List<Player> players = level().getEntitiesOfClass(Player.class,aabb);
-            if (players.isEmpty()){
-                return;
-            }
-            for (Player player : players){
-                player.displayClientMessage(Component.literal("Heat "+getHeat()),true);
-            }
-        }
     }
 
     @Override
@@ -549,7 +538,7 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
         }
     }
 
-    public void calculateCasingPos(BlockPos pos, int radius, int thickness,boolean inner) {
+    public void calculateCasingPos(BlockPos pos, int radius, int thickness, boolean inner) {
         Level level = this.level();
         double shellOuter = radius + (thickness / 2d);
         double shellInner = radius - (thickness / 2d);
@@ -608,10 +597,12 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
 
     @Override
     protected void registerGoals() {
+        super.registerGoals();
+        this.targetSelector.addGoal(1,new TargetNearestPlayerGoal(this,256,20));
         addTargettingGoals();
     }
 
-    private boolean checkBodyPart(MatriarchMultipart[] parts,MatriarchMultipart part){
+    private boolean checkBodyPart(MatriarchMultipart[] parts, MatriarchMultipart part){
         for (MatriarchMultipart multipart : parts){
             if (multipart.equals(part)){
                 return true;
@@ -746,7 +737,7 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
             playSoundsTowardsLocationForPlayersInRange(Ssounds.HYPER_DAMAGE.value(),matriarchBody.getEntities()[2]);
             return hurt(SdamageTypes.organ_damage(this,source.getEntity()),val);
         }
-        if (getSegment4HPR() && multipart == matriarchBody.hitboxes[3] && heat){
+        if (getSegment4HPR() && (multipart == matriarchBody.hitboxes[3] || multipart == matriarchBody.hitboxes[4]) && heat){
             playSoundsTowardsLocationForPlayersInRange(Ssounds.HYPER_DAMAGE.value(),matriarchBody.getEntities()[3]);
             return hurt(SdamageTypes.organ_damage(this,source.getEntity()),val);
         }
@@ -1054,14 +1045,17 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
         if (pos != BlockPos.ZERO){
             handleSpin(pos);
         }
-        LivingEntity entity = getTarget();
-        if (tickCount % 20 == 0 && entity != null){
-            setLookLocation(entity.getOnPos());
-        }
-        if (tickCount % 200 == 0 && entity == null && isAlive()){
-            Vec3 vec3 = Utilities.generatePositionAway(this.position(),8);
-            BlockPos pos1 = new BlockPos((int) vec3.x, (int) vec3.y, (int) vec3.z);
-            setLookLocation(pos1);
+        if (tickCount % 20 == 0){
+            Entity entity = level().getEntity(getTargetSync());
+            if (entity == null){
+                if (tickCount % 600 == 0 && isAlive()){
+                    Vec3 vec3 = Utilities.generatePositionAway(this.position(),8);
+                    BlockPos pos1 = new BlockPos((int) vec3.x, (int) vec3.y, (int) vec3.z);
+                    setLookLocation(pos1);
+                }
+            }else {
+                setLookLocation(entity.blockPosition());
+            }
         }
 
         if (tickCount % 300 == 0 && isAlive()){
@@ -1230,7 +1224,7 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
     }
     public void summonCradle(){
         if (level().isClientSide) return;
-        int val = random.nextInt(12);
+        int val = random.nextInt(4,12);
         int val2 = random.nextInt(val);
         BlockPos origin = this.getOnPos();
         BlockPos safe = SummonPlacement.findSafeSpawn(
@@ -1264,7 +1258,7 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
     protected void handleSpin(BlockPos pos) {
         double dx = (pos.getX() + 0.5) - this.getX();
         double dz = (pos.getZ() + 0.5) - this.getZ();
-        float targetRotation = (float) (Mth.atan2(-dx, -dz) * (180F / Math.PI));
+        float targetRotation = (float) (Mth.atan2(-dx, dz) * (180F / Math.PI));
         float delta = Mth.wrapDegrees(targetRotation - getRotation());
         float step = Mth.clamp(delta, -0.25F, 0.25F);
         setRotation(getRotation() + step);
