@@ -775,6 +775,8 @@ public class Proto extends Organoid implements CasingGenerator, FoliageSpread, C
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor serverLevelAccessor, DifficultyInstance difficultyInstance, MobSpawnType type, @Nullable SpawnGroupData spawnGroupData) {
         this.entityData.set(NODE,this.getOnPos());
         if (serverLevelAccessor instanceof ServerLevel serverLevel) {
+            MatriarchDataStorage dataStorage = MatriarchDataStorage.getDataLocation(serverLevel);
+            dataStorage.setGlobalCull(false);
             SporeSavedData data = SporeSavedData.getDataLocation(serverLevel);
             if (SConfig.SERVER.teleport_hive.get()){
                 teleportToSurface(serverLevel, this);

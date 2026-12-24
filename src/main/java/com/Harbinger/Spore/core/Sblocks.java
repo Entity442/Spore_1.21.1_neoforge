@@ -114,6 +114,7 @@ public class Sblocks {
     public static final DeferredBlock<Block> ROTTEN_MELON = BLOCKS.register("rotten_melon", () -> new Block(BlockBehaviour.Properties.of().sound(SoundType.AZALEA).strength(1f, 1f)));
     public static final DeferredBlock<Block> DEPLETED_ORE = BLOCKS.register("depleted_ore", () -> new Block(BlockBehaviour.Properties.of().sound(SoundType.STONE).strength(3f, 3f)));
     public static final DeferredBlock<Block> DEPLETED_DEEPSLATE_ORE = BLOCKS.register("depleted_deepslate_ore", () -> new Block(BlockBehaviour.Properties.of().sound(SoundType.STONE).strength(3f, 5f)));
+    public static final DeferredBlock<Block> TOD = BLOCKS.register("tod", () -> new TOD(com.Harbinger.Spore.Sblocks.TOD.defaultProperties));
 
 
     public static final DeferredBlock<Block> REMAINS = BLOCKS.register("remains", Remains::new);

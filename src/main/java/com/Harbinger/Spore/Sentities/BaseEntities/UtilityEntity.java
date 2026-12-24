@@ -1,5 +1,6 @@
 package com.Harbinger.Spore.Sentities.BaseEntities;
 
+import com.Harbinger.Spore.ExtremelySusThings.MatriarchDataStorage;
 import com.Harbinger.Spore.ExtremelySusThings.Utilities;
 import com.Harbinger.Spore.Sentities.WaterInfected;
 import com.Harbinger.Spore.core.SConfig;
@@ -86,6 +87,12 @@ public class UtilityEntity extends PathfinderMob {
     }
 
     public static boolean checkMonsterInfectedRules(EntityType<? extends UtilityEntity> entityType, ServerLevelAccessor levelAccessor, MobSpawnType type, BlockPos pos, RandomSource source) {
+        if (levelAccessor instanceof ServerLevel serverLevel){
+            MatriarchDataStorage dataStorage = MatriarchDataStorage.getDataLocation(serverLevel);
+            if (dataStorage.getGlobalCull()){
+                return false;
+            }
+        }
         if (levelAccessor.getDifficulty() != Difficulty.PEACEFUL){
             if (SConfig.SERVER.daytime_spawn.get() && entityType.getCategory() != Sentities.EXPERIMENTS && levelAccessor.canSeeSky(pos)){
                 return true;

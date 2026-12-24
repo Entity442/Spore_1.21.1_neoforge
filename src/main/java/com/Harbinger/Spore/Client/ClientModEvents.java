@@ -362,6 +362,7 @@ public class ClientModEvents {
         event.registerBlockEntityRenderer(SblockEntities.OUTPOST_WATCHER.get(), new OutpostWatcherRenderer());
         event.registerBlockEntityRenderer(SblockEntities.HIVE_SPAWN.get(), new ReconMindRenderer());
         event.registerBlockEntityRenderer(SblockEntities.CDU.get(), new CduRenderer());
+        event.registerBlockEntityRenderer(SblockEntities.TOD.get(), new TodRenderer());
     }
 
     public static void renderUtilities(EntityRenderersEvent.RegisterRenderers event){

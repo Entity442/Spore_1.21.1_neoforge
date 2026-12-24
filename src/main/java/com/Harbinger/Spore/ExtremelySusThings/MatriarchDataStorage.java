@@ -20,6 +20,7 @@ public class MatriarchDataStorage extends SavedData {
     protected static final Map<UUID, Decision> decisions = new HashMap<>();
     protected static final Map<UUID, PlayerTracker> playerTracker = new HashMap<>();
     protected static final Map<UUID, AreaOfInterest> interestAreas = new HashMap<>();
+    protected static boolean globalCull = false;
     private static final Object neuronCreationLock = new Object();
     public MatriarchDataStorage() {
         super();
@@ -50,6 +51,13 @@ public class MatriarchDataStorage extends SavedData {
                 new Factory<>(MatriarchDataStorage::new, MatriarchDataStorage::load),
                 NAME);
         data.setDirty();
+    }
+    public void setGlobalCull(boolean value){
+        globalCull = value;
+        setDirty();
+    }
+    public boolean getGlobalCull(){
+        return globalCull;
     }
     public void clearPlayerData(){
         List<PlayerTracker> trackerList = new ArrayList<>();
@@ -511,6 +519,9 @@ public class MatriarchDataStorage extends SavedData {
                 interestAreas.put(synapse.getUuid(), synapse);
             }
         }
+        if (tag.contains("globalCull")){
+            globalCull = tag.getBoolean("globalCull");
+        }
         return data;
     }
 
@@ -551,6 +562,7 @@ public class MatriarchDataStorage extends SavedData {
             interest.add(area.serializeNBT());
         }
         compoundTag.put("AreaOfInterest", interest);
+        compoundTag.putBoolean("globalCull",globalCull);
         return compoundTag;
     }
 }

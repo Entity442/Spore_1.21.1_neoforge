@@ -32,6 +32,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -47,6 +48,7 @@ import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.CanPlayerSleepEvent;
 import net.neoforged.neoforge.event.entity.player.ItemFishedEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -83,6 +85,37 @@ public class HandlerEvents {
                 }
             }
             val = 0;
+        }
+    }
+    @SubscribeEvent
+    public static void onChunkLoad(ChunkEvent.Load event) {
+        if (!(event.getLevel() instanceof ServerLevel level)){
+            return;
+        }
+        MatriarchDataStorage dataStorage = MatriarchDataStorage.getDataLocation(level);
+        if (!dataStorage.getGlobalCull()){
+            return;
+        }
+        if (level.isClientSide()) return;
+        ChunkPos chunkPos = event.getChunk().getPos();
+        int minX = chunkPos.getMinBlockX();
+        int minZ = chunkPos.getMinBlockZ();
+        int maxX = minX + 15;
+        int maxZ = minZ + 15;
+
+        AABB box = new AABB(
+                minX, level.getMinBuildHeight(), minZ,
+                maxX + 1, level.getMaxBuildHeight(), maxZ + 1
+        );
+        List<UtilityEntity> entities = event.getLevel().getEntitiesOfClass(UtilityEntity.class,box);
+        for (UtilityEntity entity : entities){
+            if (entity.hasCustomName()){
+                continue;
+            }
+            if (Math.random() < 0.1 &&entity instanceof Infected){
+                level.setBlock(entity.getOnPos().above(),Sblocks.REMAINS.get().defaultBlockState(),3);
+            }
+            entity.remove(Entity.RemovalReason.DISCARDED);
         }
     }
     @SubscribeEvent

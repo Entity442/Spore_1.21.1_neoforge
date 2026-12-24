@@ -619,6 +619,7 @@ public class Sitems {
     public static final DeferredItem<Item> INCUBATOR = Exceptions(Sblocks.INCUBATOR);
     public static final DeferredItem<Item> SURGERY_TABLE = Exceptions(Sblocks.SURGERY_TABLE);
     public static final DeferredItem<Item> CABINET = Techblock(Sblocks.CABINET);
+    public static final DeferredItem<Item> TOD = Techblock(Sblocks.TOD);
     public static final DeferredItem<Item> LAB_BLOCK = Techblock(Sblocks.LAB_BLOCK);
     public static final DeferredItem<Item> LAB_BLOCK1 = Techblock(Sblocks.LAB_BLOCK1);
     public static final DeferredItem<Item> LAB_BLOCK2 = Techblock(Sblocks.LAB_BLOCK2);
