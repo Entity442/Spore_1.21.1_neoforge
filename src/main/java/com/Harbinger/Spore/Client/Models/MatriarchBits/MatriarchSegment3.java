@@ -3,6 +3,7 @@ package com.Harbinger.Spore.Client.Models.MatriarchBits;// Made with Blockbench 
 // Paste this class into your mod and generate all required imports
 import com.Harbinger.Spore.Client.Models.TentacledModel;
 import com.Harbinger.Spore.Sentities.Matriarch.Matriarch;
+import com.Harbinger.Spore.core.Ssounds;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
@@ -1367,6 +1368,9 @@ public class MatriarchSegment3<T extends Matriarch> extends EntityModel<T> imple
 		float brainOpp = brainOp * 0.05f;
 		if (backOpen){
 			if (opening < 80){
+				if (opening == 1){
+					entity.playSoundsForPlayersInRange(Ssounds.MATRIARCH_OPENING.value());
+				}
 				opening++;
 			}
 		}else {

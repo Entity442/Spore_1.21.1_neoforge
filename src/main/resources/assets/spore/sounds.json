@@ -727,6 +727,24 @@
       "spore:ogre_ambient"
     ]
   },
+  "matriarch_cooling_tentacles" :{
+    "subtitle": "sounds.spore.growl",
+    "sounds": [
+      "spore:matriarch_cooling_tentacles"
+    ]
+  },
+  "matriarch_death_start" :{
+    "subtitle": "sounds.spore.growl",
+    "sounds": [
+      "spore:matriarch_death_start"
+    ]
+  },
+  "matriarch_death_final" :{
+    "subtitle": "sounds.spore.growl",
+    "sounds": [
+      "spore:matriarch_death_finish"
+    ]
+  },
   "landing" :{
     "subtitle": "sounds.spore.landing",
     "sounds": [

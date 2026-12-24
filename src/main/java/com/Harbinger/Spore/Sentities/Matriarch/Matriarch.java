@@ -650,26 +650,26 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
                 }
             }
             if (segment1 < 10){
-                if (segment1 == -15 && heat >= OPENING_HEAT){
-                    playSoundsForPlayersInRange(Ssounds.MATRIARCH_OPENING.value());
+                if (segment1 == 0){
+                    playSoundsPlayerServer(Ssounds.MATRIARCH_COOLING_TENTACLES.value(),null);
                 }
                 segment1++;
             }
             if (segment2 < 10){
-                if (segment1 == -15 && heat >= OPENING_HEAT){
-                    playSoundsForPlayersInRange(Ssounds.MATRIARCH_OPENING.value());
+                if (segment2 == 0){
+                    playSoundsPlayerServer(Ssounds.MATRIARCH_COOLING_TENTACLES.value(),null);
                 }
                 segment2++;
             }
             if (segment3 < 10){
-                if (segment1 == -15 && heat >= OPENING_HEAT){
-                    playSoundsForPlayersInRange(Ssounds.MATRIARCH_OPENING.value());
+                if (segment3 == 0){
+                    playSoundsPlayerServer(Ssounds.MATRIARCH_COOLING_TENTACLES.value(),null);
                 }
                 segment3++;
             }
             if (segment4 < 10){
-                if (segment1 == -15 && heat >= OPENING_HEAT){
-                    playSoundsForPlayersInRange(Ssounds.MATRIARCH_OPENING.value());
+                if (segment4 == 0){
+                    playSoundsPlayerServer(Ssounds.MATRIARCH_COOLING_TENTACLES.value(),null);
                 }
                 segment4++;
             }
@@ -1589,6 +1589,7 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
     protected void tickDeath() {
         if (level() instanceof ServerLevel serverLevel){
             if (deathTime == 0){
+                playSoundsPlayerServer(Ssounds.MATRIARCH_DEATH_START.value(),null);
                 List<ServerPlayer> serverPlayers = serverLevel.players();
                 for (ServerPlayer player : serverPlayers){
                     if (player.position().distanceTo(this.position()) < 240){
@@ -1598,6 +1599,7 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
             }
             deathTime++;
             if (this.deathTime >= 1200) {
+                playSoundsPlayerServer(Ssounds.MATRIARCH_DEATH_FINAL.value(),null);
                 this.remove(RemovalReason.KILLED);
                 spawnCorpse();
             }
