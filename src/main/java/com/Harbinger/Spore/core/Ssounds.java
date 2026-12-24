@@ -451,6 +451,11 @@ public class Ssounds {
 
     public static final Holder<SoundEvent> MATRIARCH_IMPACT = soundRegistry("matriarch_impact");
 
+    public static final Holder<SoundEvent> CRADLE_AMBIENT = soundRegistry("cradle_ambient");
+
+    public static final Holder<SoundEvent> PTERA_AMBIENT = soundRegistry("ptera_ambient");
+
+    public static final Holder<SoundEvent> PTERA_SHOT = soundRegistry("ptera_shot");
     ///SONGS///
 
     public static final Holder<SoundEvent> BANE_OF_SETTLEMENT = soundRegistry("bane_of_settlement");

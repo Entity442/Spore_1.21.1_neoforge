@@ -7,10 +7,12 @@ import com.Harbinger.Spore.Sentities.FlyingInfected;
 import com.Harbinger.Spore.Sentities.MovementControls.InfectedArialMovementControl;
 import com.Harbinger.Spore.Sentities.Projectile.VomitPteroBall;
 import com.Harbinger.Spore.core.SConfig;
+import com.Harbinger.Spore.core.Ssounds;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -56,6 +58,12 @@ public class Ptero extends Hyper implements FlyingInfected, RangedAttackMob {
     @Override
     public boolean isMultipartEntity() {
         return true;
+    }
+
+
+    @Override
+    protected @Nullable SoundEvent getAmbientSound() {
+        return Ssounds.PTERA_AMBIENT.value();
     }
 
     @Override
@@ -192,6 +200,7 @@ public class Ptero extends Hyper implements FlyingInfected, RangedAttackMob {
     public void performRangedAttack(LivingEntity livingEntity, float v) {
         VomitPteroBall.shoot(this,livingEntity,(float) (SConfig.SERVER.ptero_ranged_damage.get() * SConfig.SERVER.global_damage.get()));
         setCharge(0);
+        this.playSound(Ssounds.PTERA_SHOT.value());
     }
 
 }

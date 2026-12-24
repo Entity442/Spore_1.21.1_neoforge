@@ -7,10 +7,12 @@ import com.Harbinger.Spore.Sentities.BaseEntities.Infected;
 import com.Harbinger.Spore.Sentities.BaseEntities.Organoid;
 import com.Harbinger.Spore.Sentities.Fungoid.FungoidBlob;
 import com.Harbinger.Spore.Sentities.Matriarch.CradleGrabTentacle;
+import com.Harbinger.Spore.core.Ssounds;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -37,6 +39,11 @@ public class Cradle extends Organoid {
         builder.define(BIOMASS,0);
         builder.define(TARGET,0);
         builder.define(ARM,new Vector3f());
+    }
+
+    @Override
+    protected @Nullable SoundEvent getAmbientSound() {
+        return Ssounds.CRADLE_AMBIENT.value();
     }
 
     public int getTargetId(){
