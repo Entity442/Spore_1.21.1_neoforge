@@ -17,6 +17,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -81,6 +82,9 @@ public class Cradle extends Organoid {
     }
     @Override
     public void setTarget(@Nullable LivingEntity living) {
+        if (living instanceof Player){
+            return;
+        }
         super.setTarget(living);
         this.entityData.set(TARGET,living == null ? -1 : living.getId());
     }

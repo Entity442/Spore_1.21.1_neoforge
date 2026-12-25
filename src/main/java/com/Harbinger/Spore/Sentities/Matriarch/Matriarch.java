@@ -420,8 +420,11 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
             return;
         }
         for(ServerPlayer player : players){
-            player.playNotifySound(Ssounds.REPENT.value(),SoundSource.AMBIENT,1f,1f);
             player.displayClientMessage(Component.translatable("matriarch_summon_message"), false);
+            if (player.distanceTo(this) < 260){
+                continue;
+            }
+            player.playNotifySound(Ssounds.REPENT.value(),SoundSource.AMBIENT,1f,1f);
             SporePacketHandler.sendToClient(new SongInitializingPacket(10,false,2),player);
         }
     }
