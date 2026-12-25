@@ -1183,7 +1183,7 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
         if (getSpawnTick() > 0){
             return MatriarchOffensiveTentacles.ATTACK_TYPE.STAND;
         }
-        if (Math.random() < 0.1 && canUseAbility(10f)) {
+        if (Math.random() < 0.3 && canUseAbility(10f)) {
             return MatriarchOffensiveTentacles.ATTACK_TYPE.RANGED;
         }
         if (entity.isFallFlying() && entity.getY() > this.getY() + 5 && getGrabbedTarget() == -1 && !isGrabbing()){

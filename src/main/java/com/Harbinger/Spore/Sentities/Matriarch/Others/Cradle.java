@@ -23,6 +23,8 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 
+import java.util.List;
+
 public class Cradle extends Organoid {
     public static final EntityDataAccessor<Integer> BIOMASS = SynchedEntityData.defineId(Cradle.class, EntityDataSerializers.INT);
     public static final EntityDataAccessor<Integer> TARGET = SynchedEntityData.defineId(Cradle.class, EntityDataSerializers.INT);
@@ -39,6 +41,11 @@ public class Cradle extends Organoid {
         builder.define(BIOMASS,0);
         builder.define(TARGET,0);
         builder.define(ARM,new Vector3f());
+    }
+
+    @Override
+    public List<? extends String> getDropList() {
+        return SConfig.DATAGEN.cradle_loot.get();
     }
 
     @Override
