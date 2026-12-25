@@ -198,6 +198,25 @@ public class Utilities {
 
          return values;
      }
+    public static List<Item> helmetMentalList() {
+        List<Item> values = new ArrayList<>();
+
+        for (String idString : SConfig.SERVER.gas_mental_masks.get()) {
+            try {
+                ResourceLocation id = ResourceLocation.tryParse(idString);
+                if (id == null) {
+                    continue;
+                }
+                Optional<Item> optional = BuiltInRegistries.ITEM.getOptional(id);
+                optional.ifPresent(values::add);
+
+            } catch (Exception e) {
+                System.err.println("[Spore] Invalid item ID in mental config: " + idString);
+            }
+        }
+
+        return values;
+    }
      public static ItemStack tryToCreateStack(ResourceLocation location){
          Optional<Item> optional = BuiltInRegistries.ITEM.getOptional(location);
          return optional.map(ItemStack::new).orElse(ItemStack.EMPTY);

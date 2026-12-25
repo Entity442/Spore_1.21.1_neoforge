@@ -703,6 +703,7 @@ public class SConfig {
         public final ModConfigSpec.ConfigValue<Integer> hyper_bd;
         public final ModConfigSpec.ConfigValue<Integer> experiment_bd;
         public final ModConfigSpec.ConfigValue<List<? extends String>> gas_masks;
+        public final ModConfigSpec.ConfigValue<List<? extends String>> gas_mental_masks;
 
         public Server(ModConfigSpec.Builder builder) {
             builder.push("Music System");
@@ -1568,9 +1569,11 @@ public class SConfig {
             builder.pop();
 
             builder.push("Weapons and Tools OwO");
-            builder.push("Gas Masks");
+            builder.push("Masks");
             this.gas_masks = builder.defineList("Gas masks",
                     Lists.newArrayList("spore:gas_mask","spore:inf_up_helmet") , o -> o instanceof String);
+            this.gas_mental_masks = builder.defineList("Mental masks",
+                    Lists.newArrayList("spore:inf_up_helmet") , o -> o instanceof String);
             builder.pop();
             builder.push("Weapon Agents data");
             this.agent_durability = builder.comment("Durability increase 60%").defineInRange("Durability increase 60%",60,2, Integer.MAX_VALUE);

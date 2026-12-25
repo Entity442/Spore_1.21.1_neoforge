@@ -38,6 +38,7 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -997,6 +998,9 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
                     setDomeDelay(30);
                 }
             }
+            if (tickCount % 80 == 0 && MatriarchConfig.SERVER.matriarch_mental.get()){
+                mentalDamageToEntitiesAround();
+            }
             if (tickCount % 20 == 0 && getDomeDelay() > 0 && isAlive()){
                 setDomeDelay(getDomeDelay()-1);
             }
@@ -1064,7 +1068,18 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
             summonEntities(targets);
         }
     }
-
+    public void mentalDamageToEntitiesAround(){
+        AABB aabb = this.getBoundingBox().inflate(256,64,256);
+        List<LivingEntity> livingEntities = level().getEntitiesOfClass(LivingEntity.class,aabb,living -> {return Utilities.TARGET_SELECTOR.Test(living);});
+        List<Item> helmets = Utilities.helmetMentalList();
+        for (LivingEntity living : livingEntities){
+            if (helmets.contains(living.getItemBySlot(EquipmentSlot.HEAD).getItem())){
+                continue;
+            }
+            living.hurt(SdamageTypes.mental_damage(this),4);
+            living.addEffect(new MobEffectInstance(MobEffects.CONFUSION,200,0,false,false));
+        }
+    }
     public void summonEntities(List<LivingEntity> targets){
         DifficultyInstance difficulty = level().getCurrentDifficultyAt(getOnPos());
         if (difficulty.getDifficulty().equals(Difficulty.PEACEFUL) || getHeat() > STOP_SUMMONING_HEAT){
@@ -1616,17 +1631,82 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
         };
     }
 
+    @Override
+    protected void dropCustomDeathLoot(ServerLevel level, DamageSource damageSource, boolean recentlyHit) {
+
+    }
+
+    @Override
+    public List<? extends String> getDropList() {
+        return MatriarchConfig.SERVER.matriarch_drops.get();
+    }
+
     protected void spawnCorpse(){
-        for (int i = 1;i<matriarchBody.entities.length;i++){
+        int partCount = matriarchBody.entities.length-1;
+        List<ItemStack> loot = getDroppedItems();
+        List<List<ItemStack>> distributedLoot = new ArrayList<>();
+        for (int i = 0; i < partCount; i++) {
+            distributedLoot.add(new ArrayList<>());
+        }
+
+        for (ItemStack stack : loot) {
+            int baseAmount = stack.getCount() / partCount;
+            int remainder = stack.getCount() % partCount;
+
+            for (int i = 0; i < partCount; i++) {
+                int amount = baseAmount + (i < remainder ? 1 : 0);
+                if (amount > 0) {
+                    distributedLoot.get(i).add(stack.copyWithCount(amount));
+                }
+            }
+        }
+        for (int i = 0;i<partCount;i++){
             CorpseEntity partEntity = new CorpseEntity(Sentities.CORPSE_PIECE.get(), level());
-            partEntity.moveTo(matriarchBody.entities[i]);
+            for (ItemStack stack : distributedLoot.get(i)) {
+                partEntity.addToInventory(stack);
+            }
+            partEntity.moveTo(matriarchBody.entities[i+1]);
             partEntity.setDeltaMovement(new Vec3(
                     (random.nextDouble() - random.nextDouble()) * 0.9,
                     random.nextDouble() * 0.6 + 0.3,
                     (random.nextDouble() - random.nextDouble()) * 0.9
             ));
-            partEntity.setCorpseType(getCount(i));
+            partEntity.setCorpseType(getCount(i+1));
             level().addFreshEntity(partEntity);
         }
+    }
+
+    public List<ItemStack> getDroppedItems() {
+        List<ItemStack> drops = new ArrayList<>();
+
+        if (getDropList() == null || getDropList().isEmpty()) {
+            return drops;
+        }
+
+        for (String str : getDropList()) {
+            String[] parts = str.split("\\|");
+            if (parts.length < 4) continue; // Safety check
+
+            ItemStack stack = Utilities.tryToCreateStack(ResourceLocation.parse(parts[0]));
+            int minCount = Integer.parseUnsignedInt(parts[2]);
+            int maxCount = Integer.parseUnsignedInt(parts[3]);
+            int chancePercent = Integer.parseUnsignedInt(parts[1]);
+
+            int quantity;
+            if (minCount == maxCount) {
+                quantity = maxCount;
+            } else if (minCount >= 1 && maxCount >= 1) {
+                quantity = random.nextInt(minCount, maxCount + 1);
+            } else {
+                quantity = 1;
+            }
+
+            if (random.nextFloat() < (chancePercent / 100F)) {
+                stack.setCount(quantity);
+                drops.add(stack);
+            }
+        }
+
+        return drops;
     }
 }

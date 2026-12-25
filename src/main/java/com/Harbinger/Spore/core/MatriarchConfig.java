@@ -34,7 +34,9 @@ public class MatriarchConfig {
         public final ModConfigSpec.ConfigValue<Double> matriarch_damage_cap;
         public final ModConfigSpec.ConfigValue<Boolean> matriarch_battle_music;
         public final ModConfigSpec.ConfigValue<Boolean> matriarch_vehicles;
+        public final ModConfigSpec.ConfigValue<List<? extends String>> matriarch_drops;
         public final ModConfigSpec.ConfigValue<Boolean> matriarch_casing;
+        public final ModConfigSpec.ConfigValue<Boolean> matriarch_mental;
         public final ModConfigSpec.ConfigValue<Double> hyperAreChance;
         public final ModConfigSpec.ConfigValue<Double> CalamityAreChance;
         public final ModConfigSpec.ConfigValue<Double> ProtoAreChance;
@@ -127,6 +129,7 @@ public class MatriarchConfig {
             this.matriarch_battle_music = builder.comment("Default true").define("Matriarch Battle Music ?" , true);
             builder.pop();
             builder.push("Others");
+            this.matriarch_mental = builder.comment("Default true").define("Should the Matriarch Deal Mental Damage ?" , true);
             this.matriarch_casing = builder.comment("Default true").define("Should the Matriarch generate an arena ?" , true);
             this.hyperAreChance = builder.comment("Default 25%").defineInRange("The Chance for a hyper to send a signal to the Matriarch", 25, 0, Double.MAX_VALUE);
             this.SpecialsAreChance = builder.comment("Default 30%").defineInRange("The Chance for a Specter or Vanguard to send a signal to the Matriarch", 35, 0, Double.MAX_VALUE);
@@ -134,6 +137,10 @@ public class MatriarchConfig {
             this.ProtoAreChance = builder.comment("Default 100%").defineInRange("The Chance for a Proto to send a signal to the Matriarch", 100, 0, Double.MAX_VALUE);
             this.protoGrow = builder.comment("Default 1000").defineInRange("The amount of biomass a proto needs to evolve into a Matriarch", 1000, 0, Integer.MAX_VALUE);
             this.matriarch_vehicles = builder.comment("Default true").define("Should the Matriarch Make Sinkers ?" , true);
+            this.matriarch_drops = builder.defineList("Matriarch Drops",
+                    Lists.newArrayList("spore:mutated_fiber|100|64|350","spore:organoid_membrane|100|64|128","spore:mutated_heart|100|32|64"
+                            ,"spore:armor_fragment|100|64|128","spore:cerebrum|100|32|64","spore:tendons|100|32|64","spore:matriarch_neocortex_fragment|100|8|16"
+                            ,"spore:matriarch_neocortex_fragment|100|8|16","spore:fang|100|32|64","spore:tumor|100|32|64") , o -> o instanceof String);
             builder.pop();
             builder.push("Sinker");
             this.sinkerHp = builder.comment("Default 15").defineInRange("The Health Value of the Sinker", 15, 1, Double.MAX_VALUE);
