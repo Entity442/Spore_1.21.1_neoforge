@@ -38,6 +38,9 @@ public class SporeMusicPlayer {
 
     public static void tickMusic() {
         if (timeOutTicks > 0){
+            if (currentMusic != null){
+                stopMusic();
+            }
             timeOutTicks--;
             return;
         }
