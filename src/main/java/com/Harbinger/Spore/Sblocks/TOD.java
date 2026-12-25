@@ -2,6 +2,7 @@ package com.Harbinger.Spore.Sblocks;
 
 import com.Harbinger.Spore.core.SblockEntities;
 import com.Harbinger.Spore.SBlockEntities.TodBEntity;
+import com.Harbinger.Spore.core.Sitems;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -23,11 +24,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 public class TOD extends BaseEntityBlock {
     public static final MapCodec<TOD> CODEC = simpleCodec(TOD::new);
@@ -41,7 +45,10 @@ public class TOD extends BaseEntityBlock {
                 .setValue(FACING, Direction.NORTH)
                 .setValue(PART, TOD_PART.CENTER));
     }
-
+    @Override
+    public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
+        return List.of(new ItemStack(Sitems.TOD.get()));
+    }
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
         if (blockState.getValue(PART) == TOD_PART.CENTER) {
