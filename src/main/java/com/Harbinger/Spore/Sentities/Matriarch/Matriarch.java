@@ -1077,11 +1077,11 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
                 continue;
             }
             living.hurt(SdamageTypes.mental_damage(this),4);
-            living.addEffect(new MobEffectInstance(MobEffects.CONFUSION,200,0,false,false));
             if (living instanceof Player player){
                 MobEffectInstance instance = living.getEffect(Seffects.MADNESS);
                 int level = instance == null ? 0 : instance.getAmplifier() + 1;
-                player.addEffect(new MobEffectInstance(Seffects.MADNESS,600,level));
+                player.addEffect(new MobEffectInstance(Seffects.MADNESS,600,level,false,false));
+                player.addEffect(new MobEffectInstance(MobEffects.CONFUSION,200,0,false,false));
             }
         }
     }
