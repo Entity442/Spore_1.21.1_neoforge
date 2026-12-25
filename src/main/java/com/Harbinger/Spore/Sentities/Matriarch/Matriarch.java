@@ -1606,13 +1606,25 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
         }
         return best;
     }
-
+    public void playGlobalSound(SoundEvent event) {
+        if (!(level() instanceof ServerLevel serverLevel)){
+            return;
+        }
+        List<ServerPlayer> players = serverLevel.players();
+        if (players.isEmpty()){
+            return;
+        }
+        for (Player player : players) {
+            float pitch = (this.random.nextFloat() - this.random.nextFloat()) * 0.2F + 1.0F;
+            player.playNotifySound(event,this.getSoundSource(),1,pitch);
+        }
+    }
 
     @Override
     protected void tickDeath() {
         if (level() instanceof ServerLevel serverLevel){
             if (deathTime == 0){
-                playSoundsPlayerServer(Ssounds.MATRIARCH_DEATH_START.value(),null);
+                playGlobalSound(Ssounds.MATRIARCH_DEATH_START.value());
                 List<ServerPlayer> serverPlayers = serverLevel.players();
                 for (ServerPlayer player : serverPlayers){
                     if (player.position().distanceTo(this.position()) < 240){
@@ -1622,7 +1634,7 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
             }
             deathTime++;
             if (this.deathTime >= 1200) {
-                playSoundsPlayerServer(Ssounds.MATRIARCH_DEATH_FINAL.value(),null);
+                playGlobalSound(Ssounds.MATRIARCH_DEATH_FINAL.value());
                 this.remove(RemovalReason.KILLED);
                 spawnCorpse();
             }
