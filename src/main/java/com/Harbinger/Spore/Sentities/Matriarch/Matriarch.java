@@ -1100,10 +1100,10 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
             if (noInfected(living)){
                 continue;
             }
-            if (Utilities.TARGET_SELECTOR.Test(living)){
-                spawnAndLearnStuff(living);
-            } else if (living instanceof ServerPlayer serverPlayer && !serverPlayer.getAbilities().instabuild) {
+            if (living instanceof Player serverPlayer && !serverPlayer.getAbilities().instabuild) {
                 spawnAndLearnStuff(serverPlayer);
+            }else if (Utilities.TARGET_SELECTOR.Test(living)){
+                spawnAndLearnStuff(living);
             }
         }
     }
@@ -1289,7 +1289,7 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
     public boolean noInfected(LivingEntity living){
         AABB aabb1 = living.getBoundingBox().inflate(12,12,12);
         List<Entity> entities = level().getEntities(living,aabb1,entity -> {return entity.getType().is(MatriarchEventsReader.INFECTED);});
-        return !entities.isEmpty();
+        return entities.size() > 2;
     }
     protected void spawnAndLearnStuff(LivingEntity living){
         String entityId = living.getEncodeId();
@@ -1358,7 +1358,7 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
             }
         }
     }
-    protected void spawnAndLearnStuff(ServerPlayer living){
+    protected void spawnAndLearnStuff(Player living){
         BlockPos basePos = living.blockPosition();
         if (basePos.equals(BlockPos.ZERO)) {
             return;
@@ -1366,17 +1366,17 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
         if (!(level() instanceof ServerLevel serverLevel)){
             return;
         }
+        UUID uuid = living.getUUID();
         MatriarchDataStorage dataStorage = MatriarchDataStorage.getDataLocation(serverLevel);
-        if (Math.random() < 0.5f && dataStorage.isDataForMobRecorded(null, living.getUUID())) {
-            NeocortexSynapse synapse = MatriarchDataStorage.getDataForMob(null,living.getUUID());
+        if (Math.random() < 0.5f && dataStorage.isDataForMobRecorded(null, uuid)) {
+            NeocortexSynapse synapse = MatriarchDataStorage.getDataForMob(null,uuid);
             if (synapse == null){
+                summonRandomMob(serverLevel,basePos);
                 return;
             }
             if (synapse.getEffectiveMobs().isEmpty() && synapse.getEffectiveOrganoids().isEmpty()){
-                NeocortexNeuron neuron = synapse.getPrimariParent();
-                if (neuron != null){
-                    neuron.changeNeuron(-30);
-                }
+                summonRandomMob(serverLevel,basePos);
+                return;
             }
             int hordeSize = synapse.getHordeSize();
             int size = Math.min(hordeSize,4);
@@ -1399,33 +1399,36 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
                 summonOrganoid(mobId,variant,serverLevel,e,size,basePos);
             }
         }else {
-            if (Math.random() < 0.5f){
-                List<? extends String> val = MatriarchConfig.SERVER.advanced.get();
-                if (val.isEmpty()){
-                    return;
-                }
-                String string = val.get(random.nextInt(val.size()));
-                String[] mutate = string.split("\\|");
-                if (mutate.length < 2){
-                    return;
-                }
-                String mobId = mutate[0];
-                int variant = Integer.parseInt(mutate[1]);
-                summonVerva(mobId,variant,serverLevel,1,random.nextInt(1,4),basePos);
-            }else {
-                List<? extends String> val = MatriarchConfig.SERVER.organoids.get();
-                if (val.isEmpty()){
-                    return;
-                }
-                String string = val.get(random.nextInt(val.size()));
-                String[] mutate = string.split("\\|");
-                if (mutate.length < 2){
-                    return;
-                }
-                String mobId = mutate[0];
-                int variant = Integer.parseInt(mutate[1]);
-                summonOrganoid(mobId,variant,serverLevel,1,1,basePos);
+            summonRandomMob(serverLevel,basePos);
+        }
+    }
+    public void summonRandomMob(ServerLevel serverLevel,BlockPos basePos){
+        if (Math.random() < 0.5f){
+            List<? extends String> val = MatriarchConfig.SERVER.advanced.get();
+            if (val.isEmpty()){
+                return;
             }
+            String string = val.get(random.nextInt(val.size()));
+            String[] mutate = string.split("\\|");
+            if (mutate.length < 2){
+                return;
+            }
+            String mobId = mutate[0];
+            int variant = Integer.parseInt(mutate[1]);
+            summonVerva(mobId,variant,serverLevel,1,random.nextInt(1,4),basePos);
+        }else {
+            List<? extends String> val = MatriarchConfig.SERVER.organoids.get();
+            if (val.isEmpty()){
+                return;
+            }
+            String string = val.get(random.nextInt(val.size()));
+            String[] mutate = string.split("\\|");
+            if (mutate.length < 2){
+                return;
+            }
+            String mobId = mutate[0];
+            int variant = Integer.parseInt(mutate[1]);
+            summonOrganoid(mobId,variant,serverLevel,1,1,basePos);
         }
     }
 

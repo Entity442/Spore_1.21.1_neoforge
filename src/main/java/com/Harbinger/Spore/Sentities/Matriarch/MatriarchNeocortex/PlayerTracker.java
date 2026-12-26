@@ -66,7 +66,7 @@ public class PlayerTracker {
     }
     public void addAttribute(String string){
         if (attributes.size() >= hordeSize) {
-            attributes.remove(0);
+            attributes.removeFirst();
         }
         attributes.add(string);
     }
