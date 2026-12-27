@@ -2,6 +2,7 @@ package com.Harbinger.Spore.Sentities.BaseEntities;
 
 
 import com.Harbinger.Spore.ExtremelySusThings.ChunkLoaderHelper;
+import com.Harbinger.Spore.ExtremelySusThings.MatriarchDataStorage;
 import com.Harbinger.Spore.ExtremelySusThings.SporeSavedData;
 import com.Harbinger.Spore.ExtremelySusThings.Utilities;
 import com.Harbinger.Spore.Sentities.*;
@@ -537,11 +538,17 @@ public class Calamity extends UtilityEntity implements Enemy, ArmorPersentageByp
     }
 
     public void setDefaultAdaptation(ServerLevelAccessor level){
-        if (level instanceof ServerLevel serverLevel && MatriarchConfig.SERVER.evolveCalamities_wd.get()){
-            SporeSavedData data = SporeSavedData.getDataLocation(serverLevel);
-            if (data != null && data.getAmountOfHiveminds() >= SConfig.SERVER.proto_spawn_world_mod.get()){
-               ActivateAdaptation();
-            }
+        if (!MatriarchConfig.SERVER.evolveCalamities_wd.get()){
+            return;
+        }
+        if (!(level instanceof ServerLevel serverLevel)){
+            return;
+        }
+        SporeSavedData data = SporeSavedData.getDataLocation(serverLevel);
+        boolean protoWorld = data != null && data.getAmountOfHiveminds() >= SConfig.SERVER.proto_spawn_world_mod.get();
+        boolean matriarch = !MatriarchDataStorage.MATRIARCH_LIST.isEmpty();
+        if (protoWorld || matriarch){
+            ActivateAdaptation();
         }
     }
 

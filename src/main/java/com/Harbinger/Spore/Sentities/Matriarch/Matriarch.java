@@ -1079,7 +1079,9 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
             if (helmets.contains(living.getItemBySlot(EquipmentSlot.HEAD).getItem())){
                 continue;
             }
-            living.hurt(SdamageTypes.mental_damage(this),4);
+            if (living.getHealth() > 10){
+                living.hurt(SdamageTypes.mental_damage(this),4);
+            }
             if (living instanceof Player player){
                 MobEffectInstance instance = living.getEffect(Seffects.MADNESS);
                 int level = instance == null ? 0 : instance.getAmplifier() + 1;
@@ -1468,6 +1470,7 @@ public class Matriarch extends UtilityEntity implements Enemy, ChunkLoaderMob, A
         if (spawnPos == null){
             return;
         }
+        entity.setPos(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5);
         serverLevel.addFreshEntity(entity);
     }
 

@@ -443,18 +443,21 @@ public class Infected extends UtilityEntity implements Enemy, ColdWeakness {
 
     @Override
     public @org.jetbrains.annotations.Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @org.jetbrains.annotations.Nullable SpawnGroupData spawnGroupData) {
-        setDefaultLinkage(level);
+        setDefaultLinkage(level,spawnType);
         spawnWithPoints();
         return super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
     }
 
-    public void setDefaultLinkage(ServerLevelAccessor level){
+    public void setDefaultLinkage(ServerLevelAccessor level,MobSpawnType spawnType){
         if (level instanceof ServerLevel serverLevel){
             SporeSavedData data = SporeSavedData.getDataLocation(serverLevel);
             boolean protoWorld = data != null && data.getAmountOfHiveminds() >= SConfig.SERVER.proto_spawn_world_mod.get();
             boolean matriarch = !MatriarchDataStorage.MATRIARCH_LIST.isEmpty();
             if (matriarch || protoWorld){
                 this.setLinked(true);
+                if (spawnType == MobSpawnType.REINFORCEMENT){
+                    return;
+                }
                 if (Math.random() < (MatriarchConfig.SERVER.evo_chance_wd.get() * 0.01) && this instanceof EvolvingInfected evolvingInfected){
                     if (evolvingInfected instanceof EvolvedInfected){
                         this.setEvoPoints(this.getEvoPoints()+SConfig.SERVER.min_kills_hyper.get());
