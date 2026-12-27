@@ -264,9 +264,43 @@ public class Calamity extends UtilityEntity implements Enemy, ArmorPersentageByp
     public double getDamageCap(){
         return 0;
     }
+    public float modifyDamage(DamageSource source, float amount) {
+        if (source == null) return amount;
+        if (!(source.is(DamageTypes.EXPLOSION) || source.is(DamageTypes.PLAYER_EXPLOSION))) {
+            return amount;
+        }
+        if (amount <= 0f || !Float.isFinite(amount)) {
+            return amount;
+        }
 
+        AttributeInstance ballistic = this.getAttribute(SAttributes.BALLISTIC);
+        if (ballistic == null) {
+            return amount;
+        }
+
+        double level = ballistic.getValue();
+
+        if (!Double.isFinite(level)) {
+            return amount;
+        }
+        level = Mth.clamp(level, 0.0, 64.0);
+
+        double reductionLevels = level - 5.0;
+        if (reductionLevels <= 0.0) {
+            return amount;
+        }
+        double multiplier = 1.0 - (reductionLevels * 0.1);
+
+        multiplier = Mth.clamp(multiplier, 0.0, 1.0);
+
+        if (multiplier <= 0.0) {
+            return 0f;
+        }
+        return (float) (amount * multiplier);
+    }
     @Override
     public boolean hurt(DamageSource source, float amount) {
+        amount = modifyDamage(source,amount);
         setRooted(false);
         if (this.getRandom().nextInt(20) == 0){
             this.grief(this.getBoundingBox().inflate(this.setInflation(),0.0,this.setInflation()));
@@ -336,13 +370,14 @@ public class Calamity extends UtilityEntity implements Enemy, ArmorPersentageByp
 
     protected void grief(AABB aabb){
         boolean flag = false;
+        int speed = getDestroySpeed();
         for (BlockPos blockpos : BlockPos.betweenClosed(Mth.floor(aabb.minX), Mth.floor(aabb.minY), Mth.floor(aabb.minZ), Mth.floor(aabb.maxX), Mth.floor(aabb.maxY), Mth.floor(aabb.maxZ))) {
             BlockState blockstate = this.level().getBlockState(blockpos);
             if (blockstate.is(Utilities.biomass)){
                 flag = this.level().setBlock(blockpos, Sblocks.MEMBRANE_BLOCK.get().defaultBlockState(), 3) || flag;
                 breakCounter = 0;
             }else{
-                if (blockstate.getDestroySpeed(level(), blockpos) <= getDestroySpeed() && blockstate.getDestroySpeed(level(), blockpos) >= 0 && EventHooks.canEntityGrief(this.level(), this)) {
+                if (blockstate.getDestroySpeed(level(), blockpos) <= speed && blockstate.getDestroySpeed(level(), blockpos) >= 0 && EventHooks.canEntityGrief(this.level(), this)) {
                     flag = this.level().destroyBlock(blockpos, false, this) || flag;
                     breakCounter = 0;
                 }
@@ -404,7 +439,15 @@ public class Calamity extends UtilityEntity implements Enemy, ArmorPersentageByp
     }
 
     public int getDestroySpeed(){
-        return SConfig.SERVER.calamity_bd.get();
+        int addition = 0;
+        AttributeInstance instance = this.getAttribute(SAttributes.GRINDING);
+        if (instance != null){
+            double value = instance.getValue();
+            if (value > 5){
+                addition = (int) (value - 5);
+            }
+        }
+        return SConfig.SERVER.calamity_bd.get()+addition;
     }
 
     @Override
