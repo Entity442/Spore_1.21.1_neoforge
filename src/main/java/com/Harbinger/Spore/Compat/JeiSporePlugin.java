@@ -62,7 +62,7 @@ public ResourceLocation getPluginUid() {
                 GraftingCraftingCategory.GRAFTING_TYPE);
     }
     public void registerRecipeTransferHandlers(IRecipeTransferRegistration registration) {
-        registration.addRecipeTransferHandler(SurgeryMenu.class, SMenu.SURGERY_MENU.get(), SurgeryCraftingCategory.SURGERY_TYPE, 0, 20, 21, 36);
-        registration.addRecipeTransferHandler(GraftingMenu.class,  SMenu.GRAFTING_MENU.get(), GraftingCraftingCategory.GRAFTING_TYPE, 21, 3, 0, 36);
+        registration.addRecipeTransferHandler(SurgeryMenu.class, SMenu.SURGERY_MENU.get(), SurgeryCraftingCategory.SURGERY_TYPE, 36, 20, 0, 36);
+        registration.addRecipeTransferHandler(GraftingMenu.class,  SMenu.GRAFTING_MENU.get(), GraftingCraftingCategory.GRAFTING_TYPE, 21, 3,   0, 36);
     }
 }
