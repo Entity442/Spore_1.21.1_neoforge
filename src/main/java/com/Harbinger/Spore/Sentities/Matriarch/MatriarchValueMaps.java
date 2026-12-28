@@ -1253,7 +1253,7 @@ public class MatriarchValueMaps {
                 victim.hurt(Matriarch.damageSources().mobAttack(Matriarch), (float) (SConfig.SERVER.inquisitor_damage.get() * SConfig.SERVER.global_damage.get() + amount));
             }
         });
-        put(90,new AbsorbedMobEffects(false,true,0,0){
+        put(90,new AbsorbedMobEffects(false,true,0,20){
             @Override
             public void doMeleeDamage(LivingEntity victim, LivingEntity Matriarch, float amount) {
                 victim.hurt(Matriarch.damageSources().mobAttack(Matriarch), (float) (SConfig.SERVER.brot_damage.get() * SConfig.SERVER.global_damage.get() + amount));
@@ -1363,7 +1363,7 @@ public class MatriarchValueMaps {
                 victim.hurt(Matriarch.damageSources().mobAttack(Matriarch), (float) (SConfig.SERVER.ogre_damage.get() * SConfig.SERVER.global_damage.get() + amount));
             }
         });
-        put(98,new AbsorbedMobEffects(false,true,0,0){
+        put(98,new AbsorbedMobEffects(false,true,0,20){
             @Override
             public void doMeleeDamage(LivingEntity victim, LivingEntity Matriarch, float amount) {
                 victim.hurt(Matriarch.damageSources().mobAttack(Matriarch), (float) (SConfig.SERVER.specter_damage.get() * SConfig.SERVER.global_damage.get() + amount));
